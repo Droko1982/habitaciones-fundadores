@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header de página -->
+    <section class="hero" style="padding: 2rem 0;">
+        <div class="container">
+            <h1>Información</h1>
+            <p>Todo lo que necesitas saber sobre ShortStay Fundadores</p>
+        </div>
+    </section>
+
+    <!-- Sobre nosotros -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="contact-form" style="max-width: 800px;">
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    ShortStay Fundadores es más que un lugar para hospedarse; es tu hogar temporal en el corazón de Armenia, Quindío. 
+                    Nos especializamos en ofrecer estadías cortas con todas las comodidades que necesitas para sentirte como en casa.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Ubicados estratégicamente en el barrio Fundadores, ofrecemos fácil acceso a los principales puntos de interés 
+                    de la ciudad, restaurantes, centros comerciales y zonas de entretenimiento.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="section" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="rooms-grid">
+                {% for service in services %}
+                <div class="room-card" style="text-align: center;">
+                    {% if 'Recepción' in service %}
+                        <i class="fas fa-concierge-bell" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% elif 'Wi-Fi' in service %}
+                        <i class="fas fa-wifi" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% elif 'limpieza' in service %}
+                        <i class="fas fa-broom" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% elif 'Aire' in service %}
+                        <i class="fas fa-snowflake" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% elif 'Televisión' in service %}
+                        <i class="fas fa-tv" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% elif 'Parqueadero' in service %}
+                        <i class="fas fa-parking" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% else %}
+                        <i class="fas fa-check-circle" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
+                    {% endif %}
+                    <h3>{{ service }}</h3>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Ubicación</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                <div>
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">{{ location.address }}</h3>
+                    <h4 style="color: #3498db; margin-bottom: 1rem;">{{ location.city }}</h4>
+                    <p style="font-size: 1.1rem; line-height: 1.6;">{{ location.description }}</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: #2c3e50; margin-bottom: 1rem;">Puntos de Interés Cercanos:</h4>
+                        <ul class="room-features">
+                            <li>Centro Comercial Portal del Quindío - 5 min</li>
+                            <li>Estación del Cable - 10 min</li>
+                            <li>Catedral de Armenia - 8 min</li>
+                            <li>Parque de la Vida - 15 min</li>
+                            <li>Aeropuerto El Edén - 20 min</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- SECCIÓN CORREGIDA: UBICACIÓN CON ENLACES INTELIGENTES -->
+                <div class="room-card" style="text-align: center; padding: 3rem;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 4rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h3>Excelente Ubicación</h3>
+                    <p>En el corazón de Armenia, con fácil acceso a todo lo que necesitas.</p>
+
+                    <!-- ENLACES INTELIGENTES MEJORADOS -->
+                    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;">
+                        <!-- Google Maps con coordenadas exactas -->
+                        <a href="https://www.google.com/maps?q=4.5339,-75.6811"
+                           class="btn-primary" style="background-color: #4285f4;" target="_blank">
+                            <i class="fab fa-google"></i>
+                            Abrir en Google Maps
+                        </a>
+
+                        <!-- Direcciones paso a paso -->
+                        <a href="https://www.google.com/maps/dir//4.5339,-75.6811"
+                           class="btn-primary" style="background-color: #27ae60;" target="_blank">
+                            <i class="fas fa-route"></i>
+                            Obtener Direcciones
+                        </a>
+
+                        <!-- Waze para navegación optimizada -->
+                        <a href="https://waze.com/ul?q=4.5339,-75.6811"
+                           class="btn-primary" style="background-color: #33ccff;" target="_blank">
+                            <i class="fas fa-car"></i>
+                            Navegar con Waze
+                        </a>
+
+                        <!-- Compartir ubicación por WhatsApp -->
+                        <a href="https://api.whatsapp.com/send?text=📍%20ShortStay%20Fundadores%20-%20Nuestra%20ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811"
+                           class="btn-primary" style="background-color: #25D366;" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            Compartir Ubicación
+                        </a>
+
+                        <!-- Apple Maps para usuarios iOS -->
+                        <a href="https://maps.apple.com/?q=4.5339,-75.6811"
+                           class="btn-primary" style="background-color: #000000;" target="_blank">
+                            <i class="fab fa-apple"></i>
+                            Abrir en Apple Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Políticas -->
+    <section class="section" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Políticas del Establecimiento</h2>
+            <div class="contact-form" style="max-width: 800px;">
+                <div class="rooms-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4 style="color: #2c3e50; margin-bottom: 1rem;">
+                            <i class="fas fa-check text-success"></i> Permitido
+                        </h4>
+                        <ul class="room-features">
+                            <li>Mascotas pequeñas (previa consulta)</li>
+                            <li>Fumadores en zonas designadas</li>
+                            <li>Huéspedes adicionales</li>
+                            <li>Cocinar en habitaciones con cocina</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 style="color: #e74c3c; margin-bottom: 1rem;">
+                            <i class="fas fa-times"></i> No Permitido
+                        </h4>
+                        <ul style="list-style: none;">
+                            <li style="padding: 0.3rem 0; color: #e74c3c;">
+                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                                Fiestas o eventos ruidosos
+                            </li>
+                            <li style="padding: 0.3rem 0; color: #e74c3c;">
+                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                                Fumar en habitaciones
+                            </li>
+                            <li style="padding: 0.3rem 0; color: #e74c3c;">
+                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                                Mascotas grandes sin autorización
+                            </li>
+                            <li style="padding: 0.3rem 0; color: #e74c3c;">
+                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                                Actividades ilegales
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nueva sección: Información adicional para huéspedes -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Información Útil</h2>
+            <div class="rooms-grid">
+                <div class="room-card" style="text-align: center;">
+                    <i class="fas fa-clock" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
+                    <h3>Horarios</h3>
+                    <p><strong>Check-in:</strong> 3:00 PM<br>
+                       <strong>Check-out:</strong> 12:00 PM<br>
+                       <strong>Recepción:</strong> 24 horas</p>
+                </div>
+
+                <div class="room-card" style="text-align: center;">
+                    <i class="fas fa-credit-card" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
+                    <h3>Métodos de Pago</h3>
+                    <p>Efectivo, Transferencia bancaria, Tarjeta de crédito/débito, PSE, Nequi, Daviplata</p>
+                </div>
+
+                <div class="room-card" style="text-align: center;">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
+                    <h3>Políticas de Cancelación</h3>
+                    <p>Cancelación gratuita hasta 24 horas antes de la llegada. Consulta términos específicos.</p>
+                </div>
+
+                <div class="room-card" style="text-align: center;">
+                    <i class="fas fa-language" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
+                    <h3>Idiomas</h3>
+                    <p>Español (nativo)<br>Inglés (básico)<br>Personal multilingüe disponible</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+@media (max-width: 768px) {
+    .section div[style*="grid-template-columns: 1fr 1fr"] {
+        display: block !important;
+    }
+
+    .contact-form div[style*="grid-template-columns: 1fr 1fr"] {
+        display: block !important;
+    }
+
+    /* Mejoras responsive para los nuevos botones */
+    .room-card div[style*="display: flex"] {
+        gap: 0.5rem !important;
+    }
+
+    .room-card .btn-primary {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.2rem;
+    }
+}
+
+/* Estilos adicionales para los nuevos botones de mapas */
+.room-card .btn-primary[style*="background-color: #4285f4"]:hover {
+    background-color: #3367d6 !important;
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+}
+
+.room-card .btn-primary[style*="background-color: #33ccff"]:hover {
+    background-color: #00b8e6 !important;
+    box-shadow: 0 8px 25px rgba(51, 204, 255, 0.4);
+}
+
+.room-card .btn-primary[style*="background-color: #25D366"]:hover {
+    background-color: #20b558 !important;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.room-card .btn-primary[style*="background-color: #000000"]:hover {
+    background-color: #333333 !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+</style>
+{% endblock %}

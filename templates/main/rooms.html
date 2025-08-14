@@ -1,0 +1,689 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Header de página -->
+    <section class="hero" style="padding: 2rem 0;">
+        <div class="container">
+            <h1>Nuestras Habitaciones</h1>
+            <p>Encuentra el espacio perfecto para tu estadía</p>
+        </div>
+    </section>
+
+    <!-- Filtros de habitaciones (mejora futura) -->
+    <section class="section" style="padding: 1.5rem 0; background-color: white;">
+        <div class="container">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <i class="fas fa-bed" style="color: #A0956B; font-size: 1.5rem;"></i>
+                    <div style="font-size: 0.9rem; margin-top: 0.3rem;">13 Habitaciones</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-dollar-sign" style="color: #A0956B; font-size: 1.5rem;"></i>
+                    <div style="font-size: 0.9rem; margin-top: 0.3rem;">Desde $75.000</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-users" style="color: #A0956B; font-size: 1.5rem;"></i>
+                    <div style="font-size: 0.9rem; margin-top: 0.3rem;">1-4 Huéspedes</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-wifi" style="color: #A0956B; font-size: 1.5rem;"></i>
+                    <div style="font-size: 0.9rem; margin-top: 0.3rem;">Wi-Fi Gratis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habitaciones CON PLACEHOLDERS CSS MEJORADOS -->
+    <section class="section">
+        <div class="container">
+            <div class="rooms-grid">
+                {% for room in rooms %}
+                <div class="room-card">
+                    <!-- Placeholder visual sin archivos -->
+                    <div class="room-visual-section">
+                        <div class="room-placeholder" data-room-type="{{ room.name|slugify }}">
+                            <div class="placeholder-icon">
+                                {% if 'Individual' in room.name %}
+                                    <i class="fas fa-bed"></i>
+                                {% elif 'Doble' in room.name %}
+                                    <i class="fas fa-bed"></i>
+                                    <i class="fas fa-bed"></i>
+                                {% elif 'Suite' in room.name %}
+                                    <i class="fas fa-home"></i>
+                                {% elif 'Superior' in room.name %}
+                                    <i class="fas fa-crown"></i>
+                                {% elif 'Ejecutivo' in room.name %}
+                                    <i class="fas fa-briefcase"></i>
+                                {% else %}
+                                    <i class="fas fa-door-open"></i>
+                                {% endif %}
+                            </div>
+                            <h4>{{ room.name }}</h4>
+                            <p>Fotos próximamente</p>
+                            <div class="placeholder-features">
+                                <span>{{ room.features|length }} características</span>
+                            </div>
+                        </div>
+
+                        <!-- Botón para futura galería -->
+                        <div class="future-gallery-info">
+                            <small><i class="fas fa-camera"></i> Galería de fotos próximamente</small>
+                        </div>
+                    </div>
+
+                    <div class="room-info">
+                        <h3>{{ room.name }}</h3>
+                        <p>{{ room.description }}</p>
+
+                        <!-- Precio mejorado -->
+                        <div class="room-price">
+                            <span style="font-size: 1.8rem; font-weight: bold;">${{ room.price|floatformat:0 }}</span>
+                            <span style="font-size: 1rem; opacity: 0.8;"> COP / noche</span>
+                        </div>
+
+                        <!-- Tags de capacidad y tipo -->
+                        <div style="display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap;">
+                            {% if 'Individual' in room.name %}
+                                <span class="room-tag">1 Huésped</span>
+                                <span class="room-tag">18-20 m²</span>
+                            {% elif 'Doble' in room.name %}
+                                <span class="room-tag">2 Huéspedes</span>
+                                <span class="room-tag">22-25 m²</span>
+                            {% elif 'Suite' in room.name %}
+                                <span class="room-tag">4 Huéspedes</span>
+                                <span class="room-tag">40-50 m²</span>
+                            {% elif 'Superior' in room.name %}
+                                <span class="room-tag">2 Huéspedes</span>
+                                <span class="room-tag">28-30 m²</span>
+                            {% elif 'Ejecutivo' in room.name %}
+                                <span class="room-tag">2 Huéspedes</span>
+                                <span class="room-tag">30-32 m²</span>
+                            {% endif %}
+
+                            {% if 'Superior' in room.name or 'Ejecutivo' in room.name %}
+                                <span class="room-tag room-tag-premium">Premium</span>
+                            {% endif %}
+                        </div>
+
+                        <h4 style="margin-top: 1rem; color: #2c3e50;">Características:</h4>
+                        <ul class="room-features">
+                            {% for feature in room.features %}
+                            <li>{{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        <!-- Destacar características especiales -->
+                        {% if 'Superior' in room.name or 'Suite' in room.name %}
+                        <div style="background: #f0f8f0; padding: 0.8rem; border-radius: 8px; margin-top: 1rem; border-left: 3px solid #27ae60;">
+                            <small style="color: #27ae60; font-weight: 600;">
+                                <i class="fas fa-star"></i>
+                                {% if 'Suite' in room.name %}
+                                Incluye cocina completa y sala de estar
+                                {% elif 'Superior' in room.name %}
+                                Vista panorámica y amenidades premium
+                                {% endif %}
+                            </small>
+                        </div>
+                        {% endif %}
+
+                        <div style="margin-top: 1.5rem;">
+                            <a href="{% url 'main:contact' %}" class="btn-primary" style="width: 100%; text-align: center; display: block;">
+                                <i class="fas fa-calendar-check"></i>
+                                Reservar Ahora
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Información adicional -->
+    <section class="section" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Información de Reservas</h2>
+            <div class="contact-form" style="max-width: 800px;">
+                <div class="rooms-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 15px; border-top: 4px solid #A0956B;">
+                        <i class="fas fa-clock" style="font-size: 2rem; color: #A0956B; margin-bottom: 0.8rem;"></i>
+                        <h4>Check-in</h4>
+                        <p><strong>A partir de las 3:00 PM</strong></p>
+                        <small style="color: #6c6c6c;">Flexible según disponibilidad</small>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 15px; border-top: 4px solid #A0956B;">
+                        <i class="fas fa-sign-out-alt" style="font-size: 2rem; color: #A0956B; margin-bottom: 0.8rem;"></i>
+                        <h4>Check-out</h4>
+                        <p><strong>Hasta las 12:00 PM</strong></p>
+                        <small style="color: #6c6c6c;">Check-out tardío disponible</small>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 15px; border-top: 4px solid #A0956B;">
+                        <i class="fas fa-credit-card" style="font-size: 2rem; color: #A0956B; margin-bottom: 0.8rem;"></i>
+                        <h4>Pago</h4>
+                        <p><strong>Múltiples opciones</strong></p>
+                        <small style="color: #6c6c6c;">Efectivo, tarjeta, transferencia</small>
+                    </div>
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 15px; border-top: 4px solid #A0956B;">
+                        <i class="fas fa-ban" style="font-size: 2rem; color: #A0956B; margin-bottom: 0.8rem;"></i>
+                        <h4>Cancelación</h4>
+                        <p><strong>Gratuita hasta 24h</strong></p>
+                        <small style="color: #6c6c6c;">Sin penalizaciones</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nueva sección: Servicios incluidos -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Servicios Incluidos</h2>
+            <p class="section-subtitle">Todas las habitaciones incluyen estos servicios sin costo adicional</p>
+
+            <div class="rooms-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="room-card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-wifi" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>Wi-Fi de Alta Velocidad</h4>
+                    <p>Internet gratuito e ilimitado en todas las áreas</p>
+                </div>
+
+                <div class="room-card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-snowflake" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>Aire Acondicionado</h4>
+                    <p>Clima controlado para tu máxima comodidad</p>
+                </div>
+
+                <div class="room-card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-tv" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>TV por Cable</h4>
+                    <p>Canales nacionales e internacionales</p>
+                </div>
+
+                <div class="room-card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-concierge-bell" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>Servicio 24/7</h4>
+                    <p>Recepción y atención disponible todo el día</p>
+                </div>
+
+                <div class="room-card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-broom" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>Limpieza Diaria</h4>
+                    <p>Servicio de limpieza y cambio de ropa de cama</p>
+                </div>
+
+                <div class="room-card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-parking" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <h4>Parqueadero</h4>
+                    <p>Estacionamiento privado y seguro gratuito</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Llamada a la acción final -->
+    <section class="section" style="background: linear-gradient(135deg, #A0956B 0%, #B8A67A 100%); color: white;">
+        <div class="container text-center">
+            <h2 style="color: white; margin-bottom: 1rem;">¿Necesitas Ayuda para Elegir?</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem;">
+                Nuestro equipo está listo para ayudarte a encontrar la habitación perfecta para tu estadía
+            </p>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{% url 'main:contact' %}" class="btn-primary" style="background-color: white; color: #A0956B;">
+                    <i class="fas fa-envelope"></i>
+                    Contactar por Email
+                </a>
+                <a href="https://wa.me/{{ contact_info.whatsapp|cut:' '|cut:'+' }}?text=Hola! Necesito ayuda para elegir la habitación perfecta."
+                   class="btn-primary" style="background-color: #25D366;" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp Directo
+                </a>
+                <a href="tel:{{ contact_info.whatsapp }}" class="btn-primary" style="background-color: #2c3e50;">
+                    <i class="fas fa-phone"></i>
+                    Llamar Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+/* =================================
+   PLACEHOLDERS VISUALES SIN ARCHIVOS MEJORADOS
+   ================================= */
+
+.room-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.room-visual-section {
+    margin-bottom: 1.5rem;
+}
+
+.room-placeholder {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #A0956B 0%, #B8A67A 50%, #D2B48C 100%);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.room-placeholder:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(160, 149, 107, 0.4);
+}
+
+/* Efecto de brillo mejorado */
+.room-placeholder::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.15) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg);
+    animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.placeholder-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    z-index: 2;
+    position: relative;
+}
+
+.placeholder-icon i {
+    margin: 0 0.3rem;
+    animation: bounceIn 1.2s ease-out;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.placeholder-icon i:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) rotate(-90deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.room-placeholder h4 {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    z-index: 2;
+    position: relative;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.room-placeholder p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin: 0 0 1rem 0;
+    z-index: 2;
+    position: relative;
+}
+
+.placeholder-features {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    z-index: 2;
+    position: relative;
+    backdrop-filter: blur(5px);
+}
+
+.future-gallery-info {
+    text-align: center;
+    margin-top: 0.5rem;
+    opacity: 0.7;
+}
+
+.future-gallery-info small {
+    color: #6c6c6c;
+    font-size: 0.85rem;
+}
+
+.future-gallery-info i {
+    color: #A0956B;
+    margin-right: 0.3rem;
+}
+
+.room-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Variaciones de color por tipo de habitación MEJORADAS */
+.room-placeholder[data-room-type="habitacion-individual"] {
+    background: linear-gradient(135deg, #A0956B 0%, #8B7355 100%);
+}
+
+.room-placeholder[data-room-type="habitacion-doble"] {
+    background: linear-gradient(135deg, #B8A67A 0%, #A0956B 100%);
+}
+
+.room-placeholder[data-room-type="suite-familiar"] {
+    background: linear-gradient(135deg, #D2B48C 0%, #B8A67A 100%);
+}
+
+.room-placeholder[data-room-type="habitacion-superior"] {
+    background: linear-gradient(135deg, #A0956B 0%, #D2B48C 50%, #B8A67A 100%);
+}
+
+.room-placeholder[data-room-type="estudio-ejecutivo"] {
+    background: linear-gradient(135deg, #8B7355 0%, #A0956B 50%, #B8A67A 100%);
+}
+
+/* Tags de habitaciones */
+.room-tag {
+    background: #ecf0f1;
+    color: #2c3e50;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.room-tag-premium {
+    background: linear-gradient(135deg, #A0956B, #B8A67A);
+    color: white;
+    font-weight: 600;
+}
+
+/* Efectos hover específicos MEJORADOS */
+.room-placeholder[data-room-type="habitacion-individual"]:hover .placeholder-icon i {
+    animation: pulse 1.5s infinite;
+}
+
+.room-placeholder[data-room-type="habitacion-doble"]:hover .placeholder-icon i {
+    animation: swing 1.2s infinite alternate;
+}
+
+.room-placeholder[data-room-type="suite-familiar"]:hover .placeholder-icon i {
+    animation: tada 1.5s infinite;
+}
+
+.room-placeholder[data-room-type="habitacion-superior"]:hover .placeholder-icon i {
+    animation: bounce 1.2s infinite;
+}
+
+.room-placeholder[data-room-type="estudio-ejecutivo"]:hover .placeholder-icon i {
+    animation: rotate 2s infinite linear;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes swing {
+    0% { transform: rotate(-15deg); }
+    100% { transform: rotate(15deg); }
+}
+
+@keyframes tada {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(0.9) rotate(-8deg); }
+    50% { transform: scale(1.1) rotate(8deg); }
+    75% { transform: scale(1.05) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+/* Responsive mejorado */
+@media (max-width: 768px) {
+    .room-placeholder {
+        height: 200px;
+    }
+
+    .placeholder-icon {
+        font-size: 2.8rem;
+    }
+
+    .room-placeholder h4 {
+        font-size: 1.2rem;
+    }
+
+    .room-placeholder p {
+        font-size: 0.8rem;
+    }
+
+    .room-tag {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.6rem;
+    }
+
+    .rooms-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Estado para cuando se agreguen imágenes reales */
+.room-placeholder.has-images {
+    display: none;
+}
+
+.room-gallery {
+    display: none;
+}
+
+.room-gallery.active {
+    display: block;
+}
+
+/* Mejoras adicionales para room cards */
+.room-card:hover .room-price {
+    color: #8B7355;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+.room-card:hover .btn-primary {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(160, 149, 107, 0.4);
+}
+
+/* Animaciones de entrada escalonadas */
+.room-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.room-card:nth-child(1) { animation-delay: 0.1s; }
+.room-card:nth-child(2) { animation-delay: 0.2s; }
+.room-card:nth-child(3) { animation-delay: 0.3s; }
+.room-card:nth-child(4) { animation-delay: 0.4s; }
+.room-card:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<script>
+// JavaScript mejorado para habitaciones
+document.addEventListener('DOMContentLoaded', function() {
+    // Preparar para futura implementación de imágenes
+    const placeholders = document.querySelectorAll('.room-placeholder');
+
+    placeholders.forEach((placeholder, index) => {
+        placeholder.addEventListener('click', function() {
+            // Efecto visual de "próximamente"
+            const icon = this.querySelector('.placeholder-icon');
+            const originalTransform = icon.style.transform;
+
+            icon.style.transform = 'scale(1.3) rotate(360deg)';
+            icon.style.transition = 'all 0.5s ease';
+
+            setTimeout(() => {
+                icon.style.transform = originalTransform;
+            }, 500);
+
+            // Mensaje mejorado
+            const message = this.querySelector('p');
+            const originalText = message.textContent;
+            message.textContent = '¡Fotos próximamente! 📸';
+            message.style.color = '#fff';
+            message.style.fontWeight = 'bold';
+            message.style.fontSize = '1rem';
+
+            setTimeout(() => {
+                message.textContent = originalText;
+                message.style.color = '';
+                message.style.fontWeight = '';
+                message.style.fontSize = '';
+            }, 2000);
+        });
+
+        // Efecto parallax sutil en hover
+        placeholder.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+
+            this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+        });
+
+        placeholder.addEventListener('mouseleave', function() {
+            this.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+    });
+
+    // Contador animado para las estadísticas
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('div[style*="font-size: 2rem"]');
+                counters.forEach(counter => {
+                    if (!counter.classList.contains('counted')) {
+                        counter.classList.add('counted');
+                        animateCounter(counter);
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+
+    // Observar secciones con contadores
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+
+    function animateCounter(element) {
+        const finalNumber = element.textContent;
+        let currentNumber = 0;
+        const increment = 1;
+        const duration = 1000;
+        const stepTime = duration / parseInt(finalNumber) || 50;
+
+        const timer = setInterval(() => {
+            currentNumber += increment;
+            element.textContent = currentNumber;
+
+            if (currentNumber >= parseInt(finalNumber)) {
+                element.textContent = finalNumber;
+                clearInterval(timer);
+            }
+        }, stepTime);
+    }
+});
+
+// Función para agregar imágenes cuando estén disponibles
+function enableRoomImages(roomId, images) {
+    console.log(`Preparando imágenes para habitación ${roomId}:`, images);
+    // Aquí irá la lógica para mostrar las imágenes reales
+    // Por ahora solo preparamos la estructura
+}
+
+// Función para verificar si existen imágenes
+function checkForRoomImages() {
+    console.log('Verificando imágenes de habitaciones...');
+    // Esta función verificará si existen archivos de imagen
+    // y automáticamente habilitará la galería
+}
+
+// Efectos adicionales de entrada
+function initRoomAnimations() {
+    const cards = document.querySelectorAll('.room-card');
+
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+}
+
+// Inicializar animaciones cuando la página cargue
+window.addEventListener('load', initRoomAnimations);
+</script>
+{% endblock %}
