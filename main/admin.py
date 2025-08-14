@@ -1,5 +1,5 @@
 """
-Configuración del panel de administración para ShortStay Fundadores
+Configuración del panel de administración para Habitaciones Fundadores
 
 IMPORTANTE: Las configuraciones están preparadas para cuando se activen los modelos.
 Por ahora, muchas están comentadas porque los modelos están desactivados.
@@ -33,8 +33,8 @@ from .models import TemporaryData  # Solo este está activado por ahora
 # ==============================================================================
 
 # Personalizar el header y título del admin
-admin.site.site_header = 'ShortStay Fundadores - Panel de Administración'
-admin.site.site_title = 'ShortStay Admin'
+admin.site.site_header = 'Habitaciones Fundadores - Panel de Administración'
+admin.site.site_title = 'Habitaciones Admin'
 admin.site.index_title = 'Gestión del Hotel'
 
 # Personalizar el admin de usuarios por defecto

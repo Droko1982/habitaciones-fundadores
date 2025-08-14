@@ -16,12 +16,12 @@ class BaseView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update({
-            'site_name': 'ShortStay Fundadores',
+            'site_name': 'Habitaciones Fundadores',
             'contact_info': {
                 'whatsapp': '+57 300 123 4567',
-                'email': 'info@shortstay-fundadores.com',
-                'facebook': 'https://facebook.com/shortstay-fundadores',
-                'instagram': 'https://instagram.com/shortstay_fundadores',
+                'email': 'info@Habitaciones-fundadores.com',
+                'facebook': 'https://facebook.com/Habitaciones-fundadores',
+                'instagram': 'https://instagram.com/Habitaciones_fundadores',
 
                 # NUEVA INFORMACIÓN DE UBICACIÓN DETALLADA
                 'location': {
@@ -42,7 +42,7 @@ class BaseView(TemplateView):
                         'google_place': 'https://www.google.com/maps/place/4°32\'02.0"N+75°40\'52.0"W/@4.5339,-75.6811,17z',
                         'waze': 'https://waze.com/ul?q=4.5339,-75.6811',
                         'apple_maps': 'https://maps.apple.com/?q=4.5339,-75.6811',
-                        'share_whatsapp': 'https://api.whatsapp.com/send?text=📍%20ShortStay%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811',
+                        'share_whatsapp': 'https://api.whatsapp.com/send?text=📍%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811',
                         'google_embed': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.8266967756855!2d-75.68609682525833!3d4.533933142950436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38f4f4b9b4b4b5%3A0x1f4b8b9b4b4b4b4b!2sArmenia%2C%20Quind%C3%ADo!5e0!3m2!1ses!2sco!4v1692000000000!5m2!1ses!2sco'
                     },
                     'nearby_places': [
@@ -149,7 +149,7 @@ class HomeView(BaseView):
         context = super().get_context_data(**kwargs)
         context.update({
             'page_title': 'Inicio',
-            'hero_title': 'Bienvenido a ShortStay Fundadores',
+            'hero_title': 'Bienvenido a Habitaciones Fundadores',
             'hero_subtitle': 'Tu hogar temporal en el corazón de la ciudad',
         })
         return context
@@ -642,7 +642,7 @@ def get_nearby_places():
     return sorted(places, key=lambda x: extract_minutes(x['distance']))
 
 
-def generate_directions_message(destination='ShortStay Fundadores'):
+def generate_directions_message(destination='Habitaciones Fundadores'):
     """
     Genera mensaje de direcciones para WhatsApp
     """

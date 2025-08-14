@@ -1,5 +1,5 @@
 """
-URLs para la aplicación main de ShortStay Fundadores
+URLs para la aplicación main de Habitaciones Fundadores
 """
 from django.urls import path, re_path
 from django.views.generic import RedirectView
@@ -140,8 +140,8 @@ campaign_patterns = [
     path('descuento/', RedirectView.as_view(pattern_name='main:contact', permanent=False)),
 
     # URLs para redes sociales
-    path('facebook/', lambda request: redirect('https://facebook.com/shortstay-fundadores')),
-    path('instagram/', lambda request: redirect('https://instagram.com/shortstay_fundadores')),
+    path('facebook/', lambda request: redirect('https://facebook.com/Habitaciones-fundadores')),
+    path('instagram/', lambda request: redirect('https://instagram.com/Habitaciones_fundadores')),
     path('maps/', lambda request: redirect('https://www.google.com/maps?q=4.5339,-75.6811')),
 
     # URL corta para WhatsApp
@@ -170,7 +170,7 @@ def custom_404_handler(request, exception=None):
     from django.shortcuts import render
 
     context = {
-        'site_name': 'ShortStay Fundadores',
+        'site_name': 'Habitaciones Fundadores',
         'requested_url': request.path,
         'suggested_urls': [
             {'name': 'Inicio', 'url': '/'},

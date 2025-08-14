@@ -1,5 +1,5 @@
 """
-Modelos para la aplicación main de ShortStay Fundadores
+Modelos para la aplicación main de Habitaciones Fundadores
 
 IMPORTANTE: Estos modelos están preparados para implementación futura.
 Por ahora, el sitio funciona sin base de datos usando datos hardcodeados.
@@ -284,7 +284,7 @@ class ActiveModel(models.Model):
 #     """
 #     Configuraciones del sitio web
 #     """
-#     site_name = models.CharField(max_length=200, default='ShortStay Fundadores', verbose_name='Nombre del sitio')
+#     site_name = models.CharField(max_length=200, default='Habitaciones Fundadores', verbose_name='Nombre del sitio')
 #     site_description = models.TextField(verbose_name='Descripción del sitio')
 #     contact_email = models.EmailField(verbose_name='Email de contacto')
 #     contact_phone = models.CharField(max_length=20, verbose_name='Teléfono de contacto')
