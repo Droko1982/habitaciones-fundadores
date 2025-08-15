@@ -1,0 +1,11 @@
+Django==5.2.5
+gunicorn==21.2.0
+whitenoise==6.6.0
+python-decouple==3.8
+
+# Para futuras funcionalidades (opcional)
+Pillow==10.1.0
+requests==2.31.0
+
+# Para desarrollo local (Railway ignora estos)
+# django-debug-toolbar==4.2.0
