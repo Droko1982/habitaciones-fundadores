@@ -6,7 +6,7 @@
     <!-- Header de página -->
     <section class="hero" style="padding: 2rem 0;">
         <div class="container">
-            <h1>Información</h1>
+            <h1>Sobre Nosotros</h1>
             <p>Todo lo que necesitas saber sobre Habitaciones Fundadores</p>
         </div>
     </section>
@@ -14,45 +14,28 @@
     <!-- Sobre nosotros -->
     <section class="section">
         <div class="container">
-            <h2 class="section-title">Sobre Nosotros</h2>
-            <div class="contact-form" style="max-width: 800px;">
+            <div class="contact-form" style="max-width: 1000px;">
                 <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
-                    Habitaciones Fundadores es más que un lugar para hospedarse; es tu hogar temporal en el corazón de Armenia, Quindío.
-                    Nos especializamos en ofrecer estadías cortas con todas las comodidades que necesitas para sentirte como en casa.
+                    ✨ Habitaciones Fundadores ✨
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Tu punto de partida ideal para descubrir Armenia, Quindío.
+                    Nos encontramos en una ubicación privilegiada, en el norte de la ciudad, rodeados de parques, naturaleza y con acceso rápido a todo lo que necesitas.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    📍 A solo 100 m del Parque Fundadores y 300 m del Parque de la Vida, perfectos para caminar y disfrutar del aire libre.
+                    🏥 Muy cerca de la Clínica San Rafael (100 m) y del Complejo de Clínicas (Clínica Central y Clínica del Café, a 300 m).
+                    🛒 A pocos minutos del Centro Comercial Unicentro y a solo 5 minutos en vehículo del centro de Armenia y la Universidad del Quindío.
+                    🚗 Parqueadero privado de pago disponible las 24 horas a 300 m.
+                    🛍️ Para tu comodidad, tienes un Oxxo a 70 m y un D1 a 200 m.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Nuestras habitaciones ofrecen un ambiente acogedor y tranquilo, perfecto para descansar después de recorrer la ciudad o de un viaje de trabajo.
+                    La zona es segura, bien conectada y con la esencia de un verdadero hogar temporal.
                 </p>
                 <p style="font-size: 1.1rem; line-height: 1.8;">
-                    Ubicados estratégicamente en el barrio Fundadores, ofrecemos fácil acceso a los principales puntos de interés 
-                    de la ciudad, restaurantes, centros comerciales y zonas de entretenimiento.
+                    👉 Ven y disfruta de Armenia con la comodidad y cercanía que solo Habitaciones Fundadores puede ofrecer.
                 </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Servicios -->
-    <section class="section" style="background-color: white;">
-        <div class="container">
-            <h2 class="section-title">Nuestros Servicios</h2>
-            <div class="rooms-grid">
-                {% for service in services %}
-                <div class="room-card" style="text-align: center;">
-                    {% if 'Recepción' in service %}
-                        <i class="fas fa-concierge-bell" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% elif 'Wi-Fi' in service %}
-                        <i class="fas fa-wifi" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% elif 'limpieza' in service %}
-                        <i class="fas fa-broom" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% elif 'Aire' in service %}
-                        <i class="fas fa-snowflake" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% elif 'Televisión' in service %}
-                        <i class="fas fa-tv" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% elif 'Parqueadero' in service %}
-                        <i class="fas fa-parking" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% else %}
-                        <i class="fas fa-check-circle" style="font-size: 2rem; color: #e74c3c; margin-bottom: 1rem;"></i>
-                    {% endif %}
-                    <h3>{{ service }}</h3>
-                </div>
-                {% endfor %}
             </div>
         </div>
     </section>
@@ -66,22 +49,21 @@
                     <h3 style="color: #2c3e50; margin-bottom: 1rem;">{{ location.address }}</h3>
                     <h4 style="color: #3498db; margin-bottom: 1rem;">{{ location.city }}</h4>
                     <p style="font-size: 1.1rem; line-height: 1.6;">{{ location.description }}</p>
-                    
+
                     <div style="margin-top: 2rem;">
                         <h4 style="color: #2c3e50; margin-bottom: 1rem;">Puntos de Interés Cercanos:</h4>
                         <ul class="room-features">
                             <li>Centro Comercial Portal del Quindío - 5 min</li>
-                            <li>Estación del Cable - 10 min</li>
                             <li>Catedral de Armenia - 8 min</li>
                             <li>Parque de la Vida - 15 min</li>
                             <li>Aeropuerto El Edén - 20 min</li>
                         </ul>
                     </div>
                 </div>
-                
+
                 <!-- SECCIÓN CORREGIDA: UBICACIÓN CON ENLACES INTELIGENTES -->
                 <div class="room-card" style="text-align: center; padding: 3rem;">
-                    <i class="fas fa-map-marked-alt" style="font-size: 4rem; color: #3498db; margin-bottom: 1rem;"></i>
+                    <i class="fas fa-map-marked-alt" style="font-size: 4rem; color: #A0956B; margin-bottom: 1rem;"></i>
                     <h3>Excelente Ubicación</h3>
                     <p>En el corazón de Armenia, con fácil acceso a todo lo que necesitas.</p>
 
@@ -94,13 +76,6 @@
                             Abrir en Google Maps
                         </a>
 
-                        <!-- Direcciones paso a paso -->
-                        <a href="https://www.google.com/maps/dir//4.5339,-75.6811"
-                           class="btn-primary" style="background-color: #27ae60;" target="_blank">
-                            <i class="fas fa-route"></i>
-                            Obtener Direcciones
-                        </a>
-
                         <!-- Waze para navegación optimizada -->
                         <a href="https://waze.com/ul?q=4.5339,-75.6811"
                            class="btn-primary" style="background-color: #33ccff;" target="_blank">
@@ -109,7 +84,7 @@
                         </a>
 
                         <!-- Compartir ubicación por WhatsApp -->
-                        <a href="https://api.whatsapp.com/send?text=📍%20Habitaciones%20Fundadores%20-%20Nuestra%20ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811"
+                        <a href="https://api.whatsapp.com/send?text=🏨%20Habitaciones%20Fundadores%20-%20Nuestra%20ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811"
                            class="btn-primary" style="background-color: #25D366;" target="_blank">
                             <i class="fab fa-whatsapp"></i>
                             Compartir Ubicación
@@ -138,10 +113,7 @@
                             <i class="fas fa-check text-success"></i> Permitido
                         </h4>
                         <ul class="room-features">
-                            <li>Mascotas pequeñas (previa consulta)</li>
-                            <li>Fumadores en zonas designadas</li>
-                            <li>Huéspedes adicionales</li>
-                            <li>Cocinar en habitaciones con cocina</li>
+                            <li>Pendiente...</li>
                         </ul>
                     </div>
 
@@ -160,7 +132,7 @@
                             </li>
                             <li style="padding: 0.3rem 0; color: #e74c3c;">
                                 <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
-                                Mascotas grandes sin autorización
+                                Mascotas domesticas
                             </li>
                             <li style="padding: 0.3rem 0; color: #e74c3c;">
                                 <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
@@ -173,7 +145,7 @@
         </div>
     </section>
 
-    <!-- Nueva sección: Información adicional para huéspedes -->
+    <!-- Nueva sección: Información útil para huéspedes -->
     <section class="section">
         <div class="container">
             <h2 class="section-title">Información Útil</h2>
@@ -181,7 +153,7 @@
                 <div class="room-card" style="text-align: center;">
                     <i class="fas fa-clock" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
                     <h3>Horarios</h3>
-                    <p><strong>Check-in:</strong> 3:00 PM<br>
+                    <p><strong>Check-in:</strong> 2:00 PM<br>
                        <strong>Check-out:</strong> 12:00 PM<br>
                        <strong>Recepción:</strong> 24 horas</p>
                 </div>
@@ -189,7 +161,7 @@
                 <div class="room-card" style="text-align: center;">
                     <i class="fas fa-credit-card" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
                     <h3>Métodos de Pago</h3>
-                    <p>Efectivo, Transferencia bancaria, Tarjeta de crédito/débito, PSE, Nequi, Daviplata</p>
+                    <p>Efectivo<br>Transferencia bancaria<br>Nequi</p>
                 </div>
 
                 <div class="room-card" style="text-align: center;">
@@ -201,7 +173,19 @@
                 <div class="room-card" style="text-align: center;">
                     <i class="fas fa-language" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
                     <h3>Idiomas</h3>
-                    <p>Español (nativo)<br>Inglés (básico)<br>Personal multilingüe disponible</p>
+                    <p>Español<br>Inglés<br>Frances</p>
+                </div>
+
+                <div class="room-card" style="text-align: center;">
+                    <i class="fas fa-clock" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
+                    <h3>Recepción</h3>
+                    <p>24 horas<br>Todos los días</p>
+                </div>
+
+                <div class="room-card" style="text-align: center;">
+                    <i class="fas fa-headset" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
+                    <h3>Atención Telefónica</h3>
+                    <p>6:00 AM - 11:00 PM<br>Todos los días</p>
                 </div>
             </div>
         </div>
@@ -227,6 +211,15 @@
         font-size: 0.9rem;
         padding: 0.7rem 1.2rem;
     }
+
+    /* Responsive para tabla */
+    table {
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        padding: 0.7rem 0.5rem !important;
+    }
 }
 
 /* Estilos adicionales para los nuevos botones de mapas */
@@ -248,6 +241,295 @@
 .room-card .btn-primary[style*="background-color: #000000"]:hover {
     background-color: #333333 !important;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* =================================
+   EFECTOS HOVER PARA SECCIONES DE INFO - ESTILO SERVICIOS
+   ================================= */
+
+/* Efectos para tarjetas de información útil */
+.room-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(160, 149, 107, 0.3);
+    border-color: #A0956B;
+}
+
+/* Efectos para iconos dentro de las tarjetas */
+.room-card i {
+    transition: all 0.3s ease;
+}
+
+.room-card:hover i {
+    transform: scale(1.1);
+}
+
+/* Efectos específicos para diferentes tipos de iconos */
+.room-card:hover .fas.fa-clock {
+    animation: tickTock 1s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-credit-card {
+    animation: cardFlip 1.5s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-shield-alt {
+    animation: shieldPulse 1.2s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-language {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-headset {
+    animation: headsetWave 1.5s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-map-marker-alt,
+.room-card:hover .fas.fa-map-marked-alt {
+    animation: mapPinBounce 1.2s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-phone {
+    animation: phoneRing 0.8s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-envelope {
+    animation: envelopeFloat 2s ease-in-out infinite;
+}
+
+.room-card:hover .fab.fa-whatsapp {
+    animation: whatsappSpin 1.5s ease-in-out infinite;
+}
+
+.room-card:hover .fab.fa-google,
+.room-card:hover .fab.fa-apple {
+    animation: brandPulse 1s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-route {
+    animation: routePulse 1s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-car {
+    animation: carMove 1.5s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-check {
+    animation: checkmark 1s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-times {
+    animation: xMark 1s ease-in-out infinite;
+}
+
+/* Animaciones específicas */
+@keyframes tickTock {
+    0%, 100% { transform: scale(1.1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-10deg); }
+    75% { transform: scale(1.1) rotate(10deg); }
+}
+
+@keyframes cardFlip {
+    0%, 100% { transform: scale(1.1) rotateY(0deg); }
+    50% { transform: scale(1.1) rotateY(180deg); }
+}
+
+@keyframes shieldPulse {
+    0%, 100% { transform: scale(1.1); }
+    50% { transform: scale(1.3); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-8px); }
+}
+
+@keyframes headsetWave {
+    0%, 100% { transform: scale(1.1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+}
+
+@keyframes mapPinBounce {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-8px); }
+}
+
+@keyframes phoneRing {
+    0%, 100% { transform: scale(1.1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-15deg); }
+    75% { transform: scale(1.1) rotate(15deg); }
+}
+
+@keyframes envelopeFloat {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-5px); }
+}
+
+@keyframes whatsappSpin {
+    0% { transform: scale(1.1) rotate(0deg); }
+    100% { transform: scale(1.1) rotate(360deg); }
+}
+
+@keyframes brandPulse {
+    0%, 100% { transform: scale(1.1); }
+    50% { transform: scale(1.25); }
+}
+
+@keyframes routePulse {
+    0%, 100% { transform: scale(1.1); }
+    50% { transform: scale(1.3); }
+}
+
+@keyframes carMove {
+    0%, 100% { transform: scale(1.1) translateX(0); }
+    50% { transform: scale(1.1) translateX(3px); }
+}
+
+@keyframes checkmark {
+    0%, 100% { transform: scale(1.1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes xMark {
+    0%, 100% { transform: scale(1.1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(15deg); }
+}
+
+/* Efectos para botones de mapas con colores específicos */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(160, 149, 107, 0.4);
+}
+
+/* Google Maps - azul */
+.btn-primary[style*="background-color: #4285f4"]:hover {
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.4);
+}
+
+/* Verde (direcciones) */
+.btn-primary[style*="background-color: #27ae60"]:hover {
+    box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+}
+
+/* Waze - cyan */
+.btn-primary[style*="background-color: #33ccff"]:hover {
+    box-shadow: 0 8px 25px rgba(51, 204, 255, 0.4);
+}
+
+/* WhatsApp - verde */
+.btn-primary[style*="background-color: #25D366"]:hover {
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* Apple Maps - negro */
+.btn-primary[style*="background-color: #000000"]:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Efectos para secciones con grid de políticas */
+.rooms-grid .room-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.rooms-grid .room-card:hover {
+    border-color: #A0956B;
+    background-color: rgba(160, 149, 107, 0.05);
+}
+
+/* Efectos para texto con emojis */
+.contact-form p:hover {
+    transform: translateX(5px);
+    transition: transform 0.3s ease;
+}
+
+/* Efectos para headers con iconos */
+h3:hover i, h4:hover i {
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+/* Efectos hover para listas */
+.room-features li:hover {
+    color: #A0956B;
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+}
+
+/* Efectos hover para elementos de contacto */
+.contact-item:hover {
+    transform: translateX(5px);
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover i {
+    transform: scale(1.15);
+}
+
+/* Efectos para la sección de ubicación principal */
+.room-card[style*="text-align: center; padding: 3rem;"]:hover {
+    background: linear-gradient(135deg, rgba(160, 149, 107, 0.1), rgba(160, 149, 107, 0.05));
+}
+
+/* Responsive - mantener efectos en móviles pero más sutiles */
+@media (max-width: 768px) {
+    .room-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(160, 149, 107, 0.25);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(160, 149, 107, 0.3);
+    }
+}
+
+/* Efectos especiales para elementos interactivos */
+.room-card:hover h3,
+.room-card:hover h4 {
+    color: #A0956B;
+    transition: color 0.3s ease;
+}
+
+/* Animación de entrada suave para todos los elementos hover */
+.room-card,
+.btn-primary,
+.contact-item {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efectos adicionales para listas de políticas */
+ul[style*="list-style: none"] li:hover {
+    transform: translateX(5px);
+    transition: all 0.3s ease;
+}
+
+ul[style*="list-style: none"] li:hover i {
+    transform: scale(1.2);
+    transition: all 0.3s ease;
+}
+
+/* Efectos para párrafos descriptivos */
+.contact-form p:hover {
+    color: #2c2c2c;
+    transition: color 0.3s ease;
 }
 </style>
 {% endblock %}

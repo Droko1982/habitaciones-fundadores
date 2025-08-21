@@ -133,7 +133,7 @@
                             <a href="{% url 'main:info' %}" class="nav-link"
                                {% if request.resolver_match.url_name == 'info' %}aria-current="page"{% endif %}>
                                 <i class="fas fa-info-circle" aria-hidden="true"></i>
-                                <span>Información</span>
+                                <span>Sobre Nosotros</span>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -180,7 +180,7 @@
                         </div>
                         <h3 class="footer-title">{{ site_name }}</h3>
                     </a>
-                    <p class="footer-subtitle">Tu hogar temporal en el corazón de Armenia, Quindío</p>
+                    <p class="footer-subtitle">Tu hogar temporal en el corazón de Armenia, Quindío.</p>
                 </div>
 
                 <!-- Contacto mejorado -->
@@ -215,26 +215,19 @@
                         <li style="margin-bottom: 0.5rem;">
                             <a href="{% url 'main:rooms' %}" style="color: #9a9a9a; text-decoration: none;">
                                 <i class="fas fa-bed" style="margin-right: 0.5rem;"></i>
-                                Nuestras Habitaciones
+                                Habitaciones
                             </a>
                         </li>
                         <li style="margin-bottom: 0.5rem;">
                             <a href="{% url 'main:info' %}" style="color: #9a9a9a; text-decoration: none;">
                                 <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
-                                Información General
+                                Sobre Nosotros
                             </a>
                         </li>
                         <li style="margin-bottom: 0.5rem;">
                             <a href="{% url 'main:contact' %}" style="color: #9a9a9a; text-decoration: none;">
-                                <i class="fas fa-calendar-check" style="margin-right: 0.5rem;"></i>
-                                Reservar Ahora
-                            </a>
-                        </li>
-                        <li style="margin-bottom: 0.5rem;">
-                            <a href="{{ contact_info.location.maps.google_maps }}"
-                               target="_blank" rel="noopener" style="color: #9a9a9a; text-decoration: none;">
-                                <i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>
-                                Cómo Llegar
+                                <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>
+                                Contacto
                             </a>
                         </li>
                     </ul>
@@ -252,27 +245,6 @@
                            target="_blank" rel="noopener" aria-label="Síguenos en Instagram">
                             <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
-                        <a href="https://wa.me/{{ contact_info.whatsapp|cut:' '|cut:'+' }}" class="social-link"
-                           target="_blank" rel="noopener" aria-label="Contáctanos por WhatsApp"
-                           style="background-color: #25D366;">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                        </a>
-                        <a href="mailto:{{ contact_info.email }}" class="social-link"
-                           aria-label="Envíanos un email" style="background-color: #6c6c6c;">
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                    <!-- Información adicional -->
-                    <div style="margin-top: 1rem;">
-                        <p style="font-size: 0.9rem; color: #9a9a9a; margin-bottom: 0.5rem;">
-                            <i class="fas fa-clock" style="margin-right: 0.3rem;"></i>
-                            Atención 24/7
-                        </p>
-                        <p style="font-size: 0.9rem; color: #9a9a9a;">
-                            <i class="fas fa-shield-alt" style="margin-right: 0.3rem;"></i>
-                            Reservas seguras
-                        </p>
                     </div>
                 </div>
             </div>
@@ -282,7 +254,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
                         <p>&copy; {% now "Y" %} {{ site_name }}. Todos los derechos reservados.</p>
-                        <p>Desarrollado con ❤️ en Armenia, Quindío</p>
+                        <p>Desarrollado con ❤️ en Armenia, Quindío.</p>
                     </div>
                     <div style="font-size: 0.9rem;">
                         <a href="#" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Términos y Condiciones</a>

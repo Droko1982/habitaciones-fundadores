@@ -14,7 +14,6 @@
     <!-- Formulario de contacto MEJORADO -->
     <section class="section">
         <div class="container">
-            <h2 class="section-title">Envíanos un Mensaje</h2>
             <form class="contact-form" method="post" id="contactForm">
                 {% csrf_token %}
 
@@ -72,7 +71,7 @@
                         </div>
                     </div>
 
-                    <!-- NUEVO: Selección de Habitación Específica -->
+                    <!-- NUEVO: Selección de Habitación Específica CON CARACTERÍSTICAS SIMPLIFICADAS -->
                     <div class="form-group">
                         <label for="habitacion">Seleccionar Habitación *</label>
                         <select id="habitacion" name="habitacion" required class="room-selector">
@@ -83,6 +82,7 @@
                                     data-type="{{ room.type }}"
                                     data-features="{{ room.features_text }}">
                                 {{ room.number }} - {{ room.name }} ({{ room.type }}) - ${{ room.price|floatformat:0 }} COP/noche
+                                {% if room.features_text %} - {{ room.features_text }}{% endif %}
                             </option>
                             {% endfor %}
                         </select>
@@ -102,9 +102,6 @@
                         <select id="huespedes" name="huespedes" class="form-select">
                             <option value="1">1 huésped</option>
                             <option value="2">2 huéspedes</option>
-                            <option value="3">3 huéspedes</option>
-                            <option value="4">4 huéspedes</option>
-                            <option value="5+">5 o más huéspedes</option>
                         </select>
                     </div>
                 </div>
@@ -197,33 +194,11 @@
                         </a>
 
                         <!-- Compartir ubicación por WhatsApp -->
-                        <a href="https://api.whatsapp.com/send?text=📍%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811"
+                        <a href="https://api.whatsapp.com/send?text=🏨%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811"
                            class="btn-primary" style="background-color: #25D366;" target="_blank">
                             <i class="fab fa-whatsapp"></i>
                             Compartir Ubicación
                         </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Horarios de atención -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Horarios de Atención</h2>
-            <div class="contact-form" style="max-width: 600px;">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
-                    <div style="text-align: center; padding: 1rem; background: white; border-radius: 10px;">
-                        <i class="fas fa-clock" style="font-size: 2rem; color: #A0956B; margin-bottom: 0.5rem;"></i>
-                        <h4>Recepción</h4>
-                        <p><strong>24 horas</strong><br>Todos los días</p>
-                    </div>
-
-                    <div style="text-align: center; padding: 1rem; background: white; border-radius: 10px;">
-                        <i class="fas fa-headset" style="font-size: 2rem; color: #A0956B; margin-bottom: 0.5rem;"></i>
-                        <h4>Atención Telefónica</h4>
-                        <p><strong>6:00 AM - 11:00 PM</strong><br>Todos los días</p>
                     </div>
                 </div>
             </div>
@@ -383,7 +358,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     }
 });
 
-// Funcionalidad para vista previa de habitación
+// Funcionalidad para vista previa de habitación CON CARACTERÍSTICAS SIMPLIFICADAS
 document.getElementById('habitacion').addEventListener('change', function() {
     const selectedOption = this.options[this.selectedIndex];
     const preview = document.getElementById('room-preview');
@@ -396,7 +371,15 @@ document.getElementById('habitacion').addEventListener('change', function() {
 
         document.getElementById('preview-name').textContent = `${roomName} (${roomType})`;
         document.getElementById('preview-price').textContent = `$${parseInt(roomPrice).toLocaleString('es-CO')} COP / noche`;
-        document.getElementById('preview-features').textContent = roomFeatures || 'Wi-Fi, Aire acondicionado, TV';
+
+        // Mostrar solo las características específicas (baños y balcón)
+        let featuresText = '';
+        if (roomFeatures) {
+            featuresText = roomFeatures;
+        } else {
+            featuresText = 'Características estándar incluidas';
+        }
+        document.getElementById('preview-features').textContent = featuresText;
 
         preview.style.display = 'block';
     } else {

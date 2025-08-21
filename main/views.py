@@ -25,7 +25,7 @@ class BaseView(TemplateView):
 
                 # NUEVA INFORMACIÓN DE UBICACIÓN DETALLADA
                 'location': {
-                    'address': 'Calle Principal #123, Fundadores',
+                    'address': 'Calle 15 Numero 2 Norte 15, Fundadores',
                     'city': 'Armenia, Quindío',
                     'country': 'Colombia',
                     'postal_code': '630001',
@@ -42,7 +42,7 @@ class BaseView(TemplateView):
                         'google_place': 'https://www.google.com/maps/place/4°32\'02.0"N+75°40\'52.0"W/@4.5339,-75.6811,17z',
                         'waze': 'https://waze.com/ul?q=4.5339,-75.6811',
                         'apple_maps': 'https://maps.apple.com/?q=4.5339,-75.6811',
-                        'share_whatsapp': 'https://api.whatsapp.com/send?text=📍%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811',
+                        'share_whatsapp': 'https://api.whatsapp.com/send?text=🏨%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811',
                         'google_embed': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.8266967756855!2d-75.68609682525833!3d4.533933142950436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38f4f4b9b4b4b5%3A0x1f4b8b9b4b4b4b4b!2sArmenia%2C%20Quind%C3%ADo!5e0!3m2!1ses!2sco!4v1692000000000!5m2!1ses!2sco'
                     },
                     'nearby_places': [
@@ -61,14 +61,6 @@ class BaseView(TemplateView):
                             'type': 'shopping',
                             'icon': 'fas fa-shopping-cart',
                             'description': 'Centro comercial principal'
-                        },
-                        {
-                            'name': 'Estación del Cable',
-                            'distance': '10 min',
-                            'distance_km': '3 km',
-                            'type': 'transport',
-                            'icon': 'fas fa-mountain',
-                            'description': 'Estación del teleférico'
                         },
                         {
                             'name': 'Catedral de Armenia',
@@ -157,7 +149,7 @@ class HomeView(BaseView):
 
 class RoomsView(BaseView):
     """
-    Vista de habitaciones disponibles - SIN IMÁGENES (listo para agregar después)
+    Vista de habitaciones disponibles - 5 HABITACIONES ESPECÍFICAS (SIMPLIFICADAS)
     """
     template_name = 'main/rooms.html'
 
@@ -168,49 +160,43 @@ class RoomsView(BaseView):
             'rooms': [
                 {
                     'id': 1,
-                    'name': 'Habitación Individual',
-                    'description': 'Cómoda habitación para una persona con todas las comodidades básicas',
-                    'price': 80000,
-                    'features': ['Wi-Fi gratuito', 'Aire acondicionado', 'TV por cable', 'Escritorio'],
-                    # Preparado para imágenes futuras - por ahora comentado
-                    # 'images': ['images/rooms/individual_1.jpg', 'images/rooms/individual_2.jpg'],
-                    # 'main_image': 'images/rooms/individual_main.jpg'
+                    'name': 'Habitación 1',
+                    'description': 'Habitación cómoda y acogedora para tu estadía',
+                    'price': 90000,  # $90.000
+                    'features': [],
+                    'features_text': 'Baño compartido',
                 },
                 {
                     'id': 2,
-                    'name': 'Habitación Doble',
-                    'description': 'Perfecta para parejas o dos personas con espacio adicional',
-                    'price': 120000,
-                    'features': ['Wi-Fi gratuito', 'Aire acondicionado', 'TV por cable', 'Minibar', 'Balcón privado'],
-                    # 'images': ['images/rooms/doble_1.jpg', 'images/rooms/doble_2.jpg'],
-                    # 'main_image': 'images/rooms/doble_main.jpg'
+                    'name': 'Habitación 2',
+                    'description': 'Excelente opción con todas las comodidades básicas',
+                    'price': 80000,  # $80.000
+                    'features': [],
+                    'features_text': 'Baño compartido',
                 },
                 {
                     'id': 3,
-                    'name': 'Suite Familiar',
-                    'description': 'Amplio espacio para toda la familia con cocina equipada',
-                    'price': 180000,
-                    'features': ['Wi-Fi gratuito', 'Aire acondicionado', 'TV por cable', 'Minibar', 'Cocina completa', 'Sala de estar'],
-                    # 'images': ['images/rooms/suite_1.jpg', 'images/rooms/suite_2.jpg'],
-                    # 'main_image': 'images/rooms/suite_main.jpg'
+                    'name': 'Habitación 3',
+                    'description': 'Opción cómoda para tu estadía en Armenia',
+                    'price': 70000,  # $70.000
+                    'features': [],
+                    'features_text': 'Baño compartido',
                 },
                 {
                     'id': 4,
-                    'name': 'Habitación Superior',
-                    'description': 'Habitación premium con vistas panorámicas y amenidades exclusivas',
-                    'price': 150000,
-                    'features': ['Wi-Fi gratuito', 'Aire acondicionado', 'TV Smart', 'Minibar', 'Vista panorámica', 'Cafetera', 'Caja fuerte'],
-                    # 'images': ['images/rooms/superior_1.jpg', 'images/rooms/superior_2.jpg'],
-                    # 'main_image': 'images/rooms/superior_main.jpg'
+                    'name': 'Habitación 4',
+                    'description': 'Habitación con baño privado y hermoso balcón',
+                    'price': 115000,  # $115.000
+                    'features': [],
+                    'features_text': 'Baño privado, Balcón',
                 },
                 {
                     'id': 5,
-                    'name': 'Estudio Ejecutivo',
-                    'description': 'Ideal para viajeros de negocios con área de trabajo dedicada',
-                    'price': 140000,
-                    'features': ['Wi-Fi de alta velocidad', 'Aire acondicionado', 'TV Smart', 'Escritorio ejecutivo', 'Impresora', 'Minibar', 'Zona de trabajo'],
-                    # 'images': ['images/rooms/ejecutivo_1.jpg', 'images/rooms/ejecutivo_2.jpg'],
-                    # 'main_image': 'images/rooms/ejecutivo_main.jpg'
+                    'name': 'Habitación 5',
+                    'description': 'Habitación superior con baño privado para mayor privacidad',
+                    'price': 100000,  # $100.000
+                    'features': [],
+                    'features_text': 'Baño privado',
                 }
             ]
         })
@@ -227,16 +213,8 @@ class InfoView(BaseView):
         context = super().get_context_data(**kwargs)
         context.update({
             'page_title': 'Información',
-            'services': [
-                'Recepción 24 horas',
-                'Wi-Fi gratuito',
-                'Servicio de limpieza',
-                'Aire acondicionado',
-                'Televisión por cable',
-                'Parqueadero privado'
-            ],
             'location': {
-                'address': 'Calle Principal #123, Fundadores',
+                'address': 'Calle 15 Numero 2 Norte 15, Fundadores',
                 'city': 'Armenia, Quindío',
                 'description': 'Ubicado en el corazón de Armenia, cerca de los principales sitios de interés.'
             },
@@ -278,192 +256,99 @@ class InfoView(BaseView):
 
 class ContactView(BaseView):
     """
-    Vista de contacto y formulario MEJORADA
+    Vista de contacto y formulario MEJORADA - HABITACIONES ESPECÍFICAS (SIMPLIFICADAS)
     """
     template_name = 'main/contact.html'
 
     def get_available_rooms(self):
         """
-        Devuelve las habitaciones específicas disponibles
+        Devuelve las 5 habitaciones específicas disponibles (SIMPLIFICADAS)
         En una implementación real, esto vendría de la base de datos
         """
         return [
-            # HABITACIONES INDIVIDUALES
+            # HABITACIÓN 1
             {
-                'id': 'R101',
-                'number': 'Habitación 101',
-                'name': 'Individual Superior',
-                'type': 'Individual',
-                'price': 85000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV', 'Escritorio', 'Vista jardín'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV, Escritorio, Vista jardín',
+                'id': 'H001',
+                'number': 'Habitación 1',
+                'name': 'Habitación 1',
+                'type': 'Estándar',
+                'price': 90000,  # $90.000
+                'features': ['Baño compartido'],
+                'features_text': 'Baño compartido',
                 'available': True,
                 'floor': 1,
-                'capacity': 1,
+                'capacity': 2,  # Máximo 2 huéspedes
                 'size_m2': 20,
-                'bed_type': 'Cama sencilla'
+                'bed_type': 'Cama doble',
+                'bathroom': 'Compartido'
             },
+
+            # HABITACIÓN 2
             {
-                'id': 'R102',
-                'number': 'Habitación 102',
-                'name': 'Individual Estándar',
-                'type': 'Individual',
-                'price': 75000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV',
+                'id': 'H002',
+                'number': 'Habitación 2',
+                'name': 'Habitación 2',
+                'type': 'Estándar',
+                'price': 80000,  # $80.000
+                'features': ['Baño compartido'],
+                'features_text': 'Baño compartido',
                 'available': True,
                 'floor': 1,
-                'capacity': 1,
+                'capacity': 2,  # Máximo 2 huéspedes
                 'size_m2': 18,
-                'bed_type': 'Cama sencilla'
+                'bed_type': 'Cama doble',
+                'bathroom': 'Compartido'
             },
 
-            # HABITACIONES DOBLES
+            # HABITACIÓN 3
             {
-                'id': 'R201',
-                'number': 'Habitación 201',
-                'name': 'Doble Deluxe',
-                'type': 'Doble',
-                'price': 130000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV', 'Minibar', 'Balcón'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV, Minibar, Balcón',
+                'id': 'H003',
+                'number': 'Habitación 3',
+                'name': 'Habitación 3',
+                'type': 'Económica',
+                'price': 70000,  # $70.000
+                'features': ['Baño compartido'],
+                'features_text': 'Baño compartido',
+                'available': True,
+                'floor': 1,
+                'capacity': 2,  # Máximo 2 huéspedes
+                'size_m2': 16,
+                'bed_type': 'Cama doble',
+                'bathroom': 'Compartido'
+            },
+
+            # HABITACIÓN 4
+            {
+                'id': 'H004',
+                'number': 'Habitación 4',
+                'name': 'Habitación 4',
+                'type': 'Premium',
+                'price': 115000,  # $115.000
+                'features': ['Baño privado', 'Balcón'],
+                'features_text': 'Baño privado, Balcón',
                 'available': True,
                 'floor': 2,
-                'capacity': 2,
+                'capacity': 2,  # Máximo 2 huéspedes
                 'size_m2': 25,
-                'bed_type': 'Cama doble'
+                'bed_type': 'Cama Queen',
+                'bathroom': 'Privado con balcón'
             },
+
+            # HABITACIÓN 5
             {
-                'id': 'R202',
-                'number': 'Habitación 202',
-                'name': 'Doble Estándar',
-                'type': 'Doble',
-                'price': 115000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV', 'Minibar'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV, Minibar',
+                'id': 'H005',
+                'number': 'Habitación 5',
+                'name': 'Habitación 5',
+                'type': 'Superior',
+                'price': 100000,  # $100.000
+                'features': ['Baño privado'],
+                'features_text': 'Baño privado',
                 'available': True,
                 'floor': 2,
-                'capacity': 2,
+                'capacity': 2,  # Máximo 2 huéspedes
                 'size_m2': 22,
-                'bed_type': 'Cama doble'
-            },
-            {
-                'id': 'R203',
-                'number': 'Habitación 203',
-                'name': 'Doble Vista Jardín',
-                'type': 'Doble',
-                'price': 125000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV', 'Minibar', 'Vista jardín'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV, Minibar, Vista jardín',
-                'available': True,
-                'floor': 2,
-                'capacity': 2,
-                'size_m2': 24,
-                'bed_type': 'Cama doble'
-            },
-
-            # HABITACIONES SUPERIORES
-            {
-                'id': 'R301',
-                'number': 'Habitación 301',
-                'name': 'Superior Premium',
-                'type': 'Superior',
-                'price': 160000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV Smart', 'Minibar', 'Vista panorámica', 'Cafetera', 'Caja fuerte'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV Smart, Minibar, Vista panorámica, Cafetera, Caja fuerte',
-                'available': True,
-                'floor': 3,
-                'capacity': 2,
-                'size_m2': 30,
-                'bed_type': 'Cama Queen'
-            },
-            {
-                'id': 'R302',
-                'number': 'Habitación 302',
-                'name': 'Superior Estándar',
-                'type': 'Superior',
-                'price': 145000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV Smart', 'Minibar', 'Vista ciudad'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV Smart, Minibar, Vista ciudad',
-                'available': True,
-                'floor': 3,
-                'capacity': 2,
-                'size_m2': 28,
-                'bed_type': 'Cama Queen'
-            },
-
-            # ESTUDIOS EJECUTIVOS
-            {
-                'id': 'R401',
-                'number': 'Habitación 401',
-                'name': 'Estudio Ejecutivo Premium',
-                'type': 'Ejecutivo',
-                'price': 155000,
-                'features': ['Wi-Fi alta velocidad', 'Aire acondicionado', 'TV Smart', 'Escritorio ejecutivo', 'Impresora', 'Minibar', 'Zona de trabajo', 'Vista panorámica'],
-                'features_text': 'Wi-Fi alta velocidad, Aire acondicionado, TV Smart, Escritorio ejecutivo, Impresora, Minibar, Zona de trabajo, Vista panorámica',
-                'available': True,
-                'floor': 4,
-                'capacity': 2,
-                'size_m2': 32,
-                'bed_type': 'Cama Queen'
-            },
-            {
-                'id': 'R402',
-                'number': 'Habitación 402',
-                'name': 'Estudio Ejecutivo Estándar',
-                'type': 'Ejecutivo',
-                'price': 140000,
-                'features': ['Wi-Fi alta velocidad', 'Aire acondicionado', 'TV Smart', 'Escritorio ejecutivo', 'Minibar', 'Zona de trabajo'],
-                'features_text': 'Wi-Fi alta velocidad, Aire acondicionado, TV Smart, Escritorio ejecutivo, Minibar, Zona de trabajo',
-                'available': True,
-                'floor': 4,
-                'capacity': 2,
-                'size_m2': 30,
-                'bed_type': 'Cama Queen'
-            },
-
-            # SUITES FAMILIARES
-            {
-                'id': 'R501',
-                'number': 'Habitación 501',
-                'name': 'Suite Familiar Premium',
-                'type': 'Suite',
-                'price': 200000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV Smart', 'Minibar', 'Cocina completa', 'Sala de estar', 'Balcón', 'Vista panorámica'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV Smart, Minibar, Cocina completa, Sala de estar, Balcón, Vista panorámica',
-                'available': True,
-                'floor': 5,
-                'capacity': 4,
-                'size_m2': 45,
-                'bed_type': 'Cama King + Sofá cama'
-            },
-            {
-                'id': 'R502',
-                'number': 'Habitación 502',
-                'name': 'Suite Familiar Estándar',
-                'type': 'Suite',
-                'price': 175000,
-                'features': ['Wi-Fi', 'Aire acondicionado', 'TV Smart', 'Minibar', 'Cocina completa', 'Sala de estar'],
-                'features_text': 'Wi-Fi, Aire acondicionado, TV Smart, Minibar, Cocina completa, Sala de estar',
-                'available': True,
-                'floor': 5,
-                'capacity': 4,
-                'size_m2': 40,
-                'bed_type': 'Cama King + Sofá cama'
-            },
-            {
-                'id': 'R503',
-                'number': 'Habitación 503',
-                'name': 'Suite Ejecutiva Familiar',
-                'type': 'Suite',
-                'price': 220000,
-                'features': ['Wi-Fi alta velocidad', 'Aire acondicionado', 'TV Smart', 'Minibar', 'Cocina completa', 'Sala de estar', 'Escritorio', 'Vista ciudad', 'Balcón'],
-                'features_text': 'Wi-Fi alta velocidad, Aire acondicionado, TV Smart, Minibar, Cocina completa, Sala de estar, Escritorio, Vista ciudad, Balcón',
-                'available': True,
-                'floor': 5,
-                'capacity': 4,
-                'size_m2': 50,
-                'bed_type': 'Cama King + Sofá cama'
+                'bed_type': 'Cama Queen',
+                'bathroom': 'Privado'
             }
         ]
 
@@ -588,21 +473,21 @@ def add_room_images():
 
     Estructura esperada:
     static/images/rooms/
-    ├── individual_main.jpg
-    ├── individual_1.jpg
-    ├── individual_2.jpg
-    ├── doble_main.jpg
-    ├── doble_1.jpg
-    ├── doble_2.jpg
-    ├── suite_main.jpg
-    ├── suite_1.jpg
-    ├── suite_2.jpg
-    ├── superior_main.jpg
-    ├── superior_1.jpg
-    ├── superior_2.jpg
-    ├── ejecutivo_main.jpg
-    ├── ejecutivo_1.jpg
-    └── ejecutivo_2.jpg
+    ├── habitacion1_main.jpg
+    ├── habitacion1_1.jpg
+    ├── habitacion1_2.jpg
+    ├── habitacion2_main.jpg
+    ├── habitacion2_1.jpg
+    ├── habitacion2_2.jpg
+    ├── habitacion3_main.jpg
+    ├── habitacion3_1.jpg
+    ├── habitacion3_2.jpg
+    ├── habitacion4_main.jpg
+    ├── habitacion4_1.jpg
+    ├── habitacion4_2.jpg
+    ├── habitacion5_main.jpg
+    ├── habitacion5_1.jpg
+    └── habitacion5_2.jpg
     """
     pass
 
@@ -650,7 +535,7 @@ def generate_directions_message(destination='Habitaciones Fundadores'):
     coords = location_info['coordinates']['coords_string']
     address = location_info['address']
 
-    message = f"📍 *{destination}*\n\n"
+    message = f"🏨 *{destination}*\n\n"
     message += f"📍 {address}\n"
     message += f"📍 {location_info['city']}, {location_info['country']}\n\n"
     message += f"🗺️ Google Maps: {location_info['maps']['google_maps']}\n"

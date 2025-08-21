@@ -400,16 +400,27 @@ MESSAGE_TAGS = {
 }
 
 # ==============================================================================
-# CONFIGURACIÓN ESPECÍFICA DE LA APLICACIÓN
+# CONFIGURACIÓN ESPECÍFICA DE LA APLICACIÓN - SIMPLIFICADA
 # ==============================================================================
 
-# Configuración del hotel
+# Configuración del hotel - SIMPLIFICADA CON 5 HABITACIONES ESPECÍFICAS
 HOTEL_SETTINGS = {
     'NAME': 'Habitaciones Fundadores',
     'DESCRIPTION': 'Tu hogar temporal en Armenia, Quindío',
     'ADDRESS': 'Calle Principal #123, Fundadores, Armenia, Quindío',
     'PHONE': '+57 300 123 4567',
     'EMAIL': 'info@habitaciones-fundadores.com',
+    'ROOM_COUNT': 5,  # 5 habitaciones específicas
+    'PRICE_RANGE': {
+        'MIN': 70000,  # Habitación 3 (más económica)
+        'MAX': 115000,  # Habitación 4 (más costosa)
+        'CURRENCY': 'COP'
+    },
+    'CAPACITY': {
+        'MIN_GUESTS': 1,
+        'MAX_GUESTS': 2,  # Máximo 2 huéspedes por habitación
+        'TOTAL_CAPACITY': 10  # 5 habitaciones x 2 huéspedes máximo
+    },
     'COORDINATES': {
         'LATITUDE': 4.5339,
         'LONGITUDE': -75.6811,
@@ -428,6 +439,79 @@ HOTEL_SETTINGS = {
         'CHECK_OUT_TIME': '12:00',
         'CANCELLATION_HOURS': 24,
         'MIN_AGE': 18,
+    },
+    'ROOM_INVENTORY': {
+        'HABITACION_1': {
+            'id': 'H001',
+            'name': 'Habitación 1',
+            'price': 90000,
+            'capacity': 2,
+            'bathroom': 'Compartido',
+            'features': [],
+            'description': 'Habitación cómoda y acogedora para tu estadía'
+        },
+        'HABITACION_2': {
+            'id': 'H002',
+            'name': 'Habitación 2',
+            'price': 80000,
+            'capacity': 2,
+            'bathroom': 'Compartido',
+            'features': [],
+            'description': 'Excelente opción con todas las comodidades básicas'
+        },
+        'HABITACION_3': {
+            'id': 'H003',
+            'name': 'Habitación 3',
+            'price': 70000,
+            'capacity': 2,
+            'bathroom': 'Compartido',
+            'features': [],
+            'description': 'Opción cómoda para tu estadía en Armenia'
+        },
+        'HABITACION_4': {
+            'id': 'H004',
+            'name': 'Habitación 4',
+            'price': 115000,
+            'capacity': 2,
+            'bathroom': 'Privado con balcón',
+            'features': ['Balcón'],
+            'description': 'Habitación con baño privado y hermoso balcón'
+        },
+        'HABITACION_5': {
+            'id': 'H005',
+            'name': 'Habitación 5',
+            'price': 100000,
+            'capacity': 2,
+            'bathroom': 'Privado',
+            'features': [],
+            'description': 'Habitación superior con baño privado para mayor privacidad'
+        }
+    },
+    'ROOM_TYPES_SUMMARY': {
+        'ECONOMICAS': {
+            'count': 3,  # Habitaciones 1, 2, 3
+            'price_range': {'min': 70000, 'max': 90000},
+            'bathroom': 'Compartido',
+            'rooms': ['H001', 'H002', 'H003']
+        },
+        'PREMIUM': {
+            'count': 2,  # Habitaciones 4, 5
+            'price_range': {'min': 100000, 'max': 115000},
+            'bathroom': 'Privado',
+            'rooms': ['H004', 'H005']
+        }
+    },
+    'AMENITIES': {
+        'BASIC_FEATURES': ['Baño compartido'],
+        'PREMIUM_FEATURES': ['Baño privado'],
+        'SPECIAL_FEATURES': ['Balcón'],
+        'INCLUDED_SERVICES': ['Wi-Fi gratuito', 'TV por cable', 'Servicio 24/7', 'Limpieza diaria', 'Cocina comunal', 'Closet']
+    },
+    'PRICING_STRATEGY': {
+        'SHARED_BATHROOM_DISCOUNT': 'Habitaciones con baño compartido desde $70.000',
+        'PRIVATE_BATHROOM_PREMIUM': 'Habitaciones con baño privado desde $100.000',
+        'BALCONY_PREMIUM': 'Habitación con balcón: $115.000',
+        'AVERAGE_PRICE': 91000  # Promedio de todas las habitaciones
     }
 }
 
@@ -527,6 +611,7 @@ if RAILWAY_ENVIRONMENT:
     print(f"   Servicio: {RAILWAY_SERVICE_NAME}")
     print(f"   Puerto: {PORT}")
     print(f"   Debug: {DEBUG}")
+    print(f"   🏨 Hotel: {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, precios desde ${HOTEL_SETTINGS['PRICE_RANGE']['MIN']:,} COP")
 
 # ==============================================================================
 # CONFIGURACIÓN DE PRODUCCIÓN - RAILWAY
@@ -575,12 +660,26 @@ if not DEBUG and RAILWAY_ENVIRONMENT:
     required_env_vars = ['SECRET_KEY']
     missing_vars = [var for var in required_env_vars if not os.environ.get(var)]
     if missing_vars:
-        print(f"⚠️  ADVERTENCIA: Variables de entorno faltantes: {missing_vars}")
+        print(f"⚠️ ADVERTENCIA: Variables de entorno faltantes: {missing_vars}")
         print("   Configúralas en Railway → Settings → Environment Variables")
+
+# Validar configuración del hotel
+if HOTEL_SETTINGS['ROOM_COUNT'] != 5:
+    print(f"⚠️ ADVERTENCIA: Configuración inconsistente - ROOM_COUNT debería ser 5, actual: {HOTEL_SETTINGS['ROOM_COUNT']}")
+
+if HOTEL_SETTINGS['PRICE_RANGE']['MIN'] != 70000:
+    print(f"⚠️ ADVERTENCIA: Configuración inconsistente - Precio mínimo debería ser 70000, actual: {HOTEL_SETTINGS['PRICE_RANGE']['MIN']}")
+
+if HOTEL_SETTINGS['CAPACITY']['MAX_GUESTS'] != 2:
+    print(f"⚠️ ADVERTENCIA: Configuración inconsistente - Máximo huéspedes debería ser 2, actual: {HOTEL_SETTINGS['CAPACITY']['MAX_GUESTS']}")
 
 # Configuración específica para Railway completada
 print("✅ Configuración de Django cargada correctamente")
 if RAILWAY_ENVIRONMENT:
     print("🚂 Optimizado para Railway")
+    print(f"🏨 Hotel configurado: {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, capacidad {HOTEL_SETTINGS['CAPACITY']['TOTAL_CAPACITY']} huéspedes")
+    print(f"   Características simplificadas: Baños (compartidos/privados) y balcón")
 else:
     print("🔧 Modo desarrollo local")
+    print(f"🏨 Hotel: {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, desde ${HOTEL_SETTINGS['PRICE_RANGE']['MIN']:,} COP")
+    print(f"   Características simplificadas: Solo baños y balcón")
