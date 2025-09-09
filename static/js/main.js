@@ -394,11 +394,11 @@ function setupFooterLogoLazyLoad() {
 
 // Configuración de ubicación del hotel
 const HOTEL_LOCATION = {
-    lat: 4.5339,
-    lng: -75.6811,
-    name: "ShortStay Fundadores",
-    address: "Calle Principal #123, Fundadores, Armenia, Quindío",
-    coords: "4.5339,-75.6811"
+    lat: 4.546490380615081,
+    lng: -75.66270212864315,
+    name: "Habitaciones Fundadores",
+    address: "Calle 15 Numero 2 Norte 15, Fundadores, Armenia, Quindío",
+    coords: "4.546490380615081,-75.66270212864315"
 };
 
 /**

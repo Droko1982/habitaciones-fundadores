@@ -60,11 +60,11 @@
                         <div style="display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap;">
                             <span class="room-tag">2 Huéspedes</span>
 
-                            {% if 'Baño compartido' in room.features_text %}
+                            {% if 'fuera de la habitación' in room.features_text %}
+                                <span class="room-tag room-tag-special">Baño Privado Externo</span>
+                            {% elif 'Baño compartido' in room.features_text %}
                                 <span class="room-tag">Baño Compartido</span>
-                            {% endif %}
-
-                            {% if 'Baño privado' in room.features_text %}
+                            {% elif 'Baño privado' in room.features_text %}
                                 <span class="room-tag room-tag-premium">Baño Privado</span>
                             {% endif %}
 
@@ -95,25 +95,25 @@
             <div class="services-grid">
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-wifi" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Wi-Fi de Alta Velocidad</h4>
+                    <h4>Wi-Fi</h4>
                     <p>Internet gratuito e ilimitado en todas las áreas</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-tv" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>TV por Cable</h4>
+                    <h4>TV</h4>
                     <p>Canales nacionales e internacionales</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-concierge-bell" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Servicio 24/7</h4>
-                    <p>Recepción y atención disponible todo el día</p>
+                    <h4>Implementos Aseo</h4>
+                    <p>Toalla, jabon...</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-broom" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Limpieza Diaria</h4>
+                    <h4>Limpieza</h4>
                     <p>Servicio de limpieza y cambio de ropa de cama</p>
                 </div>
 
@@ -641,6 +641,32 @@
 .room-card[style*="border-left: 4px solid"]:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.room-tag-special {
+    background: linear-gradient(135deg, #B8A67A, #A0956B);
+    color: white;
+    font-weight: 600;
+}
+
+.room-info h3 {
+    text-align: center !important;
+    margin-bottom: 1rem;
+}
+
+/* Asegurar que solo los h3 de habitaciones se centren */
+.rooms-grid .room-card .room-info h3 {
+    text-align: center !important;
+    color: #2c2c2c;
+    font-size: 1.4rem;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .room-info h3 {
+        text-align: center !important;
+        font-size: 1.3rem;
+    }
 }
 </style>
 

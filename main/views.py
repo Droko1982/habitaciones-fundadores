@@ -18,10 +18,27 @@ class BaseView(TemplateView):
         context.update({
             'site_name': 'Habitaciones Fundadores',
             'contact_info': {
-                'whatsapp': '+57 300 123 4567',
-                'email': 'info@Habitaciones-fundadores.com',
-                'facebook': 'https://facebook.com/Habitaciones-fundadores',
-                'instagram': 'https://instagram.com/Habitaciones_fundadores',
+                # ACTUALIZADO: Múltiples números de WhatsApp
+                'whatsapp': '+57 311 311 1669',  # Número principal (mantener para compatibilidad)
+                'whatsapp_numbers': [  # NUEVO: Lista de números
+                    {
+                        'number': '+57 311 311 1669',
+                        'display': '+57 311 311 1669',
+                        'clean': '573113111669',
+                        'is_primary': True,
+                        'label': 'WhatsApp Principal'
+                    },
+                    {
+                        'number': '+57 321 942 7466',
+                        'display': '+57 321 942 7466',
+                        'clean': '573219427466',
+                        'is_primary': False,
+                        'label': 'WhatsApp Secundario'
+                    }
+                ],
+                'email': 'morisee@hotmail.com',
+                'facebook': 'https://www.facebook.com/conversational.english.1?locale=es_LA',
+                'instagram': 'https://www.instagram.com/habitaciones_fundadores/',
 
                 # NUEVA INFORMACIÓN DE UBICACIÓN DETALLADA
                 'location': {
@@ -31,19 +48,19 @@ class BaseView(TemplateView):
                     'postal_code': '630001',
                     'neighborhood': 'Fundadores',
                     'coordinates': {
-                        'latitude': 4.5339,
-                        'longitude': -75.6811,
-                        'coords_string': '4.5339,-75.6811',
+                        'latitude': 4.546490380615081,
+                        'longitude': -75.66270212864315,
+                        'coords_string': '4.546490380615081,-75.66270212864315',
                         'google_place_id': 'ChIJj4uI7Au8O44R8XQVpK9Y8sU'  # Placeholder
                     },
                     'maps': {
-                        'google_maps': 'https://www.google.com/maps?q=4.5339,-75.6811',
-                        'google_directions': 'https://www.google.com/maps/dir//4.5339,-75.6811',
-                        'google_place': 'https://www.google.com/maps/place/4°32\'02.0"N+75°40\'52.0"W/@4.5339,-75.6811,17z',
-                        'waze': 'https://waze.com/ul?q=4.5339,-75.6811',
-                        'apple_maps': 'https://maps.apple.com/?q=4.5339,-75.6811',
-                        'share_whatsapp': 'https://api.whatsapp.com/send?text=🏨%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811',
-                        'google_embed': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.8266967756855!2d-75.68609682525833!3d4.533933142950436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38f4f4b9b4b4b5%3A0x1f4b8b9b4b4b4b4b!2sArmenia%2C%20Quind%C3%ADo!5e0!3m2!1ses!2sco!4v1692000000000!5m2!1ses!2sco'
+                        'google_maps': 'https://www.google.com/maps?q=4.546490380615081,-75.66270212864315',
+                        'google_directions': 'https://www.google.com/maps/dir//4.546490380615081,-75.66270212864315',
+                        'google_place': 'https://www.google.com/maps/place/4°32\'47.4"N+75°39\'45.7"W/@4.546490380615081,-75.66270212864315,17z',
+                        'waze': 'https://waze.com/ul?q=4.546490380615081,-75.66270212864315',
+                        'apple_maps': 'https://maps.apple.com/?q=4.546490380615081,-75.66270212864315',
+                        'share_whatsapp': 'https://api.whatsapp.com/send?text=🏨%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.546490380615081,-75.66270212864315',
+                        'google_embed': 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.789!2d-75.66270212864315!3d4.546490380615081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e38f4f4b9b4b4b5%3A0x1f4b8b9b4b4b4b4b!2sArmenia%2C%20Quindío!5e0!3m2!1ses!2sco!4v1692000000000!5m2!1ses!2sco'
                     },
                     'nearby_places': [
                         {
@@ -164,7 +181,7 @@ class RoomsView(BaseView):
                     'description': 'Habitación cómoda y acogedora para tu estadía',
                     'price': 90000,  # $90.000
                     'features': [],
-                    'features_text': 'Baño compartido',
+                    'features_text': 'Baño privado fuera de la habitación',
                 },
                 {
                     'id': 2,
@@ -273,14 +290,14 @@ class ContactView(BaseView):
                 'name': 'Habitación 1',
                 'type': 'Estándar',
                 'price': 90000,  # $90.000
-                'features': ['Baño compartido'],
-                'features_text': 'Baño compartido',
+                'features': ['Baño privado fuera de la habitación'],
+                'features_text': 'Baño privado fuera de la habitación',
                 'available': True,
                 'floor': 1,
                 'capacity': 2,  # Máximo 2 huéspedes
                 'size_m2': 20,
                 'bed_type': 'Cama doble',
-                'bathroom': 'Compartido'
+                'bathroom': 'Privado fuera de la habitación'
             },
 
             # HABITACIÓN 2

@@ -163,41 +163,51 @@
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-content">
-                <!-- Logo y título del footer TAMBIÉN CLICKEABLE -->
+                <!-- Logo y título del footer SIN ENLACE -->
                 <div class="footer-brand">
-                    <a href="{% url 'main:home' %}" class="footer-logo-link" aria-label="Ir a la página de inicio">
-                        <div class="footer-logo">
-                            <!-- Logo clickeable en footer también -->
-                            <img
-                                src="{% static 'images/logo-header.svg' %}"
-                                alt="{{ site_name }} Logo"
-                                class="footer-logo-image"
-                                loading="lazy"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
-                            >
-                            <!-- Fallback icon -->
-                            <i class="fas fa-home footer-logo-fallback" style="display: none;" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="footer-title">{{ site_name }}</h3>
-                    </a>
-                    <p class="footer-subtitle">Tu hogar temporal en el corazón de Armenia, Quindío.</p>
+                    <div class="footer-logo">
+                        <!-- Logo sin enlace -->
+                        <img
+                            src="{% static 'images/logo-header.svg' %}"
+                            alt="{{ site_name }} Logo"
+                            class="footer-logo-image"
+                            loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+                        >
+                        <!-- Fallback icon -->
+                        <i class="fas fa-home footer-logo-fallback" style="display: none;" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="footer-title">{{ site_name }}</h3>
                 </div>
 
-                <!-- Contacto mejorado -->
+                <!-- Contacto mejorado con DOBLE WhatsApp -->
                 <div class="footer-contact">
                     <h4>Contacto</h4>
+
+                    <!-- SECCIÓN ACTUALIZADA: Múltiples números WhatsApp -->
+                    {% for whatsapp in contact_info.whatsapp_numbers %}
                     <div class="contact-item">
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                        <a href="https://wa.me/{{ contact_info.whatsapp|cut:' '|cut:'+' }}"
-                           target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-                            {{ contact_info.whatsapp }}
-                        </a>
+                        <div class="whatsapp-contact">
+                            <a href="https://wa.me/{{ whatsapp.clean }}"
+                               target="_blank" rel="noopener"
+                               aria-label="Contactar por {{ whatsapp.label }}">
+                                {{ whatsapp.display }}
+                            </a>
+                            {% if not whatsapp.is_primary %}
+                                <small style="display: block; color: #9a9a9a; font-size: 0.85rem; margin-left: 0rem;">
+                                    Línea alternativa
+                                </small>
+                            {% endif %}
+                        </div>
                     </div>
+                    {% endfor %}
+
                     <div class="contact-item">
                         <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <a href="mailto:{{ contact_info.email }}" aria-label="Enviar email">
-                            {{ contact_info.email }}
-                        </a>
+                        <div class="email-contact-footer">
+                            <span class="email-text-footer">{{ contact_info.email }}</span>
+                        </div>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
@@ -208,40 +218,15 @@
                     </div>
                 </div>
 
-                <!-- Enlaces rápidos -->
-                <div class="footer-links">
-                    <h4>Enlaces Rápidos</h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 0.5rem;">
-                            <a href="{% url 'main:rooms' %}" style="color: #9a9a9a; text-decoration: none;">
-                                <i class="fas fa-bed" style="margin-right: 0.5rem;"></i>
-                                Habitaciones
-                            </a>
-                        </li>
-                        <li style="margin-bottom: 0.5rem;">
-                            <a href="{% url 'main:info' %}" style="color: #9a9a9a; text-decoration: none;">
-                                <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
-                                Sobre Nosotros
-                            </a>
-                        </li>
-                        <li style="margin-bottom: 0.5rem;">
-                            <a href="{% url 'main:contact' %}" style="color: #9a9a9a; text-decoration: none;">
-                                <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>
-                                Contacto
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
                 <!-- Redes sociales mejoradas -->
                 <div class="footer-social">
                     <h4>Síguenos</h4>
                     <div class="social-links">
-                        <a href="{{ contact_info.facebook }}" class="social-link"
+                        <a href="{{ contact_info.facebook }}" class="social-link social-facebook"
                            target="_blank" rel="noopener" aria-label="Síguenos en Facebook">
                             <i class="fab fa-facebook-f" aria-hidden="true"></i>
                         </a>
-                        <a href="{{ contact_info.instagram }}" class="social-link"
+                        <a href="{{ contact_info.instagram }}" class="social-link social-instagram"
                            target="_blank" rel="noopener" aria-label="Síguenos en Instagram">
                             <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
@@ -380,5 +365,235 @@
         }
     }
     </script>
+
+    <!-- Estilos CSS adicionales para múltiples WhatsApp -->
+    <style>
+        /* Estilos para múltiples números WhatsApp */
+        .whatsapp-contact {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .whatsapp-contact a {
+            color: #9a9a9a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .whatsapp-contact a:hover {
+            color: #25D366; /* Color oficial de WhatsApp */
+        }
+
+        .contact-item {
+            margin-bottom: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(3px);
+        }
+
+        .contact-item:hover .fab.fa-whatsapp {
+            color: #25D366;
+            transform: scale(1.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Efectos especiales para números múltiples */
+        .whatsapp-contact small {
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover .whatsapp-contact small {
+            color: #25D366 !important;
+        }
+
+        /* Estilos para email en footer */
+        .email-contact-footer {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .email-text-footer {
+            color: #9a9a9a;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .email-text-footer:hover {
+            color: #6c6c6c;
+            background-color: rgba(108, 108, 108, 0.1);
+            transform: translateX(2px);
+        }
+
+        .contact-item:hover .fas.fa-envelope {
+            color: #6c6c6c;
+            transform: scale(1.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Efecto pulsante para email en footer */
+        .contact-item:hover .fas.fa-envelope::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #6c6c6c;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: emailFooterPulse 2s infinite;
+        }
+
+        @keyframes emailFooterPulse {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Colores oficiales para redes sociales con especificidad alta */
+        .social-links .social-facebook,
+        .social-links .social-facebook:hover,
+        .social-links .social-facebook:focus,
+        .social-links .social-facebook:active {
+            background-color: #1877F2 !important; /* Azul oficial de Facebook */
+            color: white !important;
+            text-decoration: none !important;
+        }
+
+        .social-links .social-instagram,
+        .social-links .social-instagram:hover,
+        .social-links .social-instagram:focus,
+        .social-links .social-instagram:active {
+            background: linear-gradient(45deg, #E4405F, #C13584, #833AB4) !important; /* Gradiente oficial de Instagram */
+            color: white !important;
+            text-decoration: none !important;
+        }
+
+        /* Solo efectos de transformación en hover */
+        .social-links .social-facebook:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .social-links .social-instagram:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Eliminar subrayado de todos los enlaces sociales */
+        .social-link,
+        .social-link:hover,
+        .social-link:focus,
+        .social-link:active,
+        .social-link:visited {
+            text-decoration: none !important;
+        }
+
+        /* Mantener estilos base */
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: white;
+            text-decoration: none;
+            border-radius: 50%;
+            transition: transform 0.3s ease; /* Solo transición de transform */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efecto brillante en hover para redes sociales */
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+        .contact-item .fas.fa-envelope {
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            .contact-item {
+                margin-bottom: 1rem;
+            }
+
+            .whatsapp-contact a {
+                font-size: 0.9rem;
+            }
+
+            .whatsapp-contact small {
+                font-size: 0.8rem !important;
+            }
+        }
+
+        /* Animación sutil para elementos de contacto */
+        .contact-item {
+            animation: fadeInLeft 0.6s ease forwards;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.1s; }
+        .contact-item:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item:nth-child(3) { animation-delay: 0.3s; }
+        .contact-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Efecto especial de WhatsApp pulsante */
+        .contact-item .fab.fa-whatsapp {
+            position: relative;
+        }
+
+        .contact-item:hover .fab.fa-whatsapp::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #25D366;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: whatsappPulse 2s infinite;
+        }
+
+        @keyframes whatsappPulse {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+    </style>
 </body>
 </html>

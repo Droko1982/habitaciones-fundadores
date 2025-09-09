@@ -17,23 +17,29 @@
             <h2 class="section-title">¿Por qué elegir Habitaciones Fundadores?</h2>
             <p class="section-subtitle">La comodidad y calidez de un hogar en el corazón de Armenia</p>
 
-            <div class="rooms-grid">
-                <div class="room-card">
-                    <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h3>Ubicación Privilegiada</h3>
-                    <p>En el centro de Armenia, cerca de restaurantes, centros comerciales y sitios de interés turístico.</p>
+            <div class="rooms-grid why-choose-grid">
+                <div class="room-card why-choose-card">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="why-choose-title">Ubicación Privilegiada</h3>
+                    <p class="why-choose-text">En el parque fundadores, alrededor del complejo de clínicas, parque de la vida, supermercados y restaurantes con salida de transporte público a toda la ciudad.</p>
                 </div>
 
-                <div class="room-card">
-                    <i class="fas fa-home" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h3>Comodidades Esenciales</h3>
-                    <p>Wi-Fi gratis, TV por cable, cocina comunal, closet y todas las comodidades básicas que necesitas.</p>
+                <div class="room-card why-choose-card">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="why-choose-title">Comodidades Esenciales</h3>
+                    <p class="why-choose-text">Internet, televisión, cocina comunal, closet y todas las comodidades básicas que necesitas.</p>
                 </div>
 
-                <div class="room-card">
-                    <i class="fas fa-clock" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h3>Servicio 24/7</h3>
-                    <p>Recepción disponible las 24 horas para ayudarte en todo lo que necesites.</p>
+                <div class="room-card why-choose-card">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="why-choose-title">Acceso 24/7</h3>
+                    <p class="why-choose-text">Mediante chapas inteligentes para tu privacidad.</p>
                 </div>
             </div>
         </div>
@@ -126,6 +132,58 @@
 @media (max-width: 768px) {
     .hero {
         background-attachment: scroll;
+    }
+}
+
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.why-choose-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #ecf0f1;
+}
+
+.why-choose-icon {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.why-choose-icon i {
+    font-size: 2rem;
+    color: #A0956B;
+    display: block;
+}
+
+.why-choose-title {
+    text-align: center;
+    color: #2c2c2c;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.why-choose-text {
+    text-align: left;
+    line-height: 1.6;
+    color: #4a4a4a;
+}
+
+.why-choose-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-color: #A0956B;
+}
+
+@media (max-width: 768px) {
+    .why-choose-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>

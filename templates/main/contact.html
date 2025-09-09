@@ -129,75 +129,87 @@
         </div>
     </section>
 
-    <!-- Información de contacto -->
+    <!-- Información de contacto ACTUALIZADA -->
     <section class="section" style="background-color: white;">
         <div class="container">
             <h2 class="section-title">Otras Formas de Contacto</h2>
-            <div class="rooms-grid">
+            <div class="rooms-grid" style="grid-template-columns: repeat(3, 1fr);">
+
+                <!-- WHATSAPP ACTUALIZADO: Con múltiples números -->
                 <div class="room-card" style="text-align: center;">
                     <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366; margin-bottom: 1rem;"></i>
                     <h3>WhatsApp</h3>
-                    <p>Respuesta inmediata</p>
-                    <a href="https://wa.me/{{ contact_info.whatsapp|cut:' '|cut:'+' }}" class="btn-primary" style="background-color: #25D366;" target="_blank">
-                        <i class="fab fa-whatsapp"></i>
-                        Chatear Ahora
-                    </a>
+
+                    <!-- Múltiples números de WhatsApp -->
+                    <div class="whatsapp-multiple-contact">
+                        {% for whatsapp in contact_info.whatsapp_numbers %}
+                        <div class="whatsapp-number-item" style="margin-bottom: 0.8rem;">
+                            <a href="https://wa.me/{{ whatsapp.clean }}"
+                               class="btn-primary"
+                               style="background-color: #25D366; width: 100%; font-size: 0.9rem; padding: 0.8rem 1rem;"
+                               target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                                {{ whatsapp.display }}
+                            </a>
+                            {% if not whatsapp.is_primary %}
+                                <small style="color: #6c6c6c; font-size: 0.8rem; display: block; margin-top: 0.3rem;">
+                                    Línea alternativa
+                                </small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
 
-                <div class="room-card" style="text-align: center;">
-                    <i class="fas fa-phone" style="font-size: 3rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h3>Teléfono</h3>
-                    <p>Llamadas directas</p>
-                    <a href="tel:{{ contact_info.whatsapp }}" class="btn-primary">
-                        <i class="fas fa-phone"></i>
-                        {{ contact_info.whatsapp }}
-                    </a>
-                </div>
-
+                <!-- EMAIL -->
                 <div class="room-card" style="text-align: center;">
                     <i class="fas fa-envelope" style="font-size: 3rem; color: #6c6c6c; margin-bottom: 1rem;"></i>
                     <h3>Email</h3>
-                    <p>Consultas detalladas</p>
-                    <a href="mailto:{{ contact_info.email }}" class="btn-primary" style="background-color: #6c6c6c;">
-                        <i class="fas fa-envelope"></i>
-                        Enviar Email
-                    </a>
+                    <div class="email-display-contact">
+                        <div class="email-text" style="
+                            background-color: #6c6c6c;
+                            color: white;
+                            padding: 1rem 1.5rem;
+                            border-radius: 50px;
+                            font-weight: 600;
+                            font-size: 0.9rem;
+                            transition: all 0.3s ease;
+                            cursor: pointer;
+                            position: relative;
+                            overflow: hidden;
+                        ">
+                            <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>
+                            {{ contact_info.email }}
+                        </div>
+                    </div>
                 </div>
 
-                <!-- SECCIÓN CORREGIDA: UBICACIÓN CON ENLACES INTELIGENTES -->
+                <!-- UBICACIÓN ACTUALIZADA: Sin dirección específica -->
                 <div class="room-card" style="text-align: center;">
                     <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: #A0956B; margin-bottom: 1rem;"></i>
                     <h3>Visítanos</h3>
-                    <p>Calle Principal #123<br>Fundadores, Armenia</p>
 
                     <!-- NUEVOS ENLACES INTELIGENTES -->
                     <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
                         <!-- Google Maps - Ubicación exacta -->
-                        <a href="https://www.google.com/maps?q=4.5339,-75.6811"
+                        <a href="https://www.google.com/maps?q=4.546490380615081,-75.66270212864315"
                            class="btn-primary" style="background-color: #4285f4;" target="_blank">
                             <i class="fas fa-map-marker-alt"></i>
                             Ver Ubicación Exacta
                         </a>
 
-                        <!-- Direcciones desde ubicación actual -->
-                        <a href="https://www.google.com/maps/dir//4.5339,-75.6811"
-                           class="btn-primary" style="background-color: #27ae60;" target="_blank">
-                            <i class="fas fa-route"></i>
-                            Cómo Llegar
-                        </a>
-
                         <!-- Waze para navegación optimizada -->
-                        <a href="https://waze.com/ul?q=4.5339,-75.6811"
+                        <a href="https://waze.com/ul?q=4.546490380615081,-75.66270212864315"
                            class="btn-primary" style="background-color: #33ccff;" target="_blank">
                             <i class="fas fa-car"></i>
                             Navegar con Waze
                         </a>
 
-                        <!-- Compartir ubicación por WhatsApp -->
-                        <a href="https://api.whatsapp.com/send?text=🏨%20Habitaciones%20Fundadores%20-%20Ubicación:%20https://www.google.com/maps?q=4.5339,-75.6811"
-                           class="btn-primary" style="background-color: #25D366;" target="_blank">
-                            <i class="fab fa-whatsapp"></i>
-                            Compartir Ubicación
+                        <!-- Apple Maps para usuarios iOS -->
+                        <a href="https://maps.apple.com/?q=4.546490380615081,-75.66270212864315"
+                           class="btn-primary" style="background-color: #000000;" target="_blank">
+                            <i class="fab fa-apple"></i>
+                            Abrir en Apple Maps
                         </a>
                     </div>
                 </div>
@@ -310,8 +322,93 @@
     }
 }
 
+/* NUEVOS ESTILOS: Email con efectos similares a WhatsApp */
+.email-display-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.email-text {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.email-text:hover {
+    background-color: #5a5a5a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 108, 108, 0.4);
+}
+
+.email-text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+}
+
+.email-text:hover::before {
+    left: 100%;
+}
+
+/* Efecto pulsante para email */
+.room-card:hover .email-text {
+    animation: emailPulse 2s infinite;
+}
+
+@keyframes emailPulse {
+    0% {
+        box-shadow: 0 8px 25px rgba(108, 108, 108, 0.4), 0 0 0 0 rgba(108, 108, 108, 0.4);
+    }
+    70% {
+        box-shadow: 0 8px 25px rgba(108, 108, 108, 0.4), 0 0 0 10px rgba(108, 108, 108, 0);
+    }
+    100% {
+        box-shadow: 0 8px 25px rgba(108, 108, 108, 0.4), 0 0 0 0 rgba(108, 108, 108, 0);
+    }
+}
+.whatsapp-multiple-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.whatsapp-number-item {
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-number-item:hover {
+    transform: translateY(-2px);
+}
+
+.whatsapp-number-item .btn-primary:hover {
+    background-color: #20b558 !important;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-number-item small {
+    transition: color 0.3s ease;
+}
+
+.whatsapp-number-item:hover small {
+    color: #25D366 !important;
+}
+
+/* Grid ajustado para 3 columnas */
+.rooms-grid[style*="grid-template-columns: repeat(3, 1fr)"] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
 @media (max-width: 768px) {
-    .section div[style*="grid-template-columns: 1fr 1fr"] {
+    .section div[style*="display: grid; grid-template-columns: 1fr 1fr"] {
         display: block !important;
     }
 
@@ -324,6 +421,93 @@
         background-size: 0.8rem;
         padding-right: 2.5rem;
     }
+
+    /* Responsive para 3 columnas -> 1 columna en móvil */
+    .rooms-grid[style*="grid-template-columns: repeat(3, 1fr)"] {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    /* WhatsApp múltiple responsive */
+    .whatsapp-number-item .btn-primary {
+        font-size: 0.8rem !important;
+        padding: 0.7rem 0.8rem !important;
+    }
+
+    .whatsapp-number-item small {
+        font-size: 0.75rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .rooms-grid[style*="grid-template-columns: repeat(3, 1fr)"] {
+        margin: 0 -10px;
+    }
+
+    .room-card {
+        margin: 0 10px;
+    }
+}
+
+/* Animaciones de entrada */
+.room-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.room-card:nth-child(1) { animation-delay: 0.1s; }
+.room-card:nth-child(2) { animation-delay: 0.2s; }
+.room-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efectos hover para las tarjetas */
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(160, 149, 107, 0.3);
+    border: 2px solid transparent;
+    border-color: #A0956B;
+}
+
+.room-card:hover i {
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+/* Efectos específicos para iconos */
+.room-card:hover .fab.fa-whatsapp {
+    animation: whatsappBounce 1s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-envelope {
+    animation: envelopeFloat 2s ease-in-out infinite;
+}
+
+.room-card:hover .fas.fa-map-marker-alt {
+    animation: mapPinBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes whatsappBounce {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-5px); }
+}
+
+@keyframes envelopeFloat {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-3px); }
+}
+
+@keyframes mapPinBounce {
+    0%, 100% { transform: scale(1.1) translateY(0); }
+    50% { transform: scale(1.1) translateY(-8px); }
 }
 </style>
 

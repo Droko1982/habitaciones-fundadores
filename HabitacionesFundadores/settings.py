@@ -422,8 +422,8 @@ HOTEL_SETTINGS = {
         'TOTAL_CAPACITY': 10  # 5 habitaciones x 2 huéspedes máximo
     },
     'COORDINATES': {
-        'LATITUDE': 4.5339,
-        'LONGITUDE': -75.6811,
+        'LATITUDE': 4.546490380615081,
+        'LONGITUDE': -75.66270212864315,
     },
     'SOCIAL_MEDIA': {
         'FACEBOOK': 'https://facebook.com/habitaciones-fundadores',
@@ -446,7 +446,7 @@ HOTEL_SETTINGS = {
             'name': 'Habitación 1',
             'price': 90000,
             'capacity': 2,
-            'bathroom': 'Compartido',
+            'bathroom': 'Privado fuera de la habitación',
             'features': [],
             'description': 'Habitación cómoda y acogedora para tu estadía'
         },
