@@ -61,9 +61,9 @@ body {
 }
 
 .logo-image {
-    height: 40px;
+    height: 60px;                /* Aumentado de 40px a 60px */
     width: auto;
-    max-width: 80px;
+    max-width: 120px;           /* Aumentado de 80px a 120px */
     transition: all 0.3s ease;
 
     /* SIN FILTROS - mantiene tu diseño original */
@@ -71,7 +71,7 @@ body {
 
     /* Fondo semi-transparente para mejorar visibilidad */
     background: rgba(255, 255, 255, 0.95);
-    padding: 4px 8px;
+    padding: 6px 10px;          /* Aumentado padding */
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 
@@ -87,7 +87,7 @@ body {
 
 /* Fallback icon */
 .logo-fallback {
-    font-size: 2rem;
+    font-size: 2.5rem;          /* Aumentado de 2rem */
     color: #ecf0f1;
 }
 
@@ -100,14 +100,14 @@ body {
 }
 
 .footer-logo-image {
-    height: 45px;
+    height: 70px;               /* Aumentado de 45px a 70px */
     width: auto;
-    max-width: 90px;
+    max-width: 140px;           /* Aumentado de 90px a 140px */
     transition: all 0.3s ease;
 
     filter: none;
     background: rgba(255, 255, 255, 0.95);
-    padding: 6px 10px;
+    padding: 8px 12px;          /* Aumentado padding */
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 
@@ -122,7 +122,7 @@ body {
 }
 
 .footer-logo-fallback {
-    font-size: 2.5rem;
+    font-size: 3rem;            /* Aumentado de 2.5rem */
     color: #ecf0f1;
 }
 
@@ -135,6 +135,37 @@ body {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* Responsive - móviles */
+@media (max-width: 768px) {
+    .logo-image {
+        height: 50px;           /* En móviles un poco más pequeño */
+        max-width: 100px;
+        padding: 4px 8px;
+    }
+
+    .footer-logo-image {
+        height: 60px;
+        max-width: 120px;
+        padding: 6px 10px;
+    }
+
+    .logo-section {
+        gap: 0.5rem;
+    }
+
+    .site-title {
+        font-size: 1.2rem;
+    }
+
+    .logo-fallback {
+        font-size: 2rem;
+    }
+
+    .footer-logo-fallback {
+        font-size: 2.5rem;
     }
 }
 

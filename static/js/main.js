@@ -263,7 +263,7 @@ function setupWhatsAppLinks() {
 }
 
 /* =========================================
-   FUNCIONES PARA MANEJO DEL LOGO
+   FUNCIONES PARA MANEJO DEL LOGO - ACTUALIZADAS PARA JPG
    ========================================= */
 
 /**
@@ -288,25 +288,25 @@ function initLogoHandling() {
 }
 
 /**
- * Maneja la carga del logo con fallback elegante
+ * Maneja la carga del logo con fallback elegante - ACTUALIZADO PARA JPG
  */
 function handleLogoLoad(logoImg, fallbackIcon) {
     logoImg.addEventListener('load', function() {
         // Logo cargó exitosamente
         this.style.display = 'block';
         fallbackIcon.style.display = 'none';
-        console.log('Logo cargado exitosamente');
+        console.log('Logo JPG cargado exitosamente');
     });
 
     logoImg.addEventListener('error', function() {
         // Error al cargar logo, mostrar fallback
         this.style.display = 'none';
         fallbackIcon.style.display = 'inline-block';
-        console.warn('Error al cargar logo, usando fallback');
+        console.warn('Error al cargar logo JPG, usando fallback');
 
-        // Opcional: Intentar cargar versión PNG como backup
-        if (this.src.includes('.svg')) {
-            const pngSrc = this.src.replace('logo-header.svg', 'logo-header.png');
+        // Intentar cargar versión PNG como backup
+        if (this.src.includes('.jpg')) {
+            const pngSrc = this.src.replace('logo-header.jpg', 'logo-header.png');
             // Verificar si existe la versión PNG
             const testImg = new Image();
             testImg.onload = () => {
@@ -317,6 +317,19 @@ function handleLogoLoad(logoImg, fallbackIcon) {
             };
             testImg.onerror = () => {
                 console.warn('Logo PNG tampoco disponible, usando icono fallback');
+                // Intentar cargar versión SVG como último recurso
+                const svgSrc = this.src.replace('logo-header.png', 'logo-header.svg');
+                const testSvg = new Image();
+                testSvg.onload = () => {
+                    this.src = svgSrc;
+                    this.style.display = 'block';
+                    fallbackIcon.style.display = 'none';
+                    console.log('Logo SVG cargado como último recurso');
+                };
+                testSvg.onerror = () => {
+                    console.warn('Ninguna versión del logo disponible, manteniendo icono fallback');
+                };
+                testSvg.src = svgSrc;
             };
             testImg.src = pngSrc;
         }
@@ -345,11 +358,11 @@ function adaptLogoToTheme() {
 }
 
 /**
- * Precargar logos para mejor rendimiento
+ * Precargar logos para mejor rendimiento - ACTUALIZADO PARA JPG
  */
 function preloadLogos() {
     const logosToPreload = [
-        '/static/images/logo-header.svg'
+        '/static/images/logo-header.jpg'
     ];
 
     logosToPreload.forEach(logoUrl => {
@@ -359,6 +372,8 @@ function preloadLogos() {
         link.as = 'image';
         document.head.appendChild(link);
     });
+
+    console.log('Logos JPG precargados');
 }
 
 /**
@@ -471,7 +486,7 @@ function getDirectionsFromCurrentLocation() {
  * Comparte la ubicación del hotel por WhatsApp
  */
 function shareLocationWhatsApp() {
-    const message = `📍 *${HOTEL_LOCATION.name}*\n\n` +
+    const message = `🏨 *${HOTEL_LOCATION.name}*\n\n` +
                    `📍 ${HOTEL_LOCATION.address}\n\n` +
                    `🗺️ Ver ubicación: https://www.google.com/maps?q=${HOTEL_LOCATION.coords}\n\n` +
                    `🚗 Navegación: https://waze.com/ul?q=${HOTEL_LOCATION.coords}`;
@@ -516,7 +531,7 @@ function showMapNotification(message, type = 'info') {
 }
 
 /**
- * Inicializa mejoras de mapas cuando el DOM está listo
+ * Inicializa mejoras de mapas cuando el DOM esté listo
  */
 function initMapsEnhancements() {
     // Agregar botones inteligentes a enlaces existentes
@@ -567,7 +582,7 @@ function setupThemeListener() {
 }
 
 /**
- * Función para cambiar logo dinámicamente (útil para administración)
+ * Función para cambiar logo dinámicamente (útil para administración) - ACTUALIZADA
  */
 function changeLogo(newLogoUrl, isWhite = true) {
     const logos = document.querySelectorAll('.logo-image, .footer-logo-image');
@@ -580,18 +595,22 @@ function changeLogo(newLogoUrl, isWhite = true) {
             logo.classList.add('no-filter');
         }
     });
+
+    console.log(`Logo cambiado a: ${newLogoUrl}`);
 }
 
 /**
- * Función para resetear logo al por defecto
+ * Función para resetear logo al por defecto - ACTUALIZADA PARA JPG
  */
 function resetLogo() {
     const logos = document.querySelectorAll('.logo-image, .footer-logo-image');
 
     logos.forEach(logo => {
-        logo.src = '/static/images/logo-header.svg';
+        logo.src = '/static/images/logo-header.jpg';
         logo.classList.remove('no-filter');
     });
+
+    console.log('Logo reseteado a JPG por defecto');
 }
 
 // Funciones globales para usar en botones HTML
