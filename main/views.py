@@ -1,12 +1,60 @@
 """
 Vistas para la aplicación main
 Siguiendo principios SOLID: Single Responsibility Principle
+ACTUALIZADO: Con soporte completo para imágenes de habitaciones
 """
 from django.views.generic import TemplateView
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
+import os
+from django.conf import settings
+
+
+def check_room_images(room_id):
+    """
+    Función auxiliar para verificar si existen imágenes de una habitación
+    """
+    images = []
+    image_extensions = ['.jpg', '.jpeg', '.png', '.webp']
+
+    # Patrones de nombres de archivos para cada habitación
+    patterns = [
+        f'habitacion{room_id}_main',  # Imagen principal
+        f'habitacion{room_id}_1',     # Imagen adicional 1
+        f'habitacion{room_id}_2',     # Imagen adicional 2
+        f'habitacion{room_id}_3',     # Imagen adicional 3
+    ]
+
+    for pattern in patterns:
+        for ext in image_extensions:
+            # Verificar si el archivo existe
+            if settings.DEBUG:
+                # En desarrollo, verificar en la carpeta static
+                dev_path = os.path.join(settings.BASE_DIR, 'static', 'images', 'rooms', f'{pattern}{ext}')
+                if os.path.exists(dev_path):
+                    images.append({
+                        'url': f'images/rooms/{pattern}{ext}',
+                        'alt': f'Habitación {room_id} - Imagen {len(images) + 1}',
+                        'is_main': len(images) == 0,  # Primera imagen es la principal
+                        'order': len(images)
+                    })
+                    break
+            else:
+                # En producción, verificar en STATIC_ROOT
+                if settings.STATIC_ROOT:
+                    file_path = os.path.join(settings.STATIC_ROOT, 'images', 'rooms', f'{pattern}{ext}')
+                    if os.path.exists(file_path):
+                        images.append({
+                            'url': f'images/rooms/{pattern}{ext}',
+                            'alt': f'Habitación {room_id} - Imagen {len(images) + 1}',
+                            'is_main': len(images) == 0,
+                            'order': len(images)
+                        })
+                        break
+
+    return images
 
 
 class BaseView(TemplateView):
@@ -166,56 +214,76 @@ class HomeView(BaseView):
 
 class RoomsView(BaseView):
     """
-    Vista de habitaciones disponibles - 5 HABITACIONES ESPECÍFICAS (SIMPLIFICADAS)
+    Vista de habitaciones disponibles - ACTUALIZADA CON SOPORTE PARA IMÁGENES Y JSON_SCRIPT
     """
     template_name = 'main/rooms.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
+        # Datos base de las habitaciones
+        rooms_data = [
+            {
+                'id': 1,
+                'name': 'Habitación 1',
+                'description': 'Habitación cómoda y acogedora para tu estadía',
+                'price': 90000,  # $90.000
+                'features': [],
+                'features_text': 'Baño privado fuera de la habitación',
+            },
+            {
+                'id': 2,
+                'name': 'Habitación 2',
+                'description': 'Excelente opción con todas las comodidades básicas',
+                'price': 80000,  # $80.000
+                'features': [],
+                'features_text': 'Baño compartido',
+            },
+            {
+                'id': 3,
+                'name': 'Habitación 3',
+                'description': 'Opción cómoda para tu estadía en Armenia',
+                'price': 70000,  # $70.000
+                'features': [],
+                'features_text': 'Baño compartido',
+            },
+            {
+                'id': 4,
+                'name': 'Habitación 4',
+                'description': 'Habitación con baño privado y hermoso balcón',
+                'price': 115000,  # $115.000
+                'features': [],
+                'features_text': 'Baño privado, Balcón',
+            },
+            {
+                'id': 5,
+                'name': 'Habitación 5',
+                'description': 'Habitación superior con baño privado para mayor privacidad',
+                'price': 100000,  # $100.000
+                'features': [],
+                'features_text': 'Baño privado',
+            }
+        ]
+
+        # Agregar imágenes a cada habitación
+        for room in rooms_data:
+            room['images'] = check_room_images(room['id'])
+            room['has_images'] = len(room['images']) > 0
+            room['main_image'] = room['images'][0] if room['has_images'] else None
+
+        # PREPARAR DATOS PARA JAVASCRIPT (json_script)
+        rooms_js_data = {}
+        for room in rooms_data:
+            rooms_js_data[room['id']] = {
+                'name': room['name'],
+                'has_images': room['has_images'],
+                'images': room['images']  # Ya incluye url, alt, is_main, order
+            }
+
         context.update({
             'page_title': 'Habitaciones',
-            'rooms': [
-                {
-                    'id': 1,
-                    'name': 'Habitación 1',
-                    'description': 'Habitación cómoda y acogedora para tu estadía',
-                    'price': 90000,  # $90.000
-                    'features': [],
-                    'features_text': 'Baño privado fuera de la habitación',
-                },
-                {
-                    'id': 2,
-                    'name': 'Habitación 2',
-                    'description': 'Excelente opción con todas las comodidades básicas',
-                    'price': 80000,  # $80.000
-                    'features': [],
-                    'features_text': 'Baño compartido',
-                },
-                {
-                    'id': 3,
-                    'name': 'Habitación 3',
-                    'description': 'Opción cómoda para tu estadía en Armenia',
-                    'price': 70000,  # $70.000
-                    'features': [],
-                    'features_text': 'Baño compartido',
-                },
-                {
-                    'id': 4,
-                    'name': 'Habitación 4',
-                    'description': 'Habitación con baño privado y hermoso balcón',
-                    'price': 115000,  # $115.000
-                    'features': [],
-                    'features_text': 'Baño privado, Balcón',
-                },
-                {
-                    'id': 5,
-                    'name': 'Habitación 5',
-                    'description': 'Habitación superior con baño privado para mayor privacidad',
-                    'price': 100000,  # $100.000
-                    'features': [],
-                    'features_text': 'Baño privado',
-                }
-            ]
+            'rooms': rooms_data,
+            'rooms_data': rooms_js_data,  # NUEVO: Datos para JavaScript
         })
         return context
 
@@ -282,7 +350,7 @@ class ContactView(BaseView):
         Devuelve las 5 habitaciones específicas disponibles (SIMPLIFICADAS)
         En una implementación real, esto vendría de la base de datos
         """
-        return [
+        rooms = [
             # HABITACIÓN 1
             {
                 'id': 'H001',
@@ -368,6 +436,14 @@ class ContactView(BaseView):
                 'bathroom': 'Privado'
             }
         ]
+
+        # Agregar imágenes a cada habitación para el formulario
+        for room in rooms:
+            room_id = int(room['id'][-1])  # Extraer número del ID (H001 -> 1)
+            room['images'] = check_room_images(room_id)
+            room['has_images'] = len(room['images']) > 0
+
+        return rooms
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -481,32 +557,34 @@ def get_available_rooms_summary():
     return summary
 
 
-# FUNCIÓN PARA AGREGAR IMÁGENES CUANDO ESTÉN DISPONIBLES
-def add_room_images():
+# Funciones auxiliares para manejo de imágenes (NUEVAS)
+def get_room_gallery_data(room_id):
     """
-    Función helper para agregar imágenes cuando estén disponibles.
-    Simplemente descomenta las líneas de imágenes en get_context_data arriba
-    y agrega los archivos a static/images/rooms/
+    Obtiene datos completos de la galería de una habitación
+    """
+    images = check_room_images(room_id)
 
-    Estructura esperada:
-    static/images/rooms/
-    ├── habitacion1_main.jpg
-    ├── habitacion1_1.jpg
-    ├── habitacion1_2.jpg
-    ├── habitacion2_main.jpg
-    ├── habitacion2_1.jpg
-    ├── habitacion2_2.jpg
-    ├── habitacion3_main.jpg
-    ├── habitacion3_1.jpg
-    ├── habitacion3_2.jpg
-    ├── habitacion4_main.jpg
-    ├── habitacion4_1.jpg
-    ├── habitacion4_2.jpg
-    ├── habitacion5_main.jpg
-    ├── habitacion5_1.jpg
-    └── habitacion5_2.jpg
+    gallery_data = {
+        'room_id': room_id,
+        'total_images': len(images),
+        'has_images': len(images) > 0,
+        'images': images,
+        'main_image': images[0] if images else None,
+        'additional_images': images[1:] if len(images) > 1 else []
+    }
+
+    return gallery_data
+
+
+def preload_room_images():
     """
-    pass
+    Función para precargar todas las imágenes disponibles (útil para caché)
+    """
+    all_images = {}
+    for room_id in range(1, 6):  # Habitaciones 1-5
+        all_images[f'habitacion_{room_id}'] = check_room_images(room_id)
+
+    return all_images
 
 
 # FUNCIONES ÚTILES PARA MAPS (OPCIONALES)
