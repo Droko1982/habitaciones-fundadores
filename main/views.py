@@ -221,23 +221,23 @@ class RoomsView(BaseView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        # Datos base de las habitaciones
+        # Datos base de las habitaciones - CORREGIDOS
         rooms_data = [
             {
                 'id': 1,
                 'name': 'Habitación 1',
                 'description': 'Habitación cómoda y acogedora para tu estadía',
                 'price': 90000,  # $90.000
-                'features': [],
-                'features_text': 'Baño privado fuera de la habitación',
+                'features': ['Con Escritorio', 'Mesa de Noche'],  # AGREGADO
+                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',  # ACTUALIZADO
             },
             {
                 'id': 2,
                 'name': 'Habitación 2',
                 'description': 'Excelente opción con todas las comodidades básicas',
                 'price': 80000,  # $80.000
-                'features': [],
-                'features_text': 'Baño compartido',
+                'features': ['Mesa de Noche'],  # AGREGADO
+                'features_text': 'Baño compartido, Mesa de Noche',  # ACTUALIZADO
             },
             {
                 'id': 3,
@@ -351,15 +351,15 @@ class ContactView(BaseView):
         En una implementación real, esto vendría de la base de datos
         """
         rooms = [
-            # HABITACIÓN 1
+            # HABITACIÓN 1 - ACTUALIZADA
             {
                 'id': 'H001',
                 'number': 'Habitación 1',
                 'name': 'Habitación 1',
                 'type': 'Estándar',
                 'price': 90000,  # $90.000
-                'features': ['Baño privado fuera de la habitación'],
-                'features_text': 'Baño privado fuera de la habitación',
+                'features': ['Baño privado fuera de la habitación', 'Con Escritorio', 'Mesa de Noche'],  # ACTUALIZADO
+                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',  # ACTUALIZADO
                 'available': True,
                 'floor': 1,
                 'capacity': 2,  # Máximo 2 huéspedes
@@ -368,15 +368,15 @@ class ContactView(BaseView):
                 'bathroom': 'Privado fuera de la habitación'
             },
 
-            # HABITACIÓN 2
+            # HABITACIÓN 2 - ACTUALIZADA
             {
                 'id': 'H002',
                 'number': 'Habitación 2',
                 'name': 'Habitación 2',
                 'type': 'Estándar',
                 'price': 80000,  # $80.000
-                'features': ['Baño compartido'],
-                'features_text': 'Baño compartido',
+                'features': ['Baño compartido', 'Mesa de Noche'],  # ACTUALIZADO
+                'features_text': 'Baño compartido, Mesa de Noche',  # ACTUALIZADO
                 'available': True,
                 'floor': 1,
                 'capacity': 2,  # Máximo 2 huéspedes

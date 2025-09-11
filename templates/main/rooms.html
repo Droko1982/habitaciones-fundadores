@@ -94,7 +94,7 @@
                             <span style="font-size: 1rem; opacity: 0.8;"> COP / noche</span>
                         </div>
 
-                        <!-- Tags de capacidad y tipo -->
+                        <!-- Tags de capacidad y tipo - CORREGIDO SIN ETIQUETA "Fotos reales" -->
                         <div style="display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap;">
                             <span class="room-tag">2 Huéspedes</span>
 
@@ -110,10 +110,13 @@
                                 <span class="room-tag room-tag-premium">Con Balcón</span>
                             {% endif %}
 
-                            {% if room.has_images %}
-                                <span class="room-tag room-tag-gallery">
-                                    <i class="fas fa-camera"></i> Fotos reales
-                                </span>
+                            <!-- NUEVAS AMENIDADES CON ESTILO CAFÉ CLARO (igual que Baño Privado Externo) -->
+                            {% if 'Con Escritorio' in room.features_text %}
+                                <span class="room-tag room-tag-special">Con Escritorio</span>
+                            {% endif %}
+
+                            {% if 'Mesa de Noche' in room.features_text %}
+                                <span class="room-tag room-tag-special">Mesa de Noche</span>
                             {% endif %}
                         </div>
 
@@ -341,11 +344,19 @@
     background: linear-gradient(135deg, #8B7355, #A0956B);
 }
 
-/* Tag especial para habitaciones con fotos */
-.room-tag-gallery {
-    background: linear-gradient(135deg, #27ae60, #2ecc71);
+/* NUEVOS ESTILOS: Tag especial para amenidades */
+.room-tag-amenity {
+    background: linear-gradient(135deg, #3498db, #2980b9);
     color: white;
     font-weight: 600;
+    border: none;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.room-tag-amenity:hover {
+    background: linear-gradient(135deg, #2980b9, #21618c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
 }
 
 /* Modal de galería */
@@ -624,6 +635,10 @@
     border-radius: 15px;
     font-size: 0.8rem;
     font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
 }
 
 .room-tag-premium {
