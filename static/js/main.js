@@ -1,23 +1,6 @@
 // JavaScript principal para Habitaciones Fundadores
 // Siguiendo principios de código limpio y funcionalidad simple
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize theme first to prevent flash
-    ThemeManager.init();
-    LanguageManager.init();
-
-    initMobileMenu();
-    initSmoothScrolling();
-    initAnimations();
-    initFormValidation();
-    initLogoHandling();
-    preloadLogos();
-    setupFooterLogoLazyLoad();
-    setupWhatsAppLinks();
-    initMapsEnhancements();
-    initScrollReveal();
-});
-
 /* =========================================
    DARK MODE THEME SYSTEM
    ========================================= */
@@ -974,3 +957,23 @@ if (!document.querySelector('#dynamic-styles')) {
     `;
     document.head.appendChild(style);
 }
+
+/* =========================================
+   INITIALIZATION - DOM CONTENT LOADED
+   ========================================= */
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize theme first to prevent flash
+    ThemeManager.init();
+    LanguageManager.init();
+
+    initMobileMenu();
+    initSmoothScrolling();
+    initAnimations();
+    initFormValidation();
+    initLogoHandling();
+    preloadLogos();
+    setupFooterLogoLazyLoad();
+    setupWhatsAppLinks();
+    initMapsEnhancements();
+    initScrollReveal();
+});
