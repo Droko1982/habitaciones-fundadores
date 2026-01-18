@@ -1617,43 +1617,38 @@ hr {
     font-weight: 500;
 }
 
-/* Mobile Controls - SIEMPRE ocultos en desktop */
-.mobile-controls {
-    display: none;
-    visibility: hidden;
-    height: 0;
-    overflow: hidden;
-    padding: 0;
-    margin: 0;
+/* Mobile Controls - OCULTOS por defecto en TODAS las pantallas */
+.mobile-controls,
+.nav .mobile-controls,
+.header .nav .mobile-controls,
+.header-content .nav .mobile-controls {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: absolute !important;
+    left: -9999px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
 }
 
-/* Desktop: Forzar ocultar mobile-controls */
-@media (min-width: 769px) {
-    .mobile-controls {
-        display: none !important;
-        visibility: hidden !important;
-        height: 0 !important;
-        width: 0 !important;
-        overflow: hidden !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        position: absolute !important;
-        left: -9999px !important;
-    }
-}
-
-/* Mobile: Mostrar mobile-controls solo cuando nav está activo */
+/* Mobile ONLY: Mostrar mobile-controls cuando nav está activo */
 @media (max-width: 768px) {
     .nav.active .mobile-controls {
-        display: block;
-        visibility: visible;
-        height: auto;
-        width: 100%;
-        overflow: visible;
-        padding: 1rem 0;
-        margin-bottom: 0.5rem;
-        position: static;
-        left: auto;
+        display: block !important;
+        visibility: visible !important;
+        height: auto !important;
+        width: 100% !important;
+        overflow: visible !important;
+        padding: 1rem 0 !important;
+        margin-bottom: 0.5rem !important;
+        position: static !important;
+        left: auto !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 }
