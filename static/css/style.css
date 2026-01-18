@@ -245,6 +245,11 @@ body {
 }
 
 /* Navegación */
+.nav {
+    display: flex;
+    align-items: center;
+}
+
 .nav-list {
     display: flex;
     list-style: none;
@@ -1614,27 +1619,43 @@ hr {
 
 /* Mobile Controls - SIEMPRE ocultos en desktop */
 .mobile-controls {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    height: 0 !important;
-    overflow: hidden !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    pointer-events: none !important;
+    display: none;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
 }
 
-/* Estilos cuando está visible (solo en móvil con nav activo) */
-.nav.active .mobile-controls {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    height: auto !important;
-    overflow: visible !important;
-    padding: 1rem 0 !important;
-    margin-bottom: 0.5rem !important;
-    pointer-events: auto !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* Desktop: Forzar ocultar mobile-controls */
+@media (min-width: 769px) {
+    .mobile-controls {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        position: absolute !important;
+        left: -9999px !important;
+    }
+}
+
+/* Mobile: Mostrar mobile-controls solo cuando nav está activo */
+@media (max-width: 768px) {
+    .nav.active .mobile-controls {
+        display: block;
+        visibility: visible;
+        height: auto;
+        width: 100%;
+        overflow: visible;
+        padding: 1rem 0;
+        margin-bottom: 0.5rem;
+        position: static;
+        left: auto;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
 }
 
 .mobile-controls-row {

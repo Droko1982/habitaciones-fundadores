@@ -309,29 +309,6 @@
 
                 <!-- Navegación mejorada -->
                 <nav class="nav" role="navigation" aria-label="{% trans 'Main navigation' %}">
-                    <!-- Mobile Controls (Theme & Language) -->
-                    <div class="mobile-controls">
-                        <div class="mobile-controls-row">
-                            <div class="mobile-theme-toggle">
-                                <button class="theme-toggle" aria-label="{% trans 'Toggle dark mode' %}">
-                                    <i class="fas fa-moon" aria-hidden="true"></i>
-                                    <i class="fas fa-sun" aria-hidden="true"></i>
-                                </button>
-                                <span>{% trans "Dark Mode" %}</span>
-                            </div>
-                            <div class="mobile-language-selector">
-                                {% get_available_languages as LANGUAGES %}
-                                {% get_current_language as CURRENT_LANG %}
-                                {% for lang_code, lang_name in LANGUAGES %}
-                                <button class="language-option {% if lang_code == CURRENT_LANG %}active{% endif %}"
-                                        data-lang="{{ lang_code }}">
-                                    {{ lang_code|upper }}
-                                </button>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-
                     <ul class="nav-list">
                         <li class="nav-item">
                             <a href="{% url 'main:rooms' %}" class="nav-link"
@@ -355,6 +332,29 @@
                             </a>
                         </li>
                     </ul>
+
+                    <!-- Mobile Controls - Solo visible en móvil cuando el menú está abierto -->
+                    <div class="mobile-controls">
+                        <div class="mobile-controls-row">
+                            <div class="mobile-theme-toggle">
+                                <button class="theme-toggle" aria-label="{% trans 'Toggle dark mode' %}">
+                                    <i class="fas fa-moon" aria-hidden="true"></i>
+                                    <i class="fas fa-sun" aria-hidden="true"></i>
+                                </button>
+                                <span>{% trans "Dark Mode" %}</span>
+                            </div>
+                            <div class="mobile-language-selector">
+                                {% get_available_languages as LANGUAGES %}
+                                {% get_current_language as CURRENT_LANG %}
+                                {% for lang_code, lang_name in LANGUAGES %}
+                                <button class="language-option {% if lang_code == CURRENT_LANG %}active{% endif %}"
+                                        data-lang="{{ lang_code }}">
+                                    {{ lang_code|upper }}
+                                </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
                 </nav>
 
                 <!-- Header Controls (Desktop) -->
