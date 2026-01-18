@@ -20,10 +20,11 @@ def check_room_images(room_id):
     image_extensions = ['.jpg', '.jpeg', '.png', '.webp']
 
     # Patrones de nombres de archivos para cada habitación
+    # ACTUALIZADO: _2 primero como imagen principal por solicitud del cliente
     patterns = [
-        f'habitacion{room_id}_main',  # Imagen principal
-        f'habitacion{room_id}_1',     # Imagen adicional 1
-        f'habitacion{room_id}_2',     # Imagen adicional 2
+        f'habitacion{room_id}_2',     # Imagen principal (antes adicional 2)
+        f'habitacion{room_id}_main',  # Imagen adicional 1 (antes principal)
+        f'habitacion{room_id}_1',     # Imagen adicional 2
         f'habitacion{room_id}_3',     # Imagen adicional 3
     ]
 
