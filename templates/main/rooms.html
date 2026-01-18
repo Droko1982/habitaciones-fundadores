@@ -1,20 +1,20 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Habitaciones Disponibles - Habitaciones Fundadores Armenia{% endblock %}
+{% block title %}{% trans "Available Rooms - Habitaciones Fundadores Armenia" %}{% endblock %}
 
-{% block description %}5 habitaciones disponibles en Armenia, Quindío. Precios desde $70,000 hasta $115,000 COP/noche. WiFi gratis, TV, cocina comunal y acceso 24/7. Reserva ahora.{% endblock %}
+{% block description %}{% trans "5 rooms available in Armenia, Quindío. Prices from $70,000 to $115,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now." %}{% endblock %}
 
 {% block keywords %}habitaciones armenia, hospedaje economico armenia, habitaciones baratas quindio, hotel con cocina armenia, alojamiento wifi gratis armenia, hospedaje fundadores precios, airbnb barato armenia, cuartos en arriendo armenia, habitacion por dias quindio{% endblock %}
 
-{% block og_title %}Habitaciones Disponibles - Desde $70,000 COP/noche{% endblock %}
-{% block og_description %}5 habitaciones cómodas en Armenia. Baño privado o compartido, WiFi, TV, cocina comunal. Precios desde $70,000 COP. Reserva tu estadía.{% endblock %}
+{% block og_title %}{% trans "Available Rooms - From $70,000 COP/night" %}{% endblock %}
+{% block og_description %}{% trans "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay." %}{% endblock %}
 
 {% block breadcrumb_items %}
 ,{
     "@type": "ListItem",
     "position": 2,
-    "name": "Habitaciones",
+    "name": "{% trans 'Rooms' %}",
     "item": "{% url 'main:rooms' %}"
 }
 {% endblock %}
@@ -24,8 +24,8 @@
     <!-- Header de página -->
     <section class="hero" style="padding: 2rem 0;">
         <div class="container">
-            <h1>Habitaciones</h1>
-            <p>Encuentra el espacio perfecto para tu estadía</p>
+            <h1>{% trans "Rooms" %}</h1>
+            <p>{% trans "Find the perfect space for your stay" %}</p>
         </div>
     </section>
 
@@ -84,7 +84,7 @@
                                         data-room-id="{{ room.id }}"
                                         data-image-count="{{ room.images|length }}">
                                     <i class="fas fa-images"></i>
-                                    Ver todas las fotos ({{ room.images|length }})
+                                    {% trans "View all photos" %} ({{ room.images|length }})
                                 </button>
                                 {% endif %}
                             </div>
@@ -95,15 +95,15 @@
                                     <span style="font-size: 4rem; font-weight: bold;">{{ room.id }}</span>
                                 </div>
                                 <h4>{{ room.name }}</h4>
-                                <p>Fotos próximamente</p>
+                                <p>{% trans "Photos coming soon" %}</p>
                                 <div class="placeholder-features">
-                                    <span>Todas las comodidades incluidas</span>
+                                    <span>{% trans "All amenities included" %}</span>
                                 </div>
                             </div>
 
                             <!-- Botón para futura galería -->
                             <div class="future-gallery-info">
-                                <small><i class="fas fa-camera"></i> Galería de fotos próximamente</small>
+                                <small><i class="fas fa-camera"></i> {% trans "Photo gallery coming soon" %}</small>
                             </div>
                         {% endif %}
                     </div>
@@ -115,39 +115,39 @@
                         <!-- Precio mejorado -->
                         <div class="room-price">
                             <span style="font-size: 1.8rem; font-weight: bold;">${{ room.price|floatformat:0 }}</span>
-                            <span style="font-size: 1rem; opacity: 0.8;"> COP / noche</span>
+                            <span style="font-size: 1rem; opacity: 0.8;"> COP / {% trans "night" %}</span>
                         </div>
 
                         <!-- Tags de capacidad y tipo - CORREGIDO SIN ETIQUETA "Fotos reales" -->
                         <div style="display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap;">
-                            <span class="room-tag">2 Huéspedes</span>
+                            <span class="room-tag">{% trans "2 Guests" %}</span>
 
                             {% if 'fuera de la habitación' in room.features_text %}
-                                <span class="room-tag room-tag-special">Baño Privado Externo</span>
+                                <span class="room-tag room-tag-special">{% trans "External Private Bathroom" %}</span>
                             {% elif 'Baño compartido' in room.features_text %}
-                                <span class="room-tag">Baño Compartido</span>
+                                <span class="room-tag">{% trans "Shared Bathroom" %}</span>
                             {% elif 'Baño privado' in room.features_text %}
-                                <span class="room-tag room-tag-premium">Baño Privado</span>
+                                <span class="room-tag room-tag-premium">{% trans "Private Bathroom" %}</span>
                             {% endif %}
 
                             {% if 'Balcón' in room.features_text %}
-                                <span class="room-tag room-tag-premium">Con Balcón</span>
+                                <span class="room-tag room-tag-premium">{% trans "With Balcony" %}</span>
                             {% endif %}
 
                             <!-- NUEVAS AMENIDADES CON ESTILO CAFÉ CLARO (igual que Baño Privado Externo) -->
                             {% if 'Con Escritorio' in room.features_text %}
-                                <span class="room-tag room-tag-special">Con Escritorio</span>
+                                <span class="room-tag room-tag-special">{% trans "With Desk" %}</span>
                             {% endif %}
 
                             {% if 'Mesa de Noche' in room.features_text %}
-                                <span class="room-tag room-tag-special">Mesa de Noche</span>
+                                <span class="room-tag room-tag-special">{% trans "Nightstand" %}</span>
                             {% endif %}
                         </div>
 
                         <div style="margin-top: 1.5rem;">
                             <a href="{% url 'main:contact' %}" class="btn-primary" style="width: 100%; text-align: center; display: block;">
                                 <i class="fas fa-calendar-check"></i>
-                                Reservar Ahora
+                                {% trans "Book Now" %}
                             </a>
                         </div>
                     </div>
@@ -160,44 +160,44 @@
     <!-- Nueva sección: Servicios incluidos -->
     <section class="section" style="background-color: white;">
         <div class="container">
-            <h2 class="section-title">Servicios Incluidos</h2>
-            <p class="section-subtitle">Todas las habitaciones incluyen estos servicios sin costo adicional</p>
+            <h2 class="section-title">{% trans "Included Services" %}</h2>
+            <p class="section-subtitle">{% trans "All rooms include these services at no additional cost" %}</p>
 
             <div class="services-grid">
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-wifi" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Wi-Fi</h4>
-                    <p>Internet gratuito e ilimitado en todas las áreas</p>
+                    <h4>{% trans "Wi-Fi" %}</h4>
+                    <p>{% trans "Free unlimited internet in all areas" %}</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-tv" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>TV</h4>
-                    <p>Canales nacionales e internacionales</p>
+                    <h4>{% trans "TV" %}</h4>
+                    <p>{% trans "National and international channels" %}</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-concierge-bell" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Implementos Aseo</h4>
-                    <p>Toalla, jabón...</p>
+                    <h4>{% trans "Toiletries" %}</h4>
+                    <p>{% trans "Towel, soap..." %}</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-broom" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Limpieza</h4>
-                    <p>Servicio de limpieza y cambio de ropa de cama</p>
+                    <h4>{% trans "Cleaning" %}</h4>
+                    <p>{% trans "Cleaning service and bed linen change" %}</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-utensils" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Cocina Comunal</h4>
-                    <p>Espacio compartido para preparar tus comidas</p>
+                    <h4>{% trans "Shared Kitchen" %}</h4>
+                    <p>{% trans "Shared space to prepare your meals" %}</p>
                 </div>
 
                 <div class="room-card" style="text-align: center; padding: 1.5rem;">
                     <i class="fas fa-tshirt" style="font-size: 2rem; color: #A0956B; margin-bottom: 1rem;"></i>
-                    <h4>Closet</h4>
-                    <p>Espacio de almacenamiento para tu ropa y pertenencias</p>
+                    <h4>{% trans "Closet" %}</h4>
+                    <p>{% trans "Storage space for your clothes and belongings" %}</p>
                 </div>
             </div>
         </div>

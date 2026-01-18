@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Reservar Habitación - Contacto Habitaciones Fundadores{% endblock %}
+{% block title %}{% trans "Book a Room - Contact Habitaciones Fundadores" %}{% endblock %}
 
 {% block description %}Reserva tu habitación en Habitaciones Fundadores, Armenia. Formulario de contacto y WhatsApp +57 311 311 1669. Respuesta rápida, precios desde $70,000 COP/noche.{% endblock %}
 
@@ -24,8 +24,8 @@
     <!-- Header de página -->
     <section class="hero" style="padding: 2rem 0;">
         <div class="container">
-            <h1>Contacto</h1>
-            <p>¿Listo para reservar? Contáctanos ahora</p>
+            <h1>{% trans "Contact" %}</h1>
+            <p>{% trans "Ready to book? Contact us now" %}</p>
         </div>
     </section>
 
@@ -39,34 +39,34 @@
                 <div class="form-section">
                     <h3 class="form-section-title">
                         <i class="fas fa-user"></i>
-                        Información Personal
+                        {% trans "Personal Information" %}
                     </h3>
 
                     <div class="form-group">
-                        <label for="nombre">Nombre Completo *</label>
+                        <label for="nombre">{% trans "Full Name" %} *</label>
                         <input type="text" id="nombre" name="nombre" required
-                               placeholder="Ej: Juan Carlos Pérez">
+                               placeholder="{% trans 'E.g.: John Smith' %}">
                     </div>
 
                     <!-- NUEVO: Campo de Cédula -->
                     <div class="form-group">
-                        <label for="cedula">Cédula / Identificación *</label>
+                        <label for="cedula">{% trans "ID / Identification" %} *</label>
                         <input type="text" id="cedula" name="cedula" required
-                               placeholder="Ej: 12345678 o CC12345678"
+                               placeholder="{% trans 'E.g.: 12345678 or Passport' %}"
                                pattern="[A-Za-z]*[0-9]+"
-                               title="Ingrese su número de cédula o identificación">
+                               title="{% trans 'Enter your ID or identification number' %}">
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Correo Electrónico *</label>
+                        <label for="email">{% trans "Email" %} *</label>
                         <input type="email" id="email" name="email" required
-                               placeholder="ejemplo@correo.com">
+                               placeholder="{% trans 'example@email.com' %}">
                     </div>
 
                     <div class="form-group">
-                        <label for="telefono">Teléfono</label>
+                        <label for="telefono">{% trans "Phone" %}</label>
                         <input type="tel" id="telefono" name="telefono"
-                               placeholder="Ej: +57 300 123 4567">
+                               placeholder="{% trans 'E.g.: +57 300 123 4567' %}">
                     </div>
                 </div>
 
@@ -74,26 +74,26 @@
                 <div class="form-section">
                     <h3 class="form-section-title">
                         <i class="fas fa-calendar-alt"></i>
-                        Información de Reserva
+                        {% trans "Reservation Information" %}
                     </h3>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                         <div class="form-group">
-                            <label for="fecha_llegada">Fecha de Llegada</label>
+                            <label for="fecha_llegada">{% trans "Check-in Date" %}</label>
                             <input type="date" id="fecha_llegada" name="fecha_llegada">
                         </div>
 
                         <div class="form-group">
-                            <label for="fecha_salida">Fecha de Salida</label>
+                            <label for="fecha_salida">{% trans "Check-out Date" %}</label>
                             <input type="date" id="fecha_salida" name="fecha_salida">
                         </div>
                     </div>
 
                     <!-- NUEVO: Selección de Habitación Específica CON CARACTERÍSTICAS SIMPLIFICADAS -->
                     <div class="form-group">
-                        <label for="habitacion">Seleccionar Habitación *</label>
+                        <label for="habitacion">{% trans "Select Room" %} *</label>
                         <select id="habitacion" name="habitacion" required class="room-selector">
-                            <option value="">-- Selecciona una habitación --</option>
+                            <option value="">-- {% trans "Select a room" %} --</option>
                             {% for room in available_rooms %}
                             <option value="{{ room.id }}"
                                     data-price="{{ room.price }}"

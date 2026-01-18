@@ -1,6 +1,5 @@
 # English translations for Habitaciones Fundadores
 # Copyright (C) 2024 Habitaciones Fundadores
-# This file is distributed under the same license as the Habitaciones Fundadores package.
 #
 msgid ""
 msgstr ""
@@ -36,13 +35,6 @@ msgstr "Toggle dark mode"
 msgid "Dark Mode"
 msgstr "Dark Mode"
 
-msgid "Switch to light mode"
-msgstr "Switch to light mode"
-
-msgid "Switch to dark mode"
-msgstr "Switch to dark mode"
-
-# Language
 msgid "Select language"
 msgstr "Select language"
 
@@ -52,50 +44,7 @@ msgstr "Main navigation"
 msgid "Open navigation menu"
 msgstr "Open navigation menu"
 
-# Rooms page
-msgid "Available Rooms"
-msgstr "Available Rooms"
-
-msgid "Find the perfect space for your stay"
-msgstr "Find the perfect space for your stay"
-
-msgid "Book Now"
-msgstr "Book Now"
-
-msgid "Private Bathroom"
-msgstr "Private Bathroom"
-
-msgid "Shared Bathroom"
-msgstr "Shared Bathroom"
-
-msgid "External Private Bathroom"
-msgstr "External Private Bathroom"
-
-msgid "With Balcony"
-msgstr "With Balcony"
-
-msgid "With Desk"
-msgstr "With Desk"
-
-msgid "Nightstand"
-msgstr "Nightstand"
-
-msgid "2 Guests"
-msgstr "2 Guests"
-
-msgid "per night"
-msgstr "per night"
-
-msgid "View all photos"
-msgstr "View all photos"
-
-msgid "Photos coming soon"
-msgstr "Photos coming soon"
-
-msgid "All amenities included"
-msgstr "All amenities included"
-
-# Home page
+# Home Page
 msgid "Welcome to Habitaciones Fundadores"
 msgstr "Welcome to Habitaciones Fundadores"
 
@@ -111,42 +60,139 @@ msgstr "The comfort and warmth of a home in the heart of Armenia"
 msgid "Privileged Location"
 msgstr "Privileged Location"
 
+msgid "In Fundadores Park, surrounded by the clinic complex, Life Park, supermarkets and restaurants with public transportation to the entire city."
+msgstr "In Fundadores Park, surrounded by the clinic complex, Life Park, supermarkets and restaurants with public transportation to the entire city."
+
 msgid "Essential Amenities"
 msgstr "Essential Amenities"
+
+msgid "Internet, television, shared kitchen, closet and all the basic amenities you need."
+msgstr "Internet, television, shared kitchen, closet and all the basic amenities you need."
 
 msgid "24/7 Access"
 msgstr "24/7 Access"
 
-msgid "View Rooms"
-msgstr "View Rooms"
+msgid "Through smart locks for your privacy."
+msgstr "Through smart locks for your privacy."
 
-# Info page
-msgid "Information"
-msgstr "Information"
+# Rooms Page
+msgid "Available Rooms - Habitaciones Fundadores Armenia"
+msgstr "Available Rooms - Habitaciones Fundadores Armenia"
+
+msgid "Find the perfect space for your stay"
+msgstr "Find the perfect space for your stay"
+
+msgid "View all photos"
+msgstr "View all photos"
+
+msgid "Photos coming soon"
+msgstr "Photos coming soon"
+
+msgid "All amenities included"
+msgstr "All amenities included"
+
+msgid "Photo gallery coming soon"
+msgstr "Photo gallery coming soon"
+
+msgid "night"
+msgstr "night"
+
+msgid "2 Guests"
+msgstr "2 Guests"
+
+msgid "External Private Bathroom"
+msgstr "External Private Bathroom"
+
+msgid "Shared Bathroom"
+msgstr "Shared Bathroom"
+
+msgid "Private Bathroom"
+msgstr "Private Bathroom"
+
+msgid "With Balcony"
+msgstr "With Balcony"
+
+msgid "With Desk"
+msgstr "With Desk"
+
+msgid "Nightstand"
+msgstr "Nightstand"
+
+msgid "Book Now"
+msgstr "Book Now"
+
+msgid "Included Services"
+msgstr "Included Services"
+
+msgid "All rooms include these services at no additional cost"
+msgstr "All rooms include these services at no additional cost"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Free unlimited internet in all areas"
+msgstr "Free unlimited internet in all areas"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "National and international channels"
+msgstr "National and international channels"
+
+msgid "Toiletries"
+msgstr "Toiletries"
+
+msgid "Towel, soap..."
+msgstr "Towel, soap..."
+
+msgid "Cleaning"
+msgstr "Cleaning"
+
+msgid "Cleaning service and bed linen change"
+msgstr "Cleaning service and bed linen change"
+
+msgid "Shared Kitchen"
+msgstr "Shared Kitchen"
+
+msgid "Shared space to prepare your meals"
+msgstr "Shared space to prepare your meals"
+
+msgid "Closet"
+msgstr "Closet"
+
+msgid "Storage space for your clothes and belongings"
+msgstr "Storage space for your clothes and belongings"
+
+# Info Page
+msgid "Information and Location - Habitaciones Fundadores Armenia"
+msgstr "Information and Location - Habitaciones Fundadores Armenia"
+
+msgid "Everything you need to know about Habitaciones Fundadores"
+msgstr "Everything you need to know about Habitaciones Fundadores"
 
 msgid "Location"
 msgstr "Location"
 
-msgid "About Us"
-msgstr "About Us"
+msgid "Nearby Points of Interest:"
+msgstr "Nearby Points of Interest:"
 
-msgid "Policies"
-msgstr "Policies"
+msgid "Portal del Quindío Mall - 5 min"
+msgstr "Portal del Quindío Mall - 5 min"
 
-msgid "Allowed"
-msgstr "Allowed"
+msgid "Armenia Cathedral - 8 min"
+msgstr "Armenia Cathedral - 8 min"
 
-msgid "Not Allowed"
-msgstr "Not Allowed"
+msgid "Parque de la Vida - 15 min"
+msgstr "Parque de la Vida - 15 min"
 
-msgid "Check-in"
-msgstr "Check-in"
+msgid "El Edén Airport - 20 min"
+msgstr "El Edén Airport - 20 min"
 
-msgid "Check-out"
-msgstr "Check-out"
+msgid "Excellent Location"
+msgstr "Excellent Location"
 
-msgid "Payment Methods"
-msgstr "Payment Methods"
+msgid "In the heart of Armenia, with easy access to everything you need."
+msgstr "In the heart of Armenia, with easy access to everything you need."
 
 msgid "Open in Google Maps"
 msgstr "Open in Google Maps"
@@ -157,30 +203,126 @@ msgstr "Navigate with Waze"
 msgid "Open in Apple Maps"
 msgstr "Open in Apple Maps"
 
-# Contact page
-msgid "Book a Room"
-msgstr "Book a Room"
+msgid "Establishment Policies"
+msgstr "Establishment Policies"
+
+msgid "Allowed"
+msgstr "Allowed"
+
+msgid "Pending..."
+msgstr "Pending..."
+
+msgid "Not Allowed"
+msgstr "Not Allowed"
+
+msgid "Parties or noisy events"
+msgstr "Parties or noisy events"
+
+msgid "Smoking in rooms"
+msgstr "Smoking in rooms"
+
+msgid "Domestic pets"
+msgstr "Domestic pets"
+
+msgid "Illegal activities"
+msgstr "Illegal activities"
+
+msgid "Useful Information"
+msgstr "Useful Information"
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "Check-in"
+msgstr "Check-in"
+
+msgid "Check-out"
+msgstr "Check-out"
+
+msgid "Reception"
+msgstr "Reception"
+
+msgid "24 hours"
+msgstr "24 hours"
+
+msgid "Payment Methods"
+msgstr "Payment Methods"
+
+msgid "Cash"
+msgstr "Cash"
+
+msgid "Bank transfer"
+msgstr "Bank transfer"
+
+msgid "Cancellation Policies"
+msgstr "Cancellation Policies"
+
+msgid "Free cancellation up to 24 hours before arrival. Check specific terms."
+msgstr "Free cancellation up to 24 hours before arrival. Check specific terms."
+
+msgid "Languages"
+msgstr "Languages"
+
+msgid "Spanish"
+msgstr "Spanish"
+
+msgid "English"
+msgstr "English"
+
+msgid "French"
+msgstr "French"
+
+msgid "Every day"
+msgstr "Every day"
+
+msgid "Phone Support"
+msgstr "Phone Support"
+
+msgid "Frequently Asked Questions"
+msgstr "Frequently Asked Questions"
+
+msgid "Answers to the most common questions from our guests"
+msgstr "Answers to the most common questions from our guests"
+
+# Contact Page
+msgid "Book a Room - Contact Habitaciones Fundadores"
+msgstr "Book a Room - Contact Habitaciones Fundadores"
+
+msgid "Ready to book? Contact us now"
+msgstr "Ready to book? Contact us now"
 
 msgid "Personal Information"
 msgstr "Personal Information"
 
-msgid "Reservation Information"
-msgstr "Reservation Information"
-
-msgid "Additional Message"
-msgstr "Additional Message"
-
 msgid "Full Name"
 msgstr "Full Name"
+
+msgid "E.g.: John Smith"
+msgstr "E.g.: John Smith"
 
 msgid "ID / Identification"
 msgstr "ID / Identification"
 
+msgid "E.g.: 12345678 or Passport"
+msgstr "E.g.: 12345678 or Passport"
+
+msgid "Enter your ID or identification number"
+msgstr "Enter your ID or identification number"
+
 msgid "Email"
 msgstr "Email"
 
+msgid "example@email.com"
+msgstr "example@email.com"
+
 msgid "Phone"
 msgstr "Phone"
+
+msgid "E.g.: +57 300 123 4567"
+msgstr "E.g.: +57 300 123 4567"
+
+msgid "Reservation Information"
+msgstr "Reservation Information"
 
 msgid "Check-in Date"
 msgstr "Check-in Date"
@@ -191,115 +333,27 @@ msgstr "Check-out Date"
 msgid "Select Room"
 msgstr "Select Room"
 
-msgid "Number of Guests"
-msgstr "Number of Guests"
+msgid "Select a room"
+msgstr "Select a room"
 
-msgid "Message"
-msgstr "Message"
+# SEO titles
+msgid "Habitaciones Fundadores - Accommodation in Armenia, Quindío"
+msgstr "Habitaciones Fundadores - Accommodation in Armenia, Quindío"
 
-msgid "Send Reservation Request"
-msgstr "Send Reservation Request"
+msgid "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $70,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
+msgstr "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $70,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
 
-msgid "Alternative Contact Methods"
-msgstr "Alternative Contact Methods"
+msgid "Habitaciones Fundadores - Your Home in Armenia, Quindío"
+msgstr "Habitaciones Fundadores - Your Home in Armenia, Quindío"
 
-msgid "Alternative line"
-msgstr "Alternative line"
+msgid "Comfortable accommodation in Armenia. Rooms from $70,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
+msgstr "Comfortable accommodation in Armenia. Rooms from $70,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
 
-msgid "Exact Location"
-msgstr "Exact Location"
+msgid "5 rooms available in Armenia, Quindío. Prices from $70,000 to $115,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
+msgstr "5 rooms available in Armenia, Quindío. Prices from $70,000 to $115,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
 
-# Amenities
-msgid "Free WiFi"
-msgstr "Free WiFi"
+msgid "Available Rooms - From $70,000 COP/night"
+msgstr "Available Rooms - From $70,000 COP/night"
 
-msgid "Cable TV"
-msgstr "Cable TV"
-
-msgid "Shared Kitchen"
-msgstr "Shared Kitchen"
-
-msgid "Daily Cleaning"
-msgstr "Daily Cleaning"
-
-msgid "Bed Linens"
-msgstr "Bed Linens"
-
-msgid "Towels"
-msgstr "Towels"
-
-msgid "Closet"
-msgstr "Closet"
-
-# Footer
-msgid "Contact"
-msgstr "Contact"
-
-msgid "Follow Us"
-msgstr "Follow Us"
-
-msgid "All rights reserved"
-msgstr "All rights reserved"
-
-msgid "Developed with love in Armenia, Quindio"
-msgstr "Developed with love in Armenia, Quindio"
-
-msgid "Terms and Conditions"
-msgstr "Terms and Conditions"
-
-msgid "Privacy Policy"
-msgstr "Privacy Policy"
-
-msgid "Cancellations"
-msgstr "Cancellations"
-
-# FAQ
-msgid "Frequently Asked Questions"
-msgstr "Frequently Asked Questions"
-
-msgid "What is the price per night?"
-msgstr "What is the price per night?"
-
-msgid "What are the check-in and check-out times?"
-msgstr "What are the check-in and check-out times?"
-
-msgid "What services are included?"
-msgstr "What services are included?"
-
-msgid "Where is Habitaciones Fundadores located?"
-msgstr "Where is Habitaciones Fundadores located?"
-
-msgid "Do you accept pets?"
-msgstr "Do you accept pets?"
-
-msgid "What payment methods do you accept?"
-msgstr "What payment methods do you accept?"
-
-msgid "Is parking available?"
-msgstr "Is parking available?"
-
-# Room names
-msgid "Room 1 - External Private Bathroom"
-msgstr "Room 1 - External Private Bathroom"
-
-msgid "Room 2 - Economy"
-msgstr "Room 2 - Economy"
-
-msgid "Room 3 - Basic"
-msgstr "Room 3 - Basic"
-
-msgid "Room 4 - Premium with Balcony"
-msgstr "Room 4 - Premium with Balcony"
-
-msgid "Room 5 - Superior"
-msgstr "Room 5 - Superior"
-
-# Misc
-msgid "from"
-msgstr "from"
-
-msgid "COP"
-msgstr "COP"
-
-msgid "night"
-msgstr "night"
+msgid "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay."
+msgstr "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay."
