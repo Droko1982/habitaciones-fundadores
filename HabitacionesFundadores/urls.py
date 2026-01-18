@@ -26,6 +26,33 @@ from django.views.generic import TemplateView
 from django.conf.urls import handler404, handler500
 
 
+def favicon_view(request):
+    """
+    Sirve el favicon desde la raíz del sitio - CRÍTICO para que aparezca el logo
+    """
+    import os
+    from pathlib import Path
+
+    # Intentar múltiples ubicaciones para el favicon
+    possible_paths = []
+
+    if settings.STATIC_ROOT:
+        possible_paths.append(os.path.join(settings.STATIC_ROOT, 'images', 'favicon.svg'))
+
+    base_dir = Path(settings.BASE_DIR) if not isinstance(settings.BASE_DIR, Path) else settings.BASE_DIR
+    possible_paths.append(str(base_dir / 'static' / 'images' / 'favicon.svg'))
+    possible_paths.append(str(base_dir / 'staticfiles' / 'images' / 'favicon.svg'))
+
+    # Buscar el archivo en las ubicaciones posibles
+    for favicon_path in possible_paths:
+        if os.path.exists(favicon_path):
+            with open(favicon_path, 'rb') as f:
+                return HttpResponse(f.read(), content_type='image/svg+xml')
+
+    # Fallback: redirigir a la ubicación estática
+    return redirect('/static/images/favicon.svg', permanent=True)
+
+
 def robots_txt(request):
     """
     Genera el archivo robots.txt para SEO
@@ -151,6 +178,10 @@ urlpatterns = [
 
     # URLs de la aplicación principal
     path('', include('main.urls')),
+
+    # Favicon en la raíz - CRÍTICO para que navegadores muestren el logo
+    path('favicon.ico', favicon_view, name='favicon'),
+    path('favicon.svg', favicon_view, name='favicon_svg'),
 
     # SEO y herramientas web
     path('robots.txt', robots_txt, name='robots_txt'),
