@@ -118,7 +118,7 @@
                             <span style="font-size: 1rem; opacity: 0.8;"> COP / {% trans "night" %}</span>
                         </div>
 
-                        <!-- Tags de capacidad y tipo - CORREGIDO SIN ETIQUETA "Fotos reales" -->
+                        <!-- Tags de capacidad y tipo -->
                         <div style="display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap;">
                             <span class="room-tag">{% trans "2 Guests" %}</span>
 
@@ -134,14 +134,9 @@
                                 <span class="room-tag room-tag-premium">{% trans "With Balcony" %}</span>
                             {% endif %}
 
-                            <!-- NUEVAS AMENIDADES CON ESTILO CAFÉ CLARO (igual que Baño Privado Externo) -->
-                            {% if 'Con Escritorio' in room.features_text %}
-                                <span class="room-tag room-tag-special">{% trans "With Desk" %}</span>
-                            {% endif %}
-
-                            {% if 'Mesa de Noche' in room.features_text %}
-                                <span class="room-tag room-tag-special">{% trans "Nightstand" %}</span>
-                            {% endif %}
+                            <!-- Amenidades comunes a todas las habitaciones -->
+                            <span class="room-tag"><i class="fas fa-tv" style="margin-right: 3px;"></i> TV</span>
+                            <span class="room-tag"><i class="fas fa-wifi" style="margin-right: 3px;"></i> WiFi</span>
                         </div>
 
                         <div style="margin-top: 1.5rem;">
@@ -209,6 +204,11 @@
             <h2 class="section-title">{% trans "Compare Rooms" %}</h2>
             <p class="section-subtitle">{% trans "Find the perfect room for your needs" %}</p>
 
+            <!-- All rooms include info -->
+            <div class="all-rooms-include" style="background: linear-gradient(135deg, rgba(160, 149, 107, 0.1), rgba(160, 149, 107, 0.05)); padding: 1rem 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; border-left: 4px solid #A0956B;">
+                <p style="margin: 0; color: #2c2c2c;"><strong><i class="fas fa-check-circle" style="color: #27ae60;"></i> {% trans "All rooms include" %}:</strong> TV, {% trans "Desk" %}, {% trans "Chair" %}, {% trans "Closet" %}, {% trans "Nightstand" %}, {% trans "Free WiFi" %}, {% trans "Shared Kitchen" %}</p>
+            </div>
+
             <div class="comparison-table-wrapper">
                 <table class="comparison-table">
                     <thead>
@@ -217,7 +217,6 @@
                             <th>{% trans "Price/Night" %}</th>
                             <th>{% trans "Bathroom" %}</th>
                             <th>{% trans "Balcony" %}</th>
-                            <th>{% trans "Desk" %}</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -227,14 +226,12 @@
                             <td class="price-cell">$80,000</td>
                             <td><i class="fas fa-users" style="color: #3498db;"></i> {% trans "Shared" %}</td>
                             <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
-                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
                             <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
                         </tr>
                         <tr>
                             <td><strong>{% trans "Room 2 - Economic" %}</strong></td>
                             <td class="price-cell">$85,000</td>
                             <td><i class="fas fa-users" style="color: #3498db;"></i> {% trans "Shared" %}</td>
-                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
                             <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
                             <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
                         </tr>
@@ -243,14 +240,12 @@
                             <td class="price-cell">$95,000</td>
                             <td><i class="fas fa-door-open" style="color: #A0956B;"></i> {% trans "External Private" %}</td>
                             <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
-                            <td><i class="fas fa-check" style="color: #27ae60;"></i></td>
                             <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
                         </tr>
                         <tr>
                             <td><strong>{% trans "Room 5 - Superior" %}</strong></td>
                             <td class="price-cell">$105,000</td>
                             <td><i class="fas fa-lock" style="color: #27ae60;"></i> {% trans "Private" %}</td>
-                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
                             <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
                             <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
                         </tr>
@@ -259,7 +254,6 @@
                             <td class="price-cell">$120,000</td>
                             <td><i class="fas fa-lock" style="color: #27ae60;"></i> {% trans "Private" %}</td>
                             <td><i class="fas fa-check" style="color: #27ae60;"></i></td>
-                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
                             <td><a href="{% url 'main:contact' %}" class="btn-small btn-premium">{% trans "Book" %}</a></td>
                         </tr>
                     </tbody>

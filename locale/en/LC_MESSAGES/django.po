@@ -609,3 +609,13 @@ msgstr "Shared Bathroom"
 
 msgid "Balcón"
 msgstr "Balcony"
+
+# Additional translations
+msgid "All rooms include"
+msgstr "All rooms include"
+
+msgid "Chair"
+msgstr "Chair"
+
+msgid "Free WiFi"
+msgstr "Free WiFi"
