@@ -1612,12 +1612,29 @@ hr {
     font-weight: 500;
 }
 
-/* Mobile Controls - SIEMPRE ocultos por defecto */
+/* Mobile Controls - SIEMPRE ocultos en desktop */
 .mobile-controls {
     display: none !important;
-    padding: 1rem 0;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Estilos cuando está visible (solo en móvil con nav activo) */
+.nav.active .mobile-controls {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 1rem 0 !important;
+    margin-bottom: 0.5rem !important;
+    pointer-events: auto !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 0.5rem;
 }
 
 .mobile-controls-row {
@@ -1671,16 +1688,11 @@ hr {
     color: white;
 }
 
-/* Responsive: Hide desktop controls, show mobile controls ONLY when nav is active */
+/* Responsive: Hide desktop controls on mobile */
 @media (max-width: 768px) {
     .theme-toggle.desktop-only,
     .language-selector.desktop-only {
         display: none !important;
-    }
-
-    /* Solo mostrar mobile-controls cuando el nav está activo en móvil */
-    .nav.active .mobile-controls {
-        display: block !important;
     }
 }
 
