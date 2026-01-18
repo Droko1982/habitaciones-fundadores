@@ -156,6 +156,9 @@ urlpatterns = [
     # Panel de administración de Django
     path('admin/', admin.site.urls),
 
+    # Internacionalización - cambio de idioma
+    path('i18n/', include('django.conf.urls.i18n')),
+
     # URLs de la aplicación principal
     path('', include('main.urls')),
 

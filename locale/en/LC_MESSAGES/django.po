@@ -1,0 +1,305 @@
+# English translations for Habitaciones Fundadores
+# Copyright (C) 2024 Habitaciones Fundadores
+# This file is distributed under the same license as the Habitaciones Fundadores package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Habitaciones Fundadores 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: Auto\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Navigation
+msgid "Rooms"
+msgstr "Rooms"
+
+msgid "About Us"
+msgstr "About Us"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Home"
+msgstr "Home"
+
+# Theme
+msgid "Toggle dark mode"
+msgstr "Toggle dark mode"
+
+msgid "Dark Mode"
+msgstr "Dark Mode"
+
+msgid "Switch to light mode"
+msgstr "Switch to light mode"
+
+msgid "Switch to dark mode"
+msgstr "Switch to dark mode"
+
+# Language
+msgid "Select language"
+msgstr "Select language"
+
+msgid "Main navigation"
+msgstr "Main navigation"
+
+msgid "Open navigation menu"
+msgstr "Open navigation menu"
+
+# Rooms page
+msgid "Available Rooms"
+msgstr "Available Rooms"
+
+msgid "Find the perfect space for your stay"
+msgstr "Find the perfect space for your stay"
+
+msgid "Book Now"
+msgstr "Book Now"
+
+msgid "Private Bathroom"
+msgstr "Private Bathroom"
+
+msgid "Shared Bathroom"
+msgstr "Shared Bathroom"
+
+msgid "External Private Bathroom"
+msgstr "External Private Bathroom"
+
+msgid "With Balcony"
+msgstr "With Balcony"
+
+msgid "With Desk"
+msgstr "With Desk"
+
+msgid "Nightstand"
+msgstr "Nightstand"
+
+msgid "2 Guests"
+msgstr "2 Guests"
+
+msgid "per night"
+msgstr "per night"
+
+msgid "View all photos"
+msgstr "View all photos"
+
+msgid "Photos coming soon"
+msgstr "Photos coming soon"
+
+msgid "All amenities included"
+msgstr "All amenities included"
+
+# Home page
+msgid "Welcome to Habitaciones Fundadores"
+msgstr "Welcome to Habitaciones Fundadores"
+
+msgid "Your temporary home in the heart of the city"
+msgstr "Your temporary home in the heart of the city"
+
+msgid "Why Choose Habitaciones Fundadores?"
+msgstr "Why Choose Habitaciones Fundadores?"
+
+msgid "The comfort and warmth of a home in the heart of Armenia"
+msgstr "The comfort and warmth of a home in the heart of Armenia"
+
+msgid "Privileged Location"
+msgstr "Privileged Location"
+
+msgid "Essential Amenities"
+msgstr "Essential Amenities"
+
+msgid "24/7 Access"
+msgstr "24/7 Access"
+
+msgid "View Rooms"
+msgstr "View Rooms"
+
+# Info page
+msgid "Information"
+msgstr "Information"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "About Us"
+msgstr "About Us"
+
+msgid "Policies"
+msgstr "Policies"
+
+msgid "Allowed"
+msgstr "Allowed"
+
+msgid "Not Allowed"
+msgstr "Not Allowed"
+
+msgid "Check-in"
+msgstr "Check-in"
+
+msgid "Check-out"
+msgstr "Check-out"
+
+msgid "Payment Methods"
+msgstr "Payment Methods"
+
+msgid "Open in Google Maps"
+msgstr "Open in Google Maps"
+
+msgid "Navigate with Waze"
+msgstr "Navigate with Waze"
+
+msgid "Open in Apple Maps"
+msgstr "Open in Apple Maps"
+
+# Contact page
+msgid "Book a Room"
+msgstr "Book a Room"
+
+msgid "Personal Information"
+msgstr "Personal Information"
+
+msgid "Reservation Information"
+msgstr "Reservation Information"
+
+msgid "Additional Message"
+msgstr "Additional Message"
+
+msgid "Full Name"
+msgstr "Full Name"
+
+msgid "ID / Identification"
+msgstr "ID / Identification"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Check-in Date"
+msgstr "Check-in Date"
+
+msgid "Check-out Date"
+msgstr "Check-out Date"
+
+msgid "Select Room"
+msgstr "Select Room"
+
+msgid "Number of Guests"
+msgstr "Number of Guests"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Send Reservation Request"
+msgstr "Send Reservation Request"
+
+msgid "Alternative Contact Methods"
+msgstr "Alternative Contact Methods"
+
+msgid "Alternative line"
+msgstr "Alternative line"
+
+msgid "Exact Location"
+msgstr "Exact Location"
+
+# Amenities
+msgid "Free WiFi"
+msgstr "Free WiFi"
+
+msgid "Cable TV"
+msgstr "Cable TV"
+
+msgid "Shared Kitchen"
+msgstr "Shared Kitchen"
+
+msgid "Daily Cleaning"
+msgstr "Daily Cleaning"
+
+msgid "Bed Linens"
+msgstr "Bed Linens"
+
+msgid "Towels"
+msgstr "Towels"
+
+msgid "Closet"
+msgstr "Closet"
+
+# Footer
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Follow Us"
+msgstr "Follow Us"
+
+msgid "All rights reserved"
+msgstr "All rights reserved"
+
+msgid "Developed with love in Armenia, Quindio"
+msgstr "Developed with love in Armenia, Quindio"
+
+msgid "Terms and Conditions"
+msgstr "Terms and Conditions"
+
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+msgid "Cancellations"
+msgstr "Cancellations"
+
+# FAQ
+msgid "Frequently Asked Questions"
+msgstr "Frequently Asked Questions"
+
+msgid "What is the price per night?"
+msgstr "What is the price per night?"
+
+msgid "What are the check-in and check-out times?"
+msgstr "What are the check-in and check-out times?"
+
+msgid "What services are included?"
+msgstr "What services are included?"
+
+msgid "Where is Habitaciones Fundadores located?"
+msgstr "Where is Habitaciones Fundadores located?"
+
+msgid "Do you accept pets?"
+msgstr "Do you accept pets?"
+
+msgid "What payment methods do you accept?"
+msgstr "What payment methods do you accept?"
+
+msgid "Is parking available?"
+msgstr "Is parking available?"
+
+# Room names
+msgid "Room 1 - External Private Bathroom"
+msgstr "Room 1 - External Private Bathroom"
+
+msgid "Room 2 - Economy"
+msgstr "Room 2 - Economy"
+
+msgid "Room 3 - Basic"
+msgstr "Room 3 - Basic"
+
+msgid "Room 4 - Premium with Balcony"
+msgstr "Room 4 - Premium with Balcony"
+
+msgid "Room 5 - Superior"
+msgstr "Room 5 - Superior"
+
+# Misc
+msgid "from"
+msgstr "from"
+
+msgid "COP"
+msgstr "COP"
+
+msgid "night"
+msgstr "night"

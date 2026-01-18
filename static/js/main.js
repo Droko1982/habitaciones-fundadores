@@ -1,7 +1,11 @@
-// JavaScript principal para ShortStay Fundadores
+// JavaScript principal para Habitaciones Fundadores
 // Siguiendo principios de código limpio y funcionalidad simple
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize theme first to prevent flash
+    ThemeManager.init();
+    LanguageManager.init();
+
     initMobileMenu();
     initSmoothScrolling();
     initAnimations();
@@ -10,8 +14,316 @@ document.addEventListener('DOMContentLoaded', function() {
     preloadLogos();
     setupFooterLogoLazyLoad();
     setupWhatsAppLinks();
-    initMapsEnhancements(); // NUEVO: Inicializar mejoras de mapas
+    initMapsEnhancements();
+    initScrollReveal();
 });
+
+/* =========================================
+   DARK MODE THEME SYSTEM
+   ========================================= */
+const ThemeManager = {
+    STORAGE_KEY: 'habitaciones-theme',
+    DARK_THEME: 'dark',
+    LIGHT_THEME: 'light',
+
+    /**
+     * Initialize theme system
+     */
+    init() {
+        this.applyInitialTheme();
+        this.setupToggleButtons();
+        this.watchSystemPreference();
+    },
+
+    /**
+     * Apply initial theme from localStorage or system preference
+     */
+    applyInitialTheme() {
+        const savedTheme = localStorage.getItem(this.STORAGE_KEY);
+
+        if (savedTheme) {
+            this.setTheme(savedTheme, false);
+        } else {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            this.setTheme(prefersDark ? this.DARK_THEME : this.LIGHT_THEME, false);
+        }
+    },
+
+    /**
+     * Set theme and optionally save to localStorage
+     */
+    setTheme(theme, save = true) {
+        document.documentElement.setAttribute('data-theme', theme);
+
+        if (save) {
+            localStorage.setItem(this.STORAGE_KEY, theme);
+        }
+
+        this.updateMetaThemeColor(theme);
+        this.updateToggleLabels(theme);
+    },
+
+    /**
+     * Toggle between dark and light themes
+     */
+    toggle() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || this.LIGHT_THEME;
+        const newTheme = currentTheme === this.DARK_THEME ? this.LIGHT_THEME : this.DARK_THEME;
+        this.setTheme(newTheme);
+    },
+
+    /**
+     * Get current theme
+     */
+    getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') || this.LIGHT_THEME;
+    },
+
+    /**
+     * Setup toggle button event listeners
+     */
+    setupToggleButtons() {
+        const toggleButtons = document.querySelectorAll('.theme-toggle');
+
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.toggle();
+            });
+        });
+    },
+
+    /**
+     * Update toggle labels for accessibility
+     */
+    updateToggleLabels(theme) {
+        const toggleButtons = document.querySelectorAll('.theme-toggle');
+        const label = theme === this.DARK_THEME ? 'Switch to light mode' : 'Switch to dark mode';
+
+        toggleButtons.forEach(button => {
+            button.setAttribute('aria-label', label);
+            button.setAttribute('title', label);
+        });
+    },
+
+    /**
+     * Update meta theme-color for mobile browsers
+     */
+    updateMetaThemeColor(theme) {
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        if (metaThemeColor) {
+            metaThemeColor.content = theme === this.DARK_THEME ? '#0f0f0f' : '#A0956B';
+        }
+    },
+
+    /**
+     * Watch for system preference changes
+     */
+    watchSystemPreference() {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!localStorage.getItem(this.STORAGE_KEY)) {
+                this.setTheme(e.matches ? this.DARK_THEME : this.LIGHT_THEME, false);
+            }
+        });
+    }
+};
+
+/* =========================================
+   LANGUAGE SELECTOR SYSTEM
+   ========================================= */
+const LanguageManager = {
+    COOKIE_NAME: 'django_language',
+
+    /**
+     * Initialize language selector
+     */
+    init() {
+        this.setupDropdowns();
+        this.setupLanguageButtons();
+        this.highlightCurrentLanguage();
+    },
+
+    /**
+     * Setup dropdown toggle functionality
+     */
+    setupDropdowns() {
+        const selectors = document.querySelectorAll('.language-selector');
+
+        selectors.forEach(selector => {
+            const toggle = selector.querySelector('.language-toggle');
+
+            if (toggle) {
+                toggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Close other dropdowns
+                    document.querySelectorAll('.language-selector.open').forEach(s => {
+                        if (s !== selector) s.classList.remove('open');
+                    });
+                    selector.classList.toggle('open');
+                });
+            }
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.language-selector.open')
+                .forEach(s => s.classList.remove('open'));
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.language-selector.open')
+                    .forEach(s => s.classList.remove('open'));
+            }
+        });
+    },
+
+    /**
+     * Setup language button click handlers
+     */
+    setupLanguageButtons() {
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.preventDefault();
+                const langCode = option.getAttribute('data-lang');
+                if (langCode) {
+                    this.setLanguage(langCode);
+                }
+            });
+        });
+    },
+
+    /**
+     * Highlight current language in selectors
+     */
+    highlightCurrentLanguage() {
+        const currentLang = this.getCurrentLanguage();
+
+        document.querySelectorAll('.language-option').forEach(option => {
+            const optionLang = option.getAttribute('data-lang');
+            option.classList.toggle('active', optionLang === currentLang);
+        });
+
+        // Update current language display
+        document.querySelectorAll('.current-lang').forEach(el => {
+            el.textContent = currentLang.toUpperCase();
+        });
+    },
+
+    /**
+     * Get current language from cookie, html lang, or default
+     */
+    getCurrentLanguage() {
+        // Try cookie first
+        const cookies = document.cookie.split(';');
+        for (const cookie of cookies) {
+            const [name, value] = cookie.trim().split('=');
+            if (name === this.COOKIE_NAME) {
+                return value;
+            }
+        }
+        // Fall back to HTML lang attribute
+        const htmlLang = document.documentElement.lang;
+        if (htmlLang) {
+            return htmlLang.split('-')[0]; // 'es-CO' -> 'es'
+        }
+        return 'es';
+    },
+
+    /**
+     * Set language via Django's set_language view
+     */
+    setLanguage(langCode) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/i18n/setlang/';
+
+        // Get CSRF token
+        const csrfToken = this.getCSRFToken();
+
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = 'csrfmiddlewaretoken';
+        csrfInput.value = csrfToken;
+        form.appendChild(csrfInput);
+
+        const langInput = document.createElement('input');
+        langInput.type = 'hidden';
+        langInput.name = 'language';
+        langInput.value = langCode;
+        form.appendChild(langInput);
+
+        const nextInput = document.createElement('input');
+        nextInput.type = 'hidden';
+        nextInput.name = 'next';
+        nextInput.value = window.location.pathname;
+        form.appendChild(nextInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+
+    /**
+     * Get CSRF token from cookie or meta tag
+     */
+    getCSRFToken() {
+        // Try meta tag first
+        const metaToken = document.querySelector('meta[name="csrf-token"]');
+        if (metaToken) {
+            return metaToken.content;
+        }
+
+        // Try hidden input
+        const inputToken = document.querySelector('[name=csrfmiddlewaretoken]');
+        if (inputToken) {
+            return inputToken.value;
+        }
+
+        // Try cookie
+        const cookies = document.cookie.split(';');
+        for (const cookie of cookies) {
+            const [name, value] = cookie.trim().split('=');
+            if (name === 'csrftoken') {
+                return value;
+            }
+        }
+        return '';
+    }
+};
+
+/**
+ * Scroll Reveal Animations
+ */
+function initScrollReveal() {
+    const revealElements = document.querySelectorAll('.room-card, .section-title, .form-section, .info-card, .why-card');
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    entry.target.classList.add('reveal-on-scroll');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => {
+            el.classList.add('reveal-on-scroll');
+            observer.observe(el);
+        });
+    } else {
+        // Fallback for older browsers
+        revealElements.forEach(el => el.classList.add('revealed'));
+    }
+}
+
+// Make managers globally accessible
+window.ThemeManager = ThemeManager;
+window.LanguageManager = LanguageManager;
 
 /**
  * Inicializa el menú móvil
