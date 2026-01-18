@@ -297,3 +297,404 @@ msgstr "COP"
 
 msgid "night"
 msgstr "noche"
+
+# ===========================================
+# INFO PAGE - About Us Section (MISSING)
+# ===========================================
+
+msgid "Information and Location - Habitaciones Fundadores Armenia"
+msgstr "Información y Ubicación - Habitaciones Fundadores Armenia"
+
+msgid "Everything you need to know about Habitaciones Fundadores"
+msgstr "Todo lo que necesitas saber sobre Habitaciones Fundadores"
+
+msgid "Your ideal starting point to discover Armenia, Quindío. We are located in a privileged location, in the north of the city, surrounded by parks, nature and with quick access to everything you need."
+msgstr "Tu punto de partida ideal para descubrir Armenia, Quindío. Estamos ubicados en una ubicación privilegiada, en el norte de la ciudad, rodeados de parques, naturaleza y con acceso rápido a todo lo que necesitas."
+
+msgid "Just 100 m from Fundadores Park and 300 m from Parque de la Vida, perfect for walking and enjoying the outdoors."
+msgstr "A solo 100 m del Parque Fundadores y 300 m del Parque de la Vida, perfecto para caminar y disfrutar al aire libre."
+
+msgid "Very close to San Rafael Clinic (100 m) and the Clinic Complex (Clínica Central and Clínica del Café, 300 m away)."
+msgstr "Muy cerca de la Clínica San Rafael (100 m) y el Complejo de Clínicas (Clínica Central y Clínica del Café, a 300 m)."
+
+msgid "A few minutes from Unicentro Mall and just 5 minutes by car from downtown Armenia and Universidad del Quindío."
+msgstr "A pocos minutos del Centro Comercial Unicentro y a solo 5 minutos en carro del centro de Armenia y la Universidad del Quindío."
+
+msgid "Private paid parking available 24 hours, 300 m away."
+msgstr "Parqueadero privado de pago disponible las 24 horas, a 300 m."
+
+msgid "For your convenience, there's an Oxxo 70 m away and a D1 store 200 m away."
+msgstr "Para tu comodidad, hay un Oxxo a 70 m y una tienda D1 a 200 m."
+
+msgid "Our rooms offer a cozy and quiet atmosphere, perfect for resting after exploring the city or a business trip. The area is safe, well connected and with the essence of a true temporary home."
+msgstr "Nuestras habitaciones ofrecen un ambiente acogedor y tranquilo, perfecto para descansar después de explorar la ciudad o un viaje de negocios. El área es segura, bien conectada y con la esencia de un verdadero hogar temporal."
+
+msgid "Come and enjoy Armenia with the comfort and proximity that only Habitaciones Fundadores can offer."
+msgstr "Ven y disfruta Armenia con la comodidad y cercanía que solo Habitaciones Fundadores puede ofrecer."
+
+# Info page - Location section
+msgid "Nearby Points of Interest:"
+msgstr "Puntos de Interés Cercanos:"
+
+msgid "Portal del Quindío Mall - 5 min"
+msgstr "Centro Comercial Portal del Quindío - 5 min"
+
+msgid "Armenia Cathedral - 8 min"
+msgstr "Catedral de Armenia - 8 min"
+
+msgid "Parque de la Vida - 15 min"
+msgstr "Parque de la Vida - 15 min"
+
+msgid "El Edén Airport - 20 min"
+msgstr "Aeropuerto El Edén - 20 min"
+
+msgid "Excellent Location"
+msgstr "Excelente Ubicación"
+
+msgid "In the heart of Armenia, with easy access to everything you need."
+msgstr "En el corazón de Armenia, con fácil acceso a todo lo que necesitas."
+
+# Info page - Policies section
+msgid "Establishment Policies"
+msgstr "Políticas del Establecimiento"
+
+msgid "Parties or noisy events"
+msgstr "Fiestas o eventos ruidosos"
+
+msgid "Smoking in rooms"
+msgstr "Fumar en las habitaciones"
+
+msgid "Domestic pets"
+msgstr "Mascotas domésticas"
+
+msgid "Illegal activities"
+msgstr "Actividades ilegales"
+
+# Info page - Useful information section
+msgid "Useful Information"
+msgstr "Información Útil"
+
+msgid "Hours"
+msgstr "Horarios"
+
+msgid "Reception"
+msgstr "Recepción"
+
+msgid "24 hours"
+msgstr "24 horas"
+
+msgid "Cash"
+msgstr "Efectivo"
+
+msgid "Bank transfer"
+msgstr "Transferencia bancaria"
+
+msgid "Cancellation Policies"
+msgstr "Políticas de Cancelación"
+
+msgid "Free cancellation up to 24 hours before arrival. Check specific terms."
+msgstr "Cancelación gratuita hasta 24 horas antes de la llegada. Consulte términos específicos."
+
+msgid "Languages"
+msgstr "Idiomas"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "French"
+msgstr "Francés"
+
+msgid "Every day"
+msgstr "Todos los días"
+
+msgid "Phone Support"
+msgstr "Soporte Telefónico"
+
+# Info page - FAQ section
+msgid "Answers to the most common questions from our guests"
+msgstr "Respuestas a las preguntas más comunes de nuestros huéspedes"
+
+msgid "Prices range from <strong>$80,000 COP to $120,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
+msgstr "Los precios van desde <strong>$80.000 COP hasta $120.000 COP</strong> por noche, dependiendo del tipo de habitación. Todas las habitaciones incluyen WiFi gratis, TV, acceso a cocina comunal y servicio de limpieza."
+
+msgid "<strong>Check-in is from 2:00 PM</strong> and <strong>check-out is until 12:00 PM</strong> noon. If you need flexible hours, contact us via WhatsApp in advance."
+msgstr "<strong>El check-in es a partir de las 2:00 PM</strong> y el <strong>check-out es hasta las 12:00 PM</strong> del mediodía. Si necesitas horarios flexibles, contáctanos por WhatsApp con anticipación."
+
+msgid "All rooms include: <strong>free unlimited WiFi</strong>, TV with national and international channels, access to <strong>shared kitchen</strong>, bed linen, towels, toiletries and cleaning service."
+msgstr "Todas las habitaciones incluyen: <strong>WiFi gratis ilimitado</strong>, TV con canales nacionales e internacionales, acceso a <strong>cocina comunal</strong>, ropa de cama, toallas, implementos de aseo y servicio de limpieza."
+
+msgid "Where are you located?"
+msgstr "¿Dónde están ubicados?"
+
+msgid "We are located at <strong>Calle 15 Número 2 Norte 15, Fundadores neighborhood</strong>, Armenia, Quindío. Just 100 meters from Fundadores Park, near the clinic complex (San Rafael Clinic, Central Clinic) and with easy access to public transportation."
+msgstr "Estamos ubicados en <strong>Calle 15 Número 2 Norte 15, barrio Fundadores</strong>, Armenia, Quindío. A solo 100 metros del Parque Fundadores, cerca del complejo de clínicas (Clínica San Rafael, Clínica Central) y con fácil acceso a transporte público."
+
+msgid "<strong>No</strong>, we currently do not accept pets in our facilities."
+msgstr "<strong>No</strong>, actualmente no aceptamos mascotas en nuestras instalaciones."
+
+msgid "We accept <strong>cash, bank transfer, Nequi and Daviplata</strong>. Payment is made at check-in."
+msgstr "Aceptamos <strong>efectivo, transferencia bancaria, Nequi y Daviplata</strong>. El pago se realiza al momento del check-in."
+
+msgid "There is <strong>private paid parking</strong> available 24 hours, 300 meters from our facilities."
+msgstr "Hay <strong>parqueadero privado de pago</strong> disponible las 24 horas, a 300 metros de nuestras instalaciones."
+
+# ===========================================
+# HOME PAGE - Testimonials Section
+# ===========================================
+
+msgid "What Our Guests Say"
+msgstr "Lo Que Dicen Nuestros Huéspedes"
+
+msgid "Real reviews from our valued guests"
+msgstr "Reseñas reales de nuestros valiosos huéspedes"
+
+msgid "Excellent location, very close to everything. The room was clean and comfortable. I highly recommend it!"
+msgstr "Excelente ubicación, muy cerca de todo. La habitación estaba limpia y cómoda. ¡Lo recomiendo mucho!"
+
+msgid "Great value for money. The staff was very helpful and the kitchen is well equipped. Will definitely come back!"
+msgstr "Excelente relación calidad-precio. El personal fue muy amable y la cocina está bien equipada. ¡Definitivamente volveré!"
+
+msgid "Perfect for my stay while visiting family at the clinic. Very close and convenient. Clean and safe place."
+msgstr "Perfecto para mi estadía mientras visitaba a mi familia en la clínica. Muy cerca y conveniente. Lugar limpio y seguro."
+
+msgid "Verified Guest"
+msgstr "Huésped Verificado"
+
+msgid "See all reviews on Google"
+msgstr "Ver todas las reseñas en Google"
+
+# Home page - Deals section
+msgid "Exclusive Benefits for Our Guests"
+msgstr "Beneficios Exclusivos para Nuestros Huéspedes"
+
+msgid "Enjoy special discounts at local businesses during your stay"
+msgstr "Disfruta descuentos especiales en negocios locales durante tu estadía"
+
+msgid "Restaurants"
+msgstr "Restaurantes"
+
+msgid "Special discounts at select restaurants near our location."
+msgstr "Descuentos especiales en restaurantes selectos cerca de nuestra ubicación."
+
+msgid "Local Shops"
+msgstr "Tiendas Locales"
+
+msgid "Partner discounts at nearby stores and services."
+msgstr "Descuentos de socios en tiendas y servicios cercanos."
+
+msgid "Transportation"
+msgstr "Transporte"
+
+msgid "Preferred rates with local transportation services."
+msgstr "Tarifas preferenciales con servicios de transporte local."
+
+msgid "Ask us for details"
+msgstr "Pregúntanos por detalles"
+
+msgid "Ask about our partner deals when you check in!"
+msgstr "¡Pregunta por nuestros convenios con socios al hacer check-in!"
+
+# Home page - Contact Schedule section
+msgid "Contact Us"
+msgstr "Contáctanos"
+
+msgid "We're here to help you"
+msgstr "Estamos aquí para ayudarte"
+
+msgid "Primary Line"
+msgstr "Línea Principal"
+
+msgid "Weekend Line"
+msgstr "Línea de Fin de Semana"
+
+msgid "Sunday to Friday until 5:30 PM"
+msgstr "Domingo a Viernes hasta las 5:30 PM"
+
+msgid "Friday 5:30 PM to Saturday 6:30 PM"
+msgstr "Viernes 5:30 PM a Sábado 6:30 PM"
+
+msgid "Contact via WhatsApp"
+msgstr "Contactar por WhatsApp"
+
+# Home page - Additional
+msgid "In Fundadores Park, surrounded by the clinic complex, Life Park, supermarkets and restaurants with public transportation to the entire city."
+msgstr "En el Parque Fundadores, rodeado del complejo de clínicas, Parque de la Vida, supermercados y restaurantes con transporte público a toda la ciudad."
+
+msgid "Internet, television, shared kitchen, closet and all the basic amenities you need."
+msgstr "Internet, televisión, cocina comunal, closet y todas las comodidades básicas que necesitas."
+
+msgid "Through smart locks for your privacy."
+msgstr "A través de cerraduras inteligentes para tu privacidad."
+
+# ===========================================
+# ROOMS PAGE - Additional
+# ===========================================
+
+msgid "Available Rooms - Habitaciones Fundadores Armenia"
+msgstr "Habitaciones Disponibles - Habitaciones Fundadores Armenia"
+
+msgid "Photo gallery coming soon"
+msgstr "Galería de fotos próximamente"
+
+msgid "Included Services"
+msgstr "Servicios Incluidos"
+
+msgid "All rooms include these services at no additional cost"
+msgstr "Todas las habitaciones incluyen estos servicios sin costo adicional"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Free unlimited internet in all areas"
+msgstr "Internet gratis ilimitado en todas las áreas"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "National and international channels"
+msgstr "Canales nacionales e internacionales"
+
+msgid "Toiletries"
+msgstr "Artículos de Aseo"
+
+msgid "Towel, soap..."
+msgstr "Toalla, jabón..."
+
+msgid "Cleaning"
+msgstr "Limpieza"
+
+msgid "Cleaning service and bed linen change"
+msgstr "Servicio de limpieza y cambio de ropa de cama"
+
+msgid "Shared space to prepare your meals"
+msgstr "Espacio compartido para preparar tus comidas"
+
+msgid "Storage space for your clothes and belongings"
+msgstr "Espacio de almacenamiento para tu ropa y pertenencias"
+
+# Rooms page - Comparison table
+msgid "Compare Rooms"
+msgstr "Comparar Habitaciones"
+
+msgid "Find the perfect room for your needs"
+msgstr "Encuentra la habitación perfecta para tus necesidades"
+
+msgid "All rooms include"
+msgstr "Todas las habitaciones incluyen"
+
+msgid "Room"
+msgstr "Habitación"
+
+msgid "Price/Night"
+msgstr "Precio/Noche"
+
+msgid "Bathroom"
+msgstr "Baño"
+
+msgid "Balcony"
+msgstr "Balcón"
+
+msgid "Desk"
+msgstr "Escritorio"
+
+msgid "Chair"
+msgstr "Silla"
+
+msgid "Room 3 - Basic"
+msgstr "Habitación 3 - Básica"
+
+msgid "Room 2 - Economic"
+msgstr "Habitación 2 - Económica"
+
+msgid "Room 1 - External Private"
+msgstr "Habitación 1 - Privado Externo"
+
+msgid "Room 5 - Superior"
+msgstr "Habitación 5 - Superior"
+
+msgid "Room 4 - Premium"
+msgstr "Habitación 4 - Premium"
+
+msgid "Shared"
+msgstr "Compartido"
+
+msgid "External Private"
+msgstr "Privado Externo"
+
+msgid "Private"
+msgstr "Privado"
+
+msgid "Book"
+msgstr "Reservar"
+
+msgid "Best Value"
+msgstr "Mejor Valor"
+
+# ===========================================
+# CONTACT PAGE - Additional
+# ===========================================
+
+msgid "Book a Room - Contact Habitaciones Fundadores"
+msgstr "Reservar Habitación - Contactar Habitaciones Fundadores"
+
+msgid "Ready to book? Contact us now"
+msgstr "¿Listo para reservar? Contáctanos ahora"
+
+msgid "E.g.: John Smith"
+msgstr "Ej.: Juan Pérez"
+
+msgid "E.g.: 12345678 or Passport"
+msgstr "Ej.: 12345678 o Pasaporte"
+
+msgid "Enter your ID or identification number"
+msgstr "Ingresa tu cédula o número de identificación"
+
+msgid "example@email.com"
+msgstr "ejemplo@email.com"
+
+msgid "E.g.: +57 300 123 4567"
+msgstr "Ej.: +57 300 123 4567"
+
+msgid "Select a room"
+msgstr "Selecciona una habitación"
+
+msgid "Quick response"
+msgstr "Respuesta rápida"
+
+# ===========================================
+# SEO TITLES - Additional
+# ===========================================
+
+msgid "Habitaciones Fundadores - Accommodation in Armenia, Quindío"
+msgstr "Habitaciones Fundadores - Alojamiento en Armenia, Quindío"
+
+msgid "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $80,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
+msgstr "Habitaciones Fundadores - Alojamiento cómodo en Armenia, Quindío. Habitaciones desde $80.000 COP/noche. Ubicación privilegiada cerca de clínicas y parques. WiFi gratis, acceso 24/7."
+
+msgid "Habitaciones Fundadores - Your Home in Armenia, Quindío"
+msgstr "Habitaciones Fundadores - Tu Hogar en Armenia, Quindío"
+
+msgid "Comfortable accommodation in Armenia. Rooms from $80,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
+msgstr "Alojamiento cómodo en Armenia. Habitaciones desde $80.000 COP/noche. Cerca de clínicas, parques y transporte. WiFi gratis y acceso 24/7."
+
+msgid "5 rooms available in Armenia, Quindío. Prices from $80,000 to $120,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
+msgstr "5 habitaciones disponibles en Armenia, Quindío. Precios desde $80.000 hasta $120.000 COP/noche. WiFi gratis, TV, cocina comunal y acceso 24/7. Reserva ahora."
+
+msgid "Available Rooms - From $80,000 COP/night"
+msgstr "Habitaciones Disponibles - Desde $80.000 COP/noche"
+
+msgid "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $80,000 COP. Book your stay."
+msgstr "5 habitaciones cómodas en Armenia. Baño privado o compartido, WiFi, TV, cocina comunal. Precios desde $80.000 COP. Reserva tu estadía."
+
+# ===========================================
+# FOOTER - Additional
+# ===========================================
+
+msgid "All rights reserved."
+msgstr "Todos los derechos reservados."
+
+msgid "Made with ❤️ in Armenia, Quindío."
+msgstr "Hecho con ❤️ en Armenia, Quindío."
