@@ -59,13 +59,19 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-    <!-- JSON-LD para datos estructurados -->
+    <!-- JSON-LD Hotel Schema - Optimizado para Google Hotels -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Hotel",
+        "@id": "{{ request.scheme }}://{{ request.get_host }}/#hotel",
         "name": "{{ site_name }}",
-        "description": "Hotel boutique en Armenia, Quindío. Habitaciones cómodas con todas las comodidades en el corazón del Eje Cafetero.",
+        "description": "Hospedaje cómodo en Armenia, Quindío. 5 habitaciones con WiFi gratis, cocina comunal y acceso 24/7. Ubicación privilegiada cerca de clínicas y parques.",
+        "image": [
+            "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-header.jpg' %}",
+            "{{ request.scheme }}://{{ request.get_host }}{% static 'images/rooms/habitacion1_main.jpg' %}",
+            "{{ request.scheme }}://{{ request.get_host }}{% static 'images/rooms/habitacion4_main.jpg' %}"
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "{{ contact_info.location.address }}",
@@ -81,33 +87,181 @@
         },
         "telephone": "{{ contact_info.whatsapp }}",
         "email": "{{ contact_info.email }}",
-        "url": "{{ request.build_absolute_uri }}",
-        "priceRange": "$75000-$220000 COP",
+        "url": "{{ request.scheme }}://{{ request.get_host }}/",
+        "priceRange": "$70000-$115000 COP",
+        "currenciesAccepted": "COP",
+        "paymentAccepted": "Efectivo, Transferencia bancaria, Nequi, Daviplata",
+        "checkinTime": "14:00",
+        "checkoutTime": "12:00",
+        "starRating": {
+            "@type": "Rating",
+            "ratingValue": "3"
+        },
+        "numberOfRooms": "5",
+        "petsAllowed": false,
         "amenityFeature": [
-            {
-                "@type": "LocationFeatureSpecification",
-                "name": "Free WiFi",
-                "value": true
-            },
-            {
-                "@type": "LocationFeatureSpecification",
-                "name": "Air conditioning",
-                "value": true
-            },
-            {
-                "@type": "LocationFeatureSpecification",
-                "name": "24-hour front desk",
-                "value": true
-            },
-            {
-                "@type": "LocationFeatureSpecification",
-                "name": "Free parking",
-                "value": true
-            }
+            {"@type": "LocationFeatureSpecification", "name": "WiFi gratis", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "Cocina comunal", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "TV", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "Acceso 24 horas", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "Ropa de cama incluida", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "Toallas incluidas", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "Closet", "value": true}
         ],
         "sameAs": [
             "{{ contact_info.facebook }}",
             "{{ contact_info.instagram }}"
+        ],
+        "hasMap": "https://www.google.com/maps?q={{ contact_info.location.coordinates.latitude }},{{ contact_info.location.coordinates.longitude }}",
+        "makesOffer": [
+            {
+                "@type": "Offer",
+                "name": "Habitación 1 - Baño Privado Externo",
+                "description": "Habitación con baño privado fuera de la habitación, escritorio y mesa de noche",
+                "price": "90000",
+                "priceCurrency": "COP",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ request.scheme }}://{{ request.get_host }}/habitaciones/",
+                "itemOffered": {
+                    "@type": "HotelRoom",
+                    "name": "Habitación 1",
+                    "occupancy": {"@type": "QuantitativeValue", "value": 2},
+                    "bed": {"@type": "BedDetails", "typeOfBed": "Cama doble"}
+                }
+            },
+            {
+                "@type": "Offer",
+                "name": "Habitación 2 - Económica",
+                "description": "Habitación con baño compartido y mesa de noche",
+                "price": "80000",
+                "priceCurrency": "COP",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ request.scheme }}://{{ request.get_host }}/habitaciones/",
+                "itemOffered": {
+                    "@type": "HotelRoom",
+                    "name": "Habitación 2",
+                    "occupancy": {"@type": "QuantitativeValue", "value": 2},
+                    "bed": {"@type": "BedDetails", "typeOfBed": "Cama doble"}
+                }
+            },
+            {
+                "@type": "Offer",
+                "name": "Habitación 3 - Básica",
+                "description": "Habitación económica con baño compartido",
+                "price": "70000",
+                "priceCurrency": "COP",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ request.scheme }}://{{ request.get_host }}/habitaciones/",
+                "itemOffered": {
+                    "@type": "HotelRoom",
+                    "name": "Habitación 3",
+                    "occupancy": {"@type": "QuantitativeValue", "value": 2},
+                    "bed": {"@type": "BedDetails", "typeOfBed": "Cama doble"}
+                }
+            },
+            {
+                "@type": "Offer",
+                "name": "Habitación 4 - Premium con Balcón",
+                "description": "Habitación premium con baño privado y balcón",
+                "price": "115000",
+                "priceCurrency": "COP",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ request.scheme }}://{{ request.get_host }}/habitaciones/",
+                "itemOffered": {
+                    "@type": "HotelRoom",
+                    "name": "Habitación 4",
+                    "occupancy": {"@type": "QuantitativeValue", "value": 2},
+                    "bed": {"@type": "BedDetails", "typeOfBed": "Cama doble"},
+                    "amenityFeature": [
+                        {"@type": "LocationFeatureSpecification", "name": "Balcón", "value": true},
+                        {"@type": "LocationFeatureSpecification", "name": "Baño privado", "value": true}
+                    ]
+                }
+            },
+            {
+                "@type": "Offer",
+                "name": "Habitación 5 - Superior",
+                "description": "Habitación superior con baño privado",
+                "price": "100000",
+                "priceCurrency": "COP",
+                "availability": "https://schema.org/InStock",
+                "url": "{{ request.scheme }}://{{ request.get_host }}/habitaciones/",
+                "itemOffered": {
+                    "@type": "HotelRoom",
+                    "name": "Habitación 5",
+                    "occupancy": {"@type": "QuantitativeValue", "value": 2},
+                    "bed": {"@type": "BedDetails", "typeOfBed": "Cama doble"},
+                    "amenityFeature": [
+                        {"@type": "LocationFeatureSpecification", "name": "Baño privado", "value": true}
+                    ]
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- FAQ Schema - Preguntas Frecuentes para SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "¿Cuál es el precio por noche en Habitaciones Fundadores?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Los precios van desde $70,000 COP hasta $115,000 COP por noche, dependiendo del tipo de habitación. Todas incluyen WiFi gratis, TV, acceso a cocina comunal y servicio de limpieza."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Cuál es el horario de check-in y check-out?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "El check-in es a partir de las 2:00 PM y el check-out es hasta las 12:00 PM del mediodía. Si necesitas horarios flexibles, contáctanos por WhatsApp."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Qué servicios están incluidos en la habitación?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Todas las habitaciones incluyen WiFi gratis ilimitado, TV con canales nacionales e internacionales, acceso a cocina comunal, ropa de cama, toallas, implementos de aseo y servicio de limpieza."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Dónde está ubicado Habitaciones Fundadores?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Estamos ubicados en Calle 15 Número 2 Norte 15, barrio Fundadores, Armenia, Quindío. A solo 100 metros del Parque Fundadores, cerca del complejo de clínicas (Clínica San Rafael, Clínica Central) y con fácil acceso a transporte público."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Aceptan mascotas?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, actualmente no aceptamos mascotas en nuestras instalaciones."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Qué métodos de pago aceptan?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Aceptamos efectivo, transferencia bancaria, Nequi y Daviplata. El pago se realiza al momento del check-in."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Hay parqueadero disponible?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Hay parqueadero privado de pago disponible las 24 horas a 300 metros de nuestras instalaciones."
+                }
+            }
         ]
     }
     </script>
@@ -350,13 +504,25 @@
 
     {% block extra_js %}{% endblock %}
 
-    <!-- Schema markup adicional para hoteles -->
+    <!-- Organization Schema para branding -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "LodgingBusiness",
-        "name": "{{ site_name }}",
-        "image": "{% static 'images/logo-header.jpg' %}",
+        "@type": "Organization",
+        "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
+        "name": "Habitaciones Fundadores",
+        "url": "{{ request.scheme }}://{{ request.get_host }}/",
+        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-header.jpg' %}",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "{{ contact_info.whatsapp }}",
+            "contactType": "reservations",
+            "availableLanguage": ["Spanish", "English"]
+        },
+        "sameAs": [
+            "{{ contact_info.facebook }}",
+            "{{ contact_info.instagram }}"
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "{{ contact_info.location.address }}",
@@ -364,15 +530,20 @@
             "addressRegion": "Quindío",
             "postalCode": "{{ contact_info.location.postal_code }}",
             "addressCountry": "CO"
-        },
-        "telephone": "{{ contact_info.whatsapp }}",
-        "email": "{{ contact_info.email }}",
-        "url": "{{ request.build_absolute_uri }}",
-        "priceRange": "$70000-$115000 COP",
-        "currenciesAccepted": "COP",
-        "paymentAccepted": "Efectivo, Transferencia, Nequi, Daviplata",
-        "openingHours": "Mo-Su 00:00-23:59",
-        "hasMap": "{{ contact_info.location.maps.google_maps }}"
+        }
+    }
+    </script>
+
+    <!-- WebSite Schema para sitelinks searchbox -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "{{ request.scheme }}://{{ request.get_host }}/#website",
+        "name": "Habitaciones Fundadores",
+        "url": "{{ request.scheme }}://{{ request.get_host }}/",
+        "publisher": {"@id": "{{ request.scheme }}://{{ request.get_host }}/#organization"},
+        "inLanguage": "es-CO"
     }
     </script>
 
