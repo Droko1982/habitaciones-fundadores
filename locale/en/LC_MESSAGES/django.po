@@ -357,3 +357,28 @@ msgstr "Available Rooms - From $70,000 COP/night"
 
 msgid "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay."
 msgstr "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay."
+
+# About Us Section
+msgid "Your ideal starting point to discover Armenia, Quindío. We are located in a privileged location, in the north of the city, surrounded by parks, nature and with quick access to everything you need."
+msgstr "Your ideal starting point to discover Armenia, Quindío. We are located in a privileged location, in the north of the city, surrounded by parks, nature and with quick access to everything you need."
+
+msgid "Just 100 m from Fundadores Park and 300 m from Parque de la Vida, perfect for walking and enjoying the outdoors."
+msgstr "Just 100 m from Fundadores Park and 300 m from Parque de la Vida, perfect for walking and enjoying the outdoors."
+
+msgid "Very close to San Rafael Clinic (100 m) and the Clinic Complex (Clínica Central and Clínica del Café, 300 m away)."
+msgstr "Very close to San Rafael Clinic (100 m) and the Clinic Complex (Clínica Central and Clínica del Café, 300 m away)."
+
+msgid "A few minutes from Unicentro Mall and just 5 minutes by car from downtown Armenia and Universidad del Quindío."
+msgstr "A few minutes from Unicentro Mall and just 5 minutes by car from downtown Armenia and Universidad del Quindío."
+
+msgid "Private paid parking available 24 hours, 300 m away."
+msgstr "Private paid parking available 24 hours, 300 m away."
+
+msgid "For your convenience, there's an Oxxo 70 m away and a D1 store 200 m away."
+msgstr "For your convenience, there's an Oxxo 70 m away and a D1 store 200 m away."
+
+msgid "Our rooms offer a cozy and quiet atmosphere, perfect for resting after exploring the city or a business trip. The area is safe, well connected and with the essence of a true temporary home."
+msgstr "Our rooms offer a cozy and quiet atmosphere, perfect for resting after exploring the city or a business trip. The area is safe, well connected and with the essence of a true temporary home."
+
+msgid "Come and enjoy Armenia with the comfort and proximity that only Habitaciones Fundadores can offer."
+msgstr "Come and enjoy Armenia with the comfort and proximity that only Habitaciones Fundadores can offer."
