@@ -1612,9 +1612,9 @@ hr {
     font-weight: 500;
 }
 
-/* Mobile Controls */
+/* Mobile Controls - SIEMPRE ocultos por defecto */
 .mobile-controls {
-    display: none;
+    display: none !important;
     padding: 1rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     margin-bottom: 0.5rem;
@@ -1671,15 +1671,16 @@ hr {
     color: white;
 }
 
-/* Responsive: Hide desktop, show mobile */
+/* Responsive: Hide desktop controls, show mobile controls ONLY when nav is active */
 @media (max-width: 768px) {
     .theme-toggle.desktop-only,
     .language-selector.desktop-only {
-        display: none;
+        display: none !important;
     }
 
-    .mobile-controls {
-        display: block;
+    /* Solo mostrar mobile-controls cuando el nav está activo en móvil */
+    .nav.active .mobile-controls {
+        display: block !important;
     }
 }
 
