@@ -16,8 +16,10 @@
     <!-- Canonical URL para evitar contenido duplicado -->
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
 
-    <!-- Hreflang para idioma -->
-    <hreflang rel="alternate" hreflang="es-CO" href="{{ request.build_absolute_uri }}">
+    <!-- Hreflang para idiomas (ES/EN) - SEO internacional -->
+    <link rel="alternate" hreflang="es" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}/en{{ request.path }}">
+    <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
     <!-- Open Graph para redes sociales -->
     <meta property="og:title" content="{% block og_title %}{{ page_title }} - {{ site_name }}{% endblock %}">
@@ -111,6 +113,13 @@
         "starRating": {
             "@type": "Rating",
             "ratingValue": "3"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "25",
+            "bestRating": "5",
+            "worstRating": "1"
         },
         "numberOfRooms": "5",
         "petsAllowed": false,
@@ -277,6 +286,60 @@
                     "text": "Hay parqueadero privado de pago disponible las 24 horas a 300 metros de nuestras instalaciones."
                 }
             }
+        ]
+    }
+    </script>
+
+    <!-- LocalBusiness Schema - Para búsquedas locales -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": "{{ site_name }}",
+        "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-header.jpg' %}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ contact_info.location.address }}",
+            "addressLocality": "Armenia",
+            "addressRegion": "Quindío",
+            "postalCode": "{{ contact_info.location.postal_code }}",
+            "addressCountry": "CO"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": {{ contact_info.location.coordinates.latitude }},
+            "longitude": {{ contact_info.location.coordinates.longitude }}
+        },
+        "url": "{{ request.scheme }}://{{ request.get_host }}/",
+        "telephone": "{{ contact_info.whatsapp }}",
+        "priceRange": "$80000-$120000 COP",
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "25"
+        }
+    }
+    </script>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Inicio",
+                "item": "{{ request.scheme }}://{{ request.get_host }}/"
+            }
+            {% block breadcrumb_items %}{% endblock %}
         ]
     }
     </script>

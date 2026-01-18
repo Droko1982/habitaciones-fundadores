@@ -50,52 +50,50 @@ def robots_txt(request):
 
 def sitemap_xml(request):
     """
-    Genera un sitemap básico para SEO con fechas dinámicas
+    Genera un sitemap XML completo para SEO con soporte multiidioma (ES/EN)
+    Incluye xhtml:link para hreflang alternates
     """
     from django.urls import reverse
     from datetime import datetime
 
     # Fecha actual para lastmod dinámico
     today = datetime.now().strftime('%Y-%m-%d')
+    base_url = f"{request.scheme}://{request.get_host()}"
 
-    # URLs principales del sitio
-    urls = [
-        {
-            'loc': request.build_absolute_uri(reverse('main:home')),
-            'lastmod': today,
-            'changefreq': 'weekly',
-            'priority': '1.0'
-        },
-        {
-            'loc': request.build_absolute_uri(reverse('main:rooms')),
-            'lastmod': today,
-            'changefreq': 'weekly',
-            'priority': '0.9'
-        },
-        {
-            'loc': request.build_absolute_uri(reverse('main:info')),
-            'lastmod': today,
-            'changefreq': 'monthly',
-            'priority': '0.8'
-        },
-        {
-            'loc': request.build_absolute_uri(reverse('main:contact')),
-            'lastmod': today,
-            'changefreq': 'monthly',
-            'priority': '0.8'
-        }
+    # URLs principales del sitio con soporte de idiomas
+    pages = [
+        {'path': reverse('main:home'), 'changefreq': 'weekly', 'priority': '1.0'},
+        {'path': reverse('main:rooms'), 'changefreq': 'weekly', 'priority': '0.9'},
+        {'path': reverse('main:info'), 'changefreq': 'monthly', 'priority': '0.8'},
+        {'path': reverse('main:contact'), 'changefreq': 'monthly', 'priority': '0.8'},
     ]
 
-    # Generar XML
+    # Generar XML con soporte xhtml para hreflang
     xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n'
-    xml_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+    xml_content += '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 
-    for url in urls:
+    for page in pages:
+        # URL en español (default)
         xml_content += '  <url>\n'
-        xml_content += f'    <loc>{url["loc"]}</loc>\n'
-        xml_content += f'    <lastmod>{url["lastmod"]}</lastmod>\n'
-        xml_content += f'    <changefreq>{url["changefreq"]}</changefreq>\n'
-        xml_content += f'    <priority>{url["priority"]}</priority>\n'
+        xml_content += f'    <loc>{base_url}{page["path"]}</loc>\n'
+        xml_content += f'    <lastmod>{today}</lastmod>\n'
+        xml_content += f'    <changefreq>{page["changefreq"]}</changefreq>\n'
+        xml_content += f'    <priority>{page["priority"]}</priority>\n'
+        xml_content += f'    <xhtml:link rel="alternate" hreflang="es" href="{base_url}{page["path"]}"/>\n'
+        xml_content += f'    <xhtml:link rel="alternate" hreflang="en" href="{base_url}/en{page["path"]}"/>\n'
+        xml_content += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base_url}{page["path"]}"/>\n'
+        xml_content += '  </url>\n'
+
+        # URL en inglés
+        xml_content += '  <url>\n'
+        xml_content += f'    <loc>{base_url}/en{page["path"]}</loc>\n'
+        xml_content += f'    <lastmod>{today}</lastmod>\n'
+        xml_content += f'    <changefreq>{page["changefreq"]}</changefreq>\n'
+        xml_content += f'    <priority>{page["priority"]}</priority>\n'
+        xml_content += f'    <xhtml:link rel="alternate" hreflang="es" href="{base_url}{page["path"]}"/>\n'
+        xml_content += f'    <xhtml:link rel="alternate" hreflang="en" href="{base_url}/en{page["path"]}"/>\n'
+        xml_content += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base_url}{page["path"]}"/>\n'
         xml_content += '  </url>\n'
 
     xml_content += '</urlset>'

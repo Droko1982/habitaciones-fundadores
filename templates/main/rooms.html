@@ -202,6 +202,71 @@
             </div>
         </div>
     </section>
+
+    <!-- Room Comparison Table -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">{% trans "Compare Rooms" %}</h2>
+            <p class="section-subtitle">{% trans "Find the perfect room for your needs" %}</p>
+
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Room" %}</th>
+                            <th>{% trans "Price/Night" %}</th>
+                            <th>{% trans "Bathroom" %}</th>
+                            <th>{% trans "Balcony" %}</th>
+                            <th>{% trans "Desk" %}</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>{% trans "Room 3 - Basic" %}</strong></td>
+                            <td class="price-cell">$80,000</td>
+                            <td><i class="fas fa-users" style="color: #3498db;"></i> {% trans "Shared" %}</td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Room 2 - Economic" %}</strong></td>
+                            <td class="price-cell">$85,000</td>
+                            <td><i class="fas fa-users" style="color: #3498db;"></i> {% trans "Shared" %}</td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Room 1 - External Private" %}</strong></td>
+                            <td class="price-cell">$95,000</td>
+                            <td><i class="fas fa-door-open" style="color: #A0956B;"></i> {% trans "External Private" %}</td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><i class="fas fa-check" style="color: #27ae60;"></i></td>
+                            <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>{% trans "Room 5 - Superior" %}</strong></td>
+                            <td class="price-cell">$105,000</td>
+                            <td><i class="fas fa-lock" style="color: #27ae60;"></i> {% trans "Private" %}</td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><a href="{% url 'main:contact' %}" class="btn-small">{% trans "Book" %}</a></td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td><strong>{% trans "Room 4 - Premium" %}</strong> <span class="best-value">{% trans "Best Value" %}</span></td>
+                            <td class="price-cell">$120,000</td>
+                            <td><i class="fas fa-lock" style="color: #27ae60;"></i> {% trans "Private" %}</td>
+                            <td><i class="fas fa-check" style="color: #27ae60;"></i></td>
+                            <td><i class="fas fa-times" style="color: #e74c3c;"></i></td>
+                            <td><a href="{% url 'main:contact' %}" class="btn-small btn-premium">{% trans "Book" %}</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 </div>
 
 <!-- Modal para galería completa -->
@@ -786,6 +851,114 @@
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* =================================
+   ROOM COMPARISON TABLE
+   ================================= */
+.comparison-table-wrapper {
+    overflow-x: auto;
+    margin-top: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 600px;
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, #A0956B, #8a7f5a);
+    color: white;
+}
+
+.comparison-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #ecf0f1;
+    vertical-align: middle;
+}
+
+.comparison-table tbody tr:hover {
+    background-color: rgba(160, 149, 107, 0.08);
+}
+
+.comparison-table .price-cell {
+    font-weight: 700;
+    color: #A0956B;
+    font-size: 1.1rem;
+}
+
+.comparison-table .highlight-row {
+    background: linear-gradient(135deg, rgba(160, 149, 107, 0.15), rgba(160, 149, 107, 0.05));
+}
+
+.comparison-table .highlight-row:hover {
+    background: linear-gradient(135deg, rgba(160, 149, 107, 0.25), rgba(160, 149, 107, 0.1));
+}
+
+.best-value {
+    display: inline-block;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    text-transform: uppercase;
+}
+
+.btn-small {
+    display: inline-block;
+    background: linear-gradient(135deg, #A0956B, #8a7f5a);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(160, 149, 107, 0.4);
+}
+
+.btn-small.btn-premium {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.btn-small.btn-premium:hover {
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+}
+
+@media (max-width: 768px) {
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.7rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .comparison-table .price-cell {
+        font-size: 0.95rem;
+    }
+
+    .best-value {
+        display: block;
+        margin-left: 0;
+        margin-top: 0.3rem;
     }
 }
 </style>

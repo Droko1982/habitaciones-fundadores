@@ -522,3 +522,55 @@ msgstr "Friday 5:30 PM to Saturday 6:30 PM"
 
 msgid "Contact via WhatsApp"
 msgstr "Contact via WhatsApp"
+
+# Room Comparison Table
+msgid "Compare Rooms"
+msgstr "Compare Rooms"
+
+msgid "Find the perfect room for your needs"
+msgstr "Find the perfect room for your needs"
+
+msgid "Room"
+msgstr "Room"
+
+msgid "Price/Night"
+msgstr "Price/Night"
+
+msgid "Bathroom"
+msgstr "Bathroom"
+
+msgid "Balcony"
+msgstr "Balcony"
+
+msgid "Desk"
+msgstr "Desk"
+
+msgid "Room 3 - Basic"
+msgstr "Room 3 - Basic"
+
+msgid "Room 2 - Economic"
+msgstr "Room 2 - Economic"
+
+msgid "Room 1 - External Private"
+msgstr "Room 1 - External Private"
+
+msgid "Room 5 - Superior"
+msgstr "Room 5 - Superior"
+
+msgid "Room 4 - Premium"
+msgstr "Room 4 - Premium"
+
+msgid "Shared"
+msgstr "Shared"
+
+msgid "External Private"
+msgstr "External Private"
+
+msgid "Private"
+msgstr "Private"
+
+msgid "Book"
+msgstr "Book"
+
+msgid "Best Value"
+msgstr "Best Value"
