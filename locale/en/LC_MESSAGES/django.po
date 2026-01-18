@@ -574,3 +574,7 @@ msgstr "Book"
 
 msgid "Best Value"
 msgstr "Best Value"
+
+# WhatsApp CTA
+msgid "Quick response"
+msgstr "Quick response"
