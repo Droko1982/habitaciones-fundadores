@@ -421,7 +421,7 @@
 
                 <!-- Contacto mejorado con DOBLE WhatsApp -->
                 <div class="footer-contact">
-                    <h4>Contacto</h4>
+                    <h4>{% trans "Contact" %}</h4>
 
                     <!-- SECCIÓN ACTUALIZADA: Múltiples números WhatsApp -->
                     {% for whatsapp in contact_info.whatsapp_numbers %}
@@ -435,7 +435,7 @@
                             </a>
                             {% if not whatsapp.is_primary %}
                                 <small style="display: block; color: #9a9a9a; font-size: 0.85rem; margin-left: 0rem;">
-                                    Línea alternativa
+                                    {% trans "Alternative line" %}
                                 </small>
                             {% endif %}
                         </div>
@@ -459,7 +459,7 @@
 
                 <!-- Redes sociales mejoradas -->
                 <div class="footer-social">
-                    <h4>Síguenos</h4>
+                    <h4>{% trans "Follow Us" %}</h4>
                     <div class="social-links">
                         <a href="{{ contact_info.facebook }}" class="social-link social-facebook"
                            target="_blank" rel="noopener" aria-label="Síguenos en Facebook">
@@ -477,13 +477,13 @@
             <div class="footer-bottom">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <p>&copy; {% now "Y" %} {{ site_name }}. Todos los derechos reservados.</p>
-                        <p>Desarrollado con ❤️ en Armenia, Quindío.</p>
+                        <p>&copy; {% now "Y" %} {{ site_name }}. {% trans "All rights reserved." %}</p>
+                        <p>{% trans "Made with ❤️ in Armenia, Quindío." %}</p>
                     </div>
                     <div style="font-size: 0.9rem;">
-                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Términos y Condiciones</a>
-                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Política de Privacidad</a>
-                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none;">Cancelaciones</a>
+                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">{% trans "Terms and Conditions" %}</a>
+                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">{% trans "Privacy Policy" %}</a>
+                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none;">{% trans "Cancellations" %}</a>
                     </div>
                 </div>
             </div>

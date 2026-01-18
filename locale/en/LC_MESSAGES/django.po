@@ -382,3 +382,143 @@ msgstr "Our rooms offer a cozy and quiet atmosphere, perfect for resting after e
 
 msgid "Come and enjoy Armenia with the comfort and proximity that only Habitaciones Fundadores can offer."
 msgstr "Come and enjoy Armenia with the comfort and proximity that only Habitaciones Fundadores can offer."
+
+# Footer
+msgid "Follow Us"
+msgstr "Follow Us"
+
+msgid "Alternative line"
+msgstr "Alternative line"
+
+msgid "All rights reserved."
+msgstr "All rights reserved."
+
+msgid "Made with ❤️ in Armenia, Quindío."
+msgstr "Made with ❤️ in Armenia, Quindío."
+
+msgid "Terms and Conditions"
+msgstr "Terms and Conditions"
+
+msgid "Privacy Policy"
+msgstr "Privacy Policy"
+
+msgid "Cancellations"
+msgstr "Cancellations"
+
+# FAQ Section
+msgid "What is the price per night?"
+msgstr "What is the price per night?"
+
+msgid "Prices range from <strong>$70,000 COP to $115,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
+msgstr "Prices range from <strong>$70,000 COP to $115,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
+
+msgid "What are the check-in and check-out times?"
+msgstr "What are the check-in and check-out times?"
+
+msgid "<strong>Check-in is from 2:00 PM</strong> and <strong>check-out is until 12:00 PM</strong> noon. If you need flexible hours, contact us via WhatsApp in advance."
+msgstr "<strong>Check-in is from 2:00 PM</strong> and <strong>check-out is until 12:00 PM</strong> noon. If you need flexible hours, contact us via WhatsApp in advance."
+
+msgid "What services are included?"
+msgstr "What services are included?"
+
+msgid "All rooms include: <strong>free unlimited WiFi</strong>, TV with national and international channels, access to <strong>shared kitchen</strong>, bed linen, towels, toiletries and cleaning service."
+msgstr "All rooms include: <strong>free unlimited WiFi</strong>, TV with national and international channels, access to <strong>shared kitchen</strong>, bed linen, towels, toiletries and cleaning service."
+
+msgid "Where are you located?"
+msgstr "Where are you located?"
+
+msgid "We are located at <strong>Calle 15 Número 2 Norte 15, Fundadores neighborhood</strong>, Armenia, Quindío. Just 100 meters from Fundadores Park, near the clinic complex (San Rafael Clinic, Central Clinic) and with easy access to public transportation."
+msgstr "We are located at <strong>Calle 15 Número 2 Norte 15, Fundadores neighborhood</strong>, Armenia, Quindío. Just 100 meters from Fundadores Park, near the clinic complex (San Rafael Clinic, Central Clinic) and with easy access to public transportation."
+
+msgid "Do you accept pets?"
+msgstr "Do you accept pets?"
+
+msgid "<strong>No</strong>, we currently do not accept pets in our facilities."
+msgstr "<strong>No</strong>, we currently do not accept pets in our facilities."
+
+msgid "What payment methods do you accept?"
+msgstr "What payment methods do you accept?"
+
+msgid "We accept <strong>cash, bank transfer, Nequi and Daviplata</strong>. Payment is made at check-in."
+msgstr "We accept <strong>cash, bank transfer, Nequi and Daviplata</strong>. Payment is made at check-in."
+
+msgid "Is parking available?"
+msgstr "Is parking available?"
+
+msgid "There is <strong>private paid parking</strong> available 24 hours, 300 meters from our facilities."
+msgstr "There is <strong>private paid parking</strong> available 24 hours, 300 meters from our facilities."
+
+# Testimonials Section
+msgid "What Our Guests Say"
+msgstr "What Our Guests Say"
+
+msgid "Real reviews from our valued guests"
+msgstr "Real reviews from our valued guests"
+
+msgid "Excellent location, very close to everything. The room was clean and comfortable. I highly recommend it!"
+msgstr "Excellent location, very close to everything. The room was clean and comfortable. I highly recommend it!"
+
+msgid "Great value for money. The staff was very helpful and the kitchen is well equipped. Will definitely come back!"
+msgstr "Great value for money. The staff was very helpful and the kitchen is well equipped. Will definitely come back!"
+
+msgid "Perfect for my stay while visiting family at the clinic. Very close and convenient. Clean and safe place."
+msgstr "Perfect for my stay while visiting family at the clinic. Very close and convenient. Clean and safe place."
+
+msgid "Verified Guest"
+msgstr "Verified Guest"
+
+msgid "See all reviews on Google"
+msgstr "See all reviews on Google"
+
+# Deals Section
+msgid "Exclusive Benefits for Our Guests"
+msgstr "Exclusive Benefits for Our Guests"
+
+msgid "Enjoy special discounts at local businesses during your stay"
+msgstr "Enjoy special discounts at local businesses during your stay"
+
+msgid "Restaurants"
+msgstr "Restaurants"
+
+msgid "Special discounts at select restaurants near our location."
+msgstr "Special discounts at select restaurants near our location."
+
+msgid "Local Shops"
+msgstr "Local Shops"
+
+msgid "Partner discounts at nearby stores and services."
+msgstr "Partner discounts at nearby stores and services."
+
+msgid "Transportation"
+msgstr "Transportation"
+
+msgid "Preferred rates with local transportation services."
+msgstr "Preferred rates with local transportation services."
+
+msgid "Ask us for details"
+msgstr "Ask us for details"
+
+msgid "Ask about our partner deals when you check in!"
+msgstr "Ask about our partner deals when you check in!"
+
+# Contact Schedule Section
+msgid "Contact Us"
+msgstr "Contact Us"
+
+msgid "We're here to help you"
+msgstr "We're here to help you"
+
+msgid "Primary Line"
+msgstr "Primary Line"
+
+msgid "Weekend Line"
+msgstr "Weekend Line"
+
+msgid "Sunday to Friday until 5:30 PM"
+msgstr "Sunday to Friday until 5:30 PM"
+
+msgid "Friday 5:30 PM to Saturday 6:30 PM"
+msgstr "Friday 5:30 PM to Saturday 6:30 PM"
+
+msgid "Contact via WhatsApp"
+msgstr "Contact via WhatsApp"

@@ -55,6 +55,157 @@
             </div>
         </div>
     </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">{% trans "What Our Guests Say" %}</h2>
+            <p class="section-subtitle">{% trans "Real reviews from our valued guests" %}</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">{% trans "Excellent location, very close to everything. The room was clean and comfortable. I highly recommend it!" %}</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>{% trans "Verified Guest" %}</span>
+                    </div>
+                    <div class="testimonial-source">
+                        <i class="fab fa-google" style="color: #4285f4;"></i> Google
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">{% trans "Great value for money. The staff was very helpful and the kitchen is well equipped. Will definitely come back!" %}</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>{% trans "Verified Guest" %}</span>
+                    </div>
+                    <div class="testimonial-source">
+                        <i class="fab fa-google" style="color: #4285f4;"></i> Google
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">{% trans "Perfect for my stay while visiting family at the clinic. Very close and convenient. Clean and safe place." %}</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>{% trans "Verified Guest" %}</span>
+                    </div>
+                    <div class="testimonial-source">
+                        <i class="fab fa-google" style="color: #4285f4;"></i> Google
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://www.google.com/maps/place/Habitaciones+Fundadores/@4.5464904,-75.6627021,17z/data=!4m8!3m7!1s0x8e38f5a32d073e0d:0x3c41c07a3ee7ed90!8m2!3d4.5464904!4d-75.6627021!9m1!1b1!16s%2Fg%2F11y3_s7hzl?entry=ttu"
+                   target="_blank" rel="noopener"
+                   class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <i class="fab fa-google"></i>
+                    {% trans "See all reviews on Google" %}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="section deals-section">
+        <div class="container">
+            <h2 class="section-title">{% trans "Exclusive Benefits for Our Guests" %}</h2>
+            <p class="section-subtitle">{% trans "Enjoy special discounts at local businesses during your stay" %}</p>
+
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="deal-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>{% trans "Restaurants" %}</h3>
+                    <p>{% trans "Special discounts at select restaurants near our location." %}</p>
+                    <span class="deal-badge">{% trans "Ask us for details" %}</span>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>{% trans "Local Shops" %}</h3>
+                    <p>{% trans "Partner discounts at nearby stores and services." %}</p>
+                    <span class="deal-badge">{% trans "Ask us for details" %}</span>
+                </div>
+
+                <div class="deal-card">
+                    <div class="deal-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>{% trans "Transportation" %}</h3>
+                    <p>{% trans "Preferred rates with local transportation services." %}</p>
+                    <span class="deal-badge">{% trans "Ask us for details" %}</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: #666; font-style: italic;">
+                    <i class="fas fa-info-circle" style="color: #A0956B;"></i>
+                    {% trans "Ask about our partner deals when you check in!" %}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Schedule Section -->
+    <section class="section contact-schedule-section" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">{% trans "Contact Us" %}</h2>
+            <p class="section-subtitle">{% trans "We're here to help you" %}</p>
+
+            <div class="contact-schedule-grid">
+                <div class="contact-card primary-contact">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>{% trans "Primary Line" %}</h3>
+                    <p class="contact-number">+57 311 311 1669</p>
+                    <p class="contact-hours">{% trans "Sunday to Friday until 5:30 PM" %}</p>
+                    <a href="https://wa.me/573113111669" target="_blank" class="btn-primary" style="margin-top: 1rem;">
+                        <i class="fab fa-whatsapp"></i> {% trans "Contact via WhatsApp" %}
+                    </a>
+                </div>
+
+                <div class="contact-card secondary-contact">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>{% trans "Weekend Line" %}</h3>
+                    <p class="contact-number">{{ contact_info.whatsapp_numbers.1.display }}</p>
+                    <p class="contact-hours">{% trans "Friday 5:30 PM to Saturday 6:30 PM" %}</p>
+                    <a href="https://wa.me/{{ contact_info.whatsapp_numbers.1.clean }}" target="_blank" class="btn-primary" style="margin-top: 1rem; background-color: #128C7E;">
+                        <i class="fab fa-whatsapp"></i> {% trans "Contact via WhatsApp" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
 <style>
@@ -194,6 +345,210 @@
 
 @media (max-width: 768px) {
     .why-choose-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Testimonials Section Styles */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.testimonial-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #ecf0f1;
+    position: relative;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border-color: #A0956B;
+}
+
+.testimonial-stars {
+    color: #FFD700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #4a4a4a;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2c2c2c;
+    font-weight: 600;
+}
+
+.testimonial-author i {
+    font-size: 1.5rem;
+    color: #A0956B;
+}
+
+.testimonial-source {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Deals Section Styles */
+.deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.deal-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 2px solid #ecf0f1;
+    text-align: center;
+}
+
+.deal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(160, 149, 107, 0.2);
+    border-color: #A0956B;
+}
+
+.deal-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #A0956B, #8a7f5a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.deal-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.deal-card h3 {
+    color: #2c2c2c;
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+}
+
+.deal-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.deal-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #A0956B, #8a7f5a);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Contact Schedule Section Styles */
+.contact-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 2px solid #ecf0f1;
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.contact-card.primary-contact {
+    border-color: #25D366;
+}
+
+.contact-card.secondary-contact {
+    border-color: #128C7E;
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.secondary-contact .contact-icon {
+    background: #128C7E;
+}
+
+.contact-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.contact-card h3 {
+    color: #2c2c2c;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.contact-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2c2c2c;
+    margin-bottom: 0.3rem;
+}
+
+.contact-hours {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .testimonials-grid,
+    .deals-grid,
+    .contact-schedule-grid {
         grid-template-columns: 1fr;
     }
 }

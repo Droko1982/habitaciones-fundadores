@@ -115,40 +115,29 @@
     <section class="section" style="background-color: white;">
         <div class="container">
             <h2 class="section-title">{% trans "Establishment Policies" %}</h2>
-            <div class="contact-form" style="max-width: 800px;">
-                <div class="rooms-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <h4 style="color: #2c3e50; margin-bottom: 1rem;">
-                            <i class="fas fa-check text-success"></i> {% trans "Allowed" %}
-                        </h4>
-                        <ul class="room-features">
-                            <li>{% trans "Pending..." %}</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h4 style="color: #e74c3c; margin-bottom: 1rem;">
-                            <i class="fas fa-times"></i> {% trans "Not Allowed" %}
-                        </h4>
-                        <ul style="list-style: none;">
-                            <li style="padding: 0.3rem 0; color: #e74c3c;">
-                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
-                                {% trans "Parties or noisy events" %}
-                            </li>
-                            <li style="padding: 0.3rem 0; color: #e74c3c;">
-                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
-                                {% trans "Smoking in rooms" %}
-                            </li>
-                            <li style="padding: 0.3rem 0; color: #e74c3c;">
-                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
-                                {% trans "Domestic pets" %}
-                            </li>
-                            <li style="padding: 0.3rem 0; color: #e74c3c;">
-                                <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
-                                {% trans "Illegal activities" %}
-                            </li>
-                        </ul>
-                    </div>
+            <div class="contact-form" style="max-width: 600px;">
+                <div style="text-align: center;">
+                    <h4 style="color: #e74c3c; margin-bottom: 1.5rem;">
+                        <i class="fas fa-times-circle"></i> {% trans "Not Allowed" %}
+                    </h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.6rem 0; color: #e74c3c; font-size: 1.05rem;">
+                            <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                            {% trans "Parties or noisy events" %}
+                        </li>
+                        <li style="padding: 0.6rem 0; color: #e74c3c; font-size: 1.05rem;">
+                            <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                            {% trans "Smoking in rooms" %}
+                        </li>
+                        <li style="padding: 0.6rem 0; color: #e74c3c; font-size: 1.05rem;">
+                            <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                            {% trans "Domestic pets" %}
+                        </li>
+                        <li style="padding: 0.6rem 0; color: #e74c3c; font-size: 1.05rem;">
+                            <i class="fas fa-times" style="margin-right: 0.5rem;"></i>
+                            {% trans "Illegal activities" %}
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -209,84 +198,84 @@
             <div class="faq-container" style="max-width: 800px; margin: 0 auto;">
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Cuál es el precio por noche?</span>
+                        <span>{% trans "What is the price per night?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            Los precios van desde <strong>$70,000 COP hasta $115,000 COP</strong> por noche, dependiendo del tipo de habitación. Todas incluyen WiFi gratis, TV, acceso a cocina comunal y servicio de limpieza.
+                            {% trans "Prices range from <strong>$70,000 COP to $115,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service." %}
                         </p>
                     </div>
                 </div>
 
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Cuál es el horario de check-in y check-out?</span>
+                        <span>{% trans "What are the check-in and check-out times?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            El <strong>check-in es a partir de las 2:00 PM</strong> y el <strong>check-out es hasta las 12:00 PM</strong> del mediodía. Si necesitas horarios flexibles, contáctanos por WhatsApp con anticipación.
+                            {% trans "<strong>Check-in is from 2:00 PM</strong> and <strong>check-out is until 12:00 PM</strong> noon. If you need flexible hours, contact us via WhatsApp in advance." %}
                         </p>
                     </div>
                 </div>
 
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Qué servicios están incluidos?</span>
+                        <span>{% trans "What services are included?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            Todas las habitaciones incluyen: <strong>WiFi gratis ilimitado</strong>, TV con canales nacionales e internacionales, acceso a <strong>cocina comunal</strong>, ropa de cama, toallas, implementos de aseo y servicio de limpieza.
+                            {% trans "All rooms include: <strong>free unlimited WiFi</strong>, TV with national and international channels, access to <strong>shared kitchen</strong>, bed linen, towels, toiletries and cleaning service." %}
                         </p>
                     </div>
                 </div>
 
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Dónde están ubicados?</span>
+                        <span>{% trans "Where are you located?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            Estamos en <strong>Calle 15 Número 2 Norte 15, barrio Fundadores</strong>, Armenia, Quindío. A solo 100 metros del Parque Fundadores, cerca del complejo de clínicas (Clínica San Rafael, Clínica Central) y con fácil acceso a transporte público.
+                            {% trans "We are located at <strong>Calle 15 Número 2 Norte 15, Fundadores neighborhood</strong>, Armenia, Quindío. Just 100 meters from Fundadores Park, near the clinic complex (San Rafael Clinic, Central Clinic) and with easy access to public transportation." %}
                         </p>
                     </div>
                 </div>
 
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Aceptan mascotas?</span>
+                        <span>{% trans "Do you accept pets?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            <strong>No</strong>, actualmente no aceptamos mascotas en nuestras instalaciones.
+                            {% trans "<strong>No</strong>, we currently do not accept pets in our facilities." %}
                         </p>
                     </div>
                 </div>
 
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Qué métodos de pago aceptan?</span>
+                        <span>{% trans "What payment methods do you accept?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            Aceptamos <strong>efectivo, transferencia bancaria, Nequi y Daviplata</strong>. El pago se realiza al momento del check-in.
+                            {% trans "We accept <strong>cash, bank transfer, Nequi and Daviplata</strong>. Payment is made at check-in." %}
                         </p>
                     </div>
                 </div>
 
                 <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #ecf0f1; border-radius: 10px; overflow: hidden;">
                     <button class="faq-question" style="width: 100%; padding: 1.2rem; background: #f8f9fa; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 1rem; font-weight: 600; color: #2c3e50;">
-                        <span>¿Hay parqueadero disponible?</span>
+                        <span>{% trans "Is parking available?" %}</span>
                         <i class="fas fa-chevron-down" style="color: #A0956B; transition: transform 0.3s;"></i>
                     </button>
                     <div class="faq-answer" style="padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: all 0.3s ease; background: white;">
                         <p style="padding: 1rem 0; color: #4a4a4a; line-height: 1.6;">
-                            Hay <strong>parqueadero privado de pago</strong> disponible las 24 horas a 300 metros de nuestras instalaciones.
+                            {% trans "There is <strong>private paid parking</strong> available 24 hours, 300 meters from our facilities." %}
                         </p>
                     </div>
                 </div>
