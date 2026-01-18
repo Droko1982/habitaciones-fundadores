@@ -8,7 +8,7 @@
 
     <!-- Meta tags mejorados para SEO -->
     <meta name="description" content="{% block description %}Habitaciones Fundadores - Tu hogar temporal en Armenia, Quindío. Habitaciones cómodas, ubicación privilegiada y servicio 24/7.{% endblock %}">
-    <meta name="keywords" content="{% block keywords %}hotel armenia, hospedaje quindio, habitaciones armenia, alojamiento eje cafetero, hotel fundadores, hospedaje cerca clinicas armenia, habitaciones baratas armenia, alojamiento economico quindio{% endblock %}">
+    <meta name="keywords" content="{% block keywords %}hotel armenia, hospedaje quindio, habitaciones armenia, alojamiento eje cafetero, hotel fundadores, hospedaje fundadores armenia, hospedaje cerca clinicas armenia, habitaciones baratas armenia, alojamiento economico quindio, airbnb armenia quindio, tipo airbnb armenia, alquiler por dias armenia, arriendo temporal armenia, hospedaje barato armenia colombia{% endblock %}">
     <meta name="author" content="Habitaciones Fundadores">
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
@@ -77,7 +77,8 @@
         "@type": "Hotel",
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#hotel",
         "name": "{{ site_name }}",
-        "description": "Hospedaje cómodo en Armenia, Quindío. 5 habitaciones con WiFi gratis, cocina comunal y acceso 24/7. Ubicación privilegiada cerca de clínicas y parques.",
+        "alternateName": ["Hospedaje Fundadores", "Hotel Fundadores Armenia", "Hospedaje Fundadores Armenia", "HF Armenia"],
+        "description": "Hospedaje cómodo en Armenia, Quindío. 5 habitaciones con WiFi gratis, cocina comunal y acceso 24/7. Ubicación privilegiada cerca de clínicas y parques. Alternativa tipo Airbnb en el Eje Cafetero.",
         "image": [
             "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo-header.jpg' %}",
             "{{ request.scheme }}://{{ request.get_host }}{% static 'images/rooms/habitacion1_main.jpg' %}",
