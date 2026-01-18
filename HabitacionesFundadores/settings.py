@@ -668,18 +668,16 @@ if HOTEL_SETTINGS['ROOM_COUNT'] != 5:
     print(f"⚠️ ADVERTENCIA: Configuración inconsistente - ROOM_COUNT debería ser 5, actual: {HOTEL_SETTINGS['ROOM_COUNT']}")
 
 if HOTEL_SETTINGS['PRICE_RANGE']['MIN'] != 70000:
-    print(f"⚠️ ADVERTENCIA: Configuración inconsistente - Precio mínimo debería ser 70000, actual: {HOTEL_SETTINGS['PRICE_RANGE']['MIN']}")
+    print(f"[WARN] Configuracion inconsistente - Precio minimo deberia ser 70000, actual: {HOTEL_SETTINGS['PRICE_RANGE']['MIN']}")
 
 if HOTEL_SETTINGS['CAPACITY']['MAX_GUESTS'] != 2:
-    print(f"⚠️ ADVERTENCIA: Configuración inconsistente - Máximo huéspedes debería ser 2, actual: {HOTEL_SETTINGS['CAPACITY']['MAX_GUESTS']}")
+    print(f"[WARN] Configuracion inconsistente - Maximo huespedes deberia ser 2, actual: {HOTEL_SETTINGS['CAPACITY']['MAX_GUESTS']}")
 
-# Configuración específica para Railway completada
-print("✅ Configuración de Django cargada correctamente")
+# Configuracion especifica para Railway completada
+print("[OK] Configuracion de Django cargada correctamente")
 if RAILWAY_ENVIRONMENT:
-    print("🚂 Optimizado para Railway")
-    print(f"🏨 Hotel configurado: {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, capacidad {HOTEL_SETTINGS['CAPACITY']['TOTAL_CAPACITY']} huéspedes")
-    print(f"   Características simplificadas: Baños (compartidos/privados) y balcón")
+    print("[RAILWAY] Optimizado para Railway")
+    print(f"[HOTEL] Configurado: {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, capacidad {HOTEL_SETTINGS['CAPACITY']['TOTAL_CAPACITY']} huespedes")
 else:
-    print("🔧 Modo desarrollo local")
-    print(f"🏨 Hotel: {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, desde ${HOTEL_SETTINGS['PRICE_RANGE']['MIN']:,} COP")
-    print(f"   Características simplificadas: Solo baños y balcón")
+    print("[DEV] Modo desarrollo local")
+    print(f"[HOTEL] {HOTEL_SETTINGS['ROOM_COUNT']} habitaciones, desde ${HOTEL_SETTINGS['PRICE_RANGE']['MIN']:,} COP")

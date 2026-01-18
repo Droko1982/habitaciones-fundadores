@@ -43,33 +43,37 @@ def robots_txt(request):
 
 def sitemap_xml(request):
     """
-    Genera un sitemap básico para SEO
+    Genera un sitemap básico para SEO con fechas dinámicas
     """
     from django.urls import reverse
+    from datetime import datetime
+
+    # Fecha actual para lastmod dinámico
+    today = datetime.now().strftime('%Y-%m-%d')
 
     # URLs principales del sitio
     urls = [
         {
             'loc': request.build_absolute_uri(reverse('main:home')),
-            'lastmod': '2024-01-01',
+            'lastmod': today,
             'changefreq': 'weekly',
             'priority': '1.0'
         },
         {
             'loc': request.build_absolute_uri(reverse('main:rooms')),
-            'lastmod': '2024-01-01',
+            'lastmod': today,
             'changefreq': 'weekly',
             'priority': '0.9'
         },
         {
             'loc': request.build_absolute_uri(reverse('main:info')),
-            'lastmod': '2024-01-01',
+            'lastmod': today,
             'changefreq': 'monthly',
             'priority': '0.8'
         },
         {
             'loc': request.build_absolute_uri(reverse('main:contact')),
-            'lastmod': '2024-01-01',
+            'lastmod': today,
             'changefreq': 'monthly',
             'priority': '0.8'
         }
@@ -94,13 +98,19 @@ def sitemap_xml(request):
 
 def security_txt(request):
     """
-    Archivo de seguridad estándar
+    Archivo de seguridad estándar - Habitaciones Fundadores
     """
+    from datetime import datetime, timedelta
+
+    # Fecha de expiración: 1 año desde hoy
+    expires = (datetime.now() + timedelta(days=365)).strftime('%Y-%m-%dT23:59:59.000Z')
+    canonical_url = request.build_absolute_uri('/.well-known/security.txt')
+
     lines = [
-        "Contact: mailto:info@shortstay-fundadores.com",
-        "Expires: 2025-12-31T23:59:59.000Z",
+        "Contact: mailto:morisee@hotmail.com",
+        f"Expires: {expires}",
         "Preferred-Languages: es, en",
-        "Canonical: https://shortstay-fundadores.com/.well-known/security.txt"
+        f"Canonical: {canonical_url}"
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain")
 
@@ -112,7 +122,7 @@ class Custom404View(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update({
-            'site_name': 'ShortStay Fundadores',
+            'site_name': 'Habitaciones Fundadores',
             'error_code': '404',
             'error_message': 'Página no encontrada',
             'error_description': 'La página que buscas no existe o ha sido movida.',
@@ -126,7 +136,7 @@ class Custom500View(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update({
-            'site_name': 'ShortStay Fundadores',
+            'site_name': 'Habitaciones Fundadores',
             'error_code': '500',
             'error_message': 'Error interno del servidor',
             'error_description': 'Ha ocurrido un error en nuestros servidores. Por favor, intenta más tarde.',
@@ -178,8 +188,8 @@ handler404 = Custom404View.as_view()
 handler500 = Custom500View.as_view()
 
 # Configuración adicional del admin
-admin.site.site_header = 'ShortStay Fundadores - Administración'
-admin.site.site_title = 'ShortStay Admin'
+admin.site.site_header = 'Habitaciones Fundadores - Administración'
+admin.site.site_title = 'Habitaciones Fundadores Admin'
 admin.site.index_title = 'Panel de Control'
 
 # URLs adicionales para APIs futuras (preparación)

@@ -8,21 +8,36 @@
 
     <!-- Meta tags mejorados para SEO -->
     <meta name="description" content="{% block description %}Habitaciones Fundadores - Tu hogar temporal en Armenia, Quindío. Habitaciones cómodas, ubicación privilegiada y servicio 24/7.{% endblock %}">
-    <meta name="keywords" content="hotel armenia, hospedaje quindio, habitaciones armenia, alojamiento eje cafetero, hotel fundadores">
+    <meta name="keywords" content="{% block keywords %}hotel armenia, hospedaje quindio, habitaciones armenia, alojamiento eje cafetero, hotel fundadores, hospedaje cerca clinicas armenia, habitaciones baratas armenia, alojamiento economico quindio{% endblock %}">
     <meta name="author" content="Habitaciones Fundadores">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- Canonical URL para evitar contenido duplicado -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- Hreflang para idioma -->
+    <hreflang rel="alternate" hreflang="es-CO" href="{{ request.build_absolute_uri }}">
 
     <!-- Open Graph para redes sociales -->
     <meta property="og:title" content="{% block og_title %}{{ page_title }} - {{ site_name }}{% endblock %}">
+    <meta property="og:site_name" content="Habitaciones Fundadores">
     <meta property="og:description" content="{% block og_description %}Tu hogar temporal en el corazón de Armenia, Quindío{% endblock %}">
     <meta property="og:image" content="{% block og_image %}{% static 'images/logo-header.jpg' %}{% endblock %}">
     <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@HabitacionesFundadores">
     <meta name="twitter:title" content="{% block twitter_title %}{{ page_title }} - {{ site_name }}{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}Tu hogar temporal en Armenia, Quindío{% endblock %}">
     <meta name="twitter:image" content="{% static 'images/logo-header.jpg' %}">
+
+    <!-- Application Name for browsers -->
+    <meta name="application-name" content="Habitaciones Fundadores">
+    <meta name="apple-mobile-web-app-title" content="Habitaciones Fundadores">
 
     <!-- Preload del logo para mejor rendimiento -->
     <link rel="preload" href="{% static 'images/logo-header.jpg' %}" as="image">
@@ -242,9 +257,9 @@
                         <p>Desarrollado con ❤️ en Armenia, Quindío.</p>
                     </div>
                     <div style="font-size: 0.9rem;">
-                        <a href="#" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Términos y Condiciones</a>
-                        <a href="#" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Política de Privacidad</a>
-                        <a href="#" style="color: #9a9a9a; text-decoration: none;">Cancelaciones</a>
+                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Términos y Condiciones</a>
+                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none; margin-right: 1rem;">Política de Privacidad</a>
+                        <a href="{% url 'main:info' %}#politicas" style="color: #9a9a9a; text-decoration: none;">Cancelaciones</a>
                     </div>
                 </div>
             </div>
@@ -346,25 +361,35 @@
             "postalCode": "{{ contact_info.location.postal_code }}",
             "addressCountry": "CO"
         },
-        "review": {
-            "@type": "Review",
-            "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": "5",
-                "bestRating": "5"
-            },
-            "author": {
-                "@type": "Person",
-                "name": "Huéspedes Satisfechos"
-            }
-        },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "reviewCount": "100"
-        }
+        "telephone": "{{ contact_info.whatsapp }}",
+        "email": "{{ contact_info.email }}",
+        "url": "{{ request.build_absolute_uri }}",
+        "priceRange": "$70000-$115000 COP",
+        "currenciesAccepted": "COP",
+        "paymentAccepted": "Efectivo, Transferencia, Nequi, Daviplata",
+        "openingHours": "Mo-Su 00:00-23:59",
+        "hasMap": "{{ contact_info.location.maps.google_maps }}"
     }
     </script>
+
+    <!-- Breadcrumb Schema -->
+    {% block breadcrumb_schema %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Inicio",
+                "item": "{% url 'main:home' %}"
+            }
+            {% block breadcrumb_items %}{% endblock %}
+        ]
+    }
+    </script>
+    {% endblock %}
 
     <!-- Estilos CSS adicionales para múltiples WhatsApp -->
     <style>

@@ -1,6 +1,24 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Habitaciones Disponibles - Habitaciones Fundadores Armenia{% endblock %}
+
+{% block description %}5 habitaciones disponibles en Armenia, Quindío. Precios desde $70,000 hasta $115,000 COP/noche. WiFi gratis, TV, cocina comunal y acceso 24/7. Reserva ahora.{% endblock %}
+
+{% block keywords %}habitaciones armenia, hospedaje economico armenia, habitaciones baratas quindio, hotel con cocina armenia, alojamiento wifi gratis armenia{% endblock %}
+
+{% block og_title %}Habitaciones Disponibles - Desde $70,000 COP/noche{% endblock %}
+{% block og_description %}5 habitaciones cómodas en Armenia. Baño privado o compartido, WiFi, TV, cocina comunal. Precios desde $70,000 COP. Reserva tu estadía.{% endblock %}
+
+{% block breadcrumb_items %}
+,{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Habitaciones",
+    "item": "{% url 'main:rooms' %}"
+}
+{% endblock %}
+
 {% block content %}
 <div class="fade-in">
     <!-- Header de página -->
@@ -28,7 +46,10 @@
                                         <img src="{% static room.main_image.url %}"
                                              alt="{{ room.main_image.alt|escapejs }}"
                                              class="room-main-image"
-                                             loading="lazy">
+                                             width="400"
+                                             height="250"
+                                             loading="lazy"
+                                             decoding="async">
 
                                         <!-- Overlay con información -->
                                         <div class="image-overlay">
@@ -48,7 +69,10 @@
                                              class="thumbnail {% if image.is_main %}active{% endif %}"
                                              data-room-id="{{ room.id }}"
                                              data-image-index="{{ forloop.counter0 }}"
-                                             loading="lazy">
+                                             width="60"
+                                             height="45"
+                                             loading="lazy"
+                                             decoding="async">
                                         {% endfor %}
                                     </div>
                                     {% endif %}

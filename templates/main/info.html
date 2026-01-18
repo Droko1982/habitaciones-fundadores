@@ -1,6 +1,24 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Información y Ubicación - Habitaciones Fundadores Armenia{% endblock %}
+
+{% block description %}Información sobre Habitaciones Fundadores: ubicación en Armenia, Quindío. Cerca de Clínica San Rafael, Parque Fundadores y Parque de la Vida. Políticas, horarios y métodos de pago.{% endblock %}
+
+{% block keywords %}ubicacion habitaciones fundadores, hotel cerca clinica san rafael armenia, hospedaje parque fundadores, alojamiento centro armenia quindio{% endblock %}
+
+{% block og_title %}Información y Ubicación - Habitaciones Fundadores{% endblock %}
+{% block og_description %}Ubicación privilegiada en Armenia. Cerca de clínicas, parques y transporte. Conoce nuestras políticas, horarios de check-in/out y métodos de pago.{% endblock %}
+
+{% block breadcrumb_items %}
+,{
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Información",
+    "item": "{% url 'main:info' %}"
+}
+{% endblock %}
+
 {% block content %}
 <div class="fade-in">
     <!-- Header de página -->
