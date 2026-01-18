@@ -1768,14 +1768,20 @@ hr {
 }
 
 [data-theme="dark"] .hero {
-    background: var(--color-bg-hero);
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.85) 0%, rgba(10, 10, 10, 0.9) 100%) !important;
 }
 
-[data-theme="dark"] .hero h1,
-[data-theme="dark"] .hero p {
-    color: #ffffff;
+[data-theme="dark"] .hero h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="dark"] .hero p {
-    opacity: 0.95;
+    color: #f0f0f0 !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .hero .btn-primary {
+    box-shadow: 0 4px 15px rgba(160, 149, 107, 0.4);
 }
