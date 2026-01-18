@@ -223,46 +223,47 @@ class RoomsView(BaseView):
         context = super().get_context_data(**kwargs)
 
         # Datos base de las habitaciones - PRECIOS ACTUALIZADOS 2025
+        # Amenidades comunes a todas: TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis
         rooms_data = [
             {
                 'id': 1,
                 'name': 'Habitación 1',
                 'description': 'Habitación cómoda y acogedora para tu estadía',
                 'price': 95000,  # $95.000
-                'features': ['Con Escritorio', 'Mesa de Noche'],
-                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',
+                'features': ['Baño Privado Externo', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño privado fuera de la habitación, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
             },
             {
                 'id': 2,
                 'name': 'Habitación 2',
                 'description': 'Excelente opción con todas las comodidades básicas',
                 'price': 85000,  # $85.000
-                'features': ['Mesa de Noche'],
-                'features_text': 'Baño compartido, Mesa de Noche',
+                'features': ['Baño Compartido', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño compartido, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
             },
             {
                 'id': 3,
                 'name': 'Habitación 3',
                 'description': 'Opción cómoda para tu estadía en Armenia',
                 'price': 80000,  # $80.000
-                'features': [],
-                'features_text': 'Baño compartido',
+                'features': ['Baño Compartido', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño compartido, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
             },
             {
                 'id': 4,
                 'name': 'Habitación 4',
-                'description': 'Habitación con baño privado y hermoso balcón',
+                'description': 'Habitación premium con baño privado y hermoso balcón',
                 'price': 120000,  # $120.000
-                'features': [],
-                'features_text': 'Baño privado, Balcón',
+                'features': ['Baño Privado', 'Balcón', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño privado, Balcón, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
             },
             {
                 'id': 5,
                 'name': 'Habitación 5',
                 'description': 'Habitación superior con baño privado para mayor privacidad',
                 'price': 105000,  # $105.000
-                'features': [],
-                'features_text': 'Baño privado',
+                'features': ['Baño Privado', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño privado, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
             }
         ]
 
@@ -351,6 +352,7 @@ class ContactView(BaseView):
         Devuelve las 5 habitaciones específicas disponibles (SIMPLIFICADAS)
         En una implementación real, esto vendría de la base de datos
         """
+        # Amenidades comunes: TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis
         rooms = [
             # HABITACIÓN 1 - PRECIOS ACTUALIZADOS 2025
             {
@@ -359,8 +361,8 @@ class ContactView(BaseView):
                 'name': 'Habitación 1',
                 'type': 'Estándar',
                 'price': 95000,  # $95.000
-                'features': ['Baño privado fuera de la habitación', 'Con Escritorio', 'Mesa de Noche'],
-                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',
+                'features': ['Baño Privado Externo', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño privado fuera de la habitación, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
                 'available': True,
                 'floor': 1,
                 'capacity': 2,
@@ -376,8 +378,8 @@ class ContactView(BaseView):
                 'name': 'Habitación 2',
                 'type': 'Estándar',
                 'price': 85000,  # $85.000
-                'features': ['Baño compartido', 'Mesa de Noche'],
-                'features_text': 'Baño compartido, Mesa de Noche',
+                'features': ['Baño Compartido', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño compartido, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
                 'available': True,
                 'floor': 1,
                 'capacity': 2,
@@ -393,8 +395,8 @@ class ContactView(BaseView):
                 'name': 'Habitación 3',
                 'type': 'Económica',
                 'price': 80000,  # $80.000
-                'features': ['Baño compartido'],
-                'features_text': 'Baño compartido',
+                'features': ['Baño Compartido', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño compartido, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
                 'available': True,
                 'floor': 1,
                 'capacity': 2,
@@ -410,8 +412,8 @@ class ContactView(BaseView):
                 'name': 'Habitación 4',
                 'type': 'Premium',
                 'price': 120000,  # $120.000
-                'features': ['Baño privado', 'Balcón'],
-                'features_text': 'Baño privado, Balcón',
+                'features': ['Baño Privado', 'Balcón', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño privado, Balcón, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
                 'available': True,
                 'floor': 2,
                 'capacity': 2,
@@ -427,8 +429,8 @@ class ContactView(BaseView):
                 'name': 'Habitación 5',
                 'type': 'Superior',
                 'price': 105000,  # $105.000
-                'features': ['Baño privado'],
-                'features_text': 'Baño privado',
+                'features': ['Baño Privado', 'TV', 'Escritorio', 'Silla', 'Closet', 'Mesa de Noche', 'WiFi Gratis'],
+                'features_text': 'Baño privado, TV, Escritorio, Silla, Closet, Mesa de Noche, WiFi Gratis',
                 'available': True,
                 'floor': 2,
                 'capacity': 2,

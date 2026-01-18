@@ -578,3 +578,34 @@ msgstr "Best Value"
 # WhatsApp CTA
 msgid "Quick response"
 msgstr "Quick response"
+
+# Room Amenities
+msgid "TV"
+msgstr "TV"
+
+msgid "Escritorio"
+msgstr "Desk"
+
+msgid "Silla"
+msgstr "Chair"
+
+msgid "Closet"
+msgstr "Closet"
+
+msgid "Mesa de Noche"
+msgstr "Nightstand"
+
+msgid "WiFi Gratis"
+msgstr "Free WiFi"
+
+msgid "Baño Privado"
+msgstr "Private Bathroom"
+
+msgid "Baño Privado Externo"
+msgstr "External Private Bathroom"
+
+msgid "Baño Compartido"
+msgstr "Shared Bathroom"
+
+msgid "Balcón"
+msgstr "Balcony"
