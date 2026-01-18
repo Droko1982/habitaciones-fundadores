@@ -28,28 +28,8 @@ from django.conf.urls import handler404, handler500
 
 def favicon_view(request):
     """
-    Sirve el favicon desde la raíz del sitio - CRÍTICO para que aparezca el logo
+    Sirve el favicon desde la raíz del sitio - redirige al archivo estático
     """
-    import os
-    from pathlib import Path
-
-    # Intentar múltiples ubicaciones para el favicon
-    possible_paths = []
-
-    if settings.STATIC_ROOT:
-        possible_paths.append(os.path.join(settings.STATIC_ROOT, 'images', 'favicon.svg'))
-
-    base_dir = Path(settings.BASE_DIR) if not isinstance(settings.BASE_DIR, Path) else settings.BASE_DIR
-    possible_paths.append(str(base_dir / 'static' / 'images' / 'favicon.svg'))
-    possible_paths.append(str(base_dir / 'staticfiles' / 'images' / 'favicon.svg'))
-
-    # Buscar el archivo en las ubicaciones posibles
-    for favicon_path in possible_paths:
-        if os.path.exists(favicon_path):
-            with open(favicon_path, 'rb') as f:
-                return HttpResponse(f.read(), content_type='image/svg+xml')
-
-    # Fallback: redirigir a la ubicación estática
     return redirect('/static/images/favicon.svg', permanent=True)
 
 
