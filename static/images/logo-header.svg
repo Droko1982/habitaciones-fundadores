@@ -1,6 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40" viewBox="0 0 60 40">
-  <rect width="60" height="40" fill="#A0956B" rx="5"></rect>
-  <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="8" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="white">
-    HF
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50" viewBox="0 0 200 50">
+  <defs>
+    <!-- Gradient for depth -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B8A67A"/>
+      <stop offset="100%" style="stop-color:#8B7D5A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Mark: Stylized House with Coffee Leaf -->
+  <g transform="translate(5, 5)">
+    <!-- House base -->
+    <path d="M20 12 L4 24 L4 40 L36 40 L36 24 Z" fill="url(#goldGradient)"/>
+    <!-- Roof highlight -->
+    <path d="M20 12 L4 24 L20 20 L36 24 Z" fill="#C4B68A" opacity="0.6"/>
+    <!-- Door -->
+    <rect x="16" y="28" width="8" height="12" fill="#FFFFFF" rx="1"/>
+    <!-- Door handle -->
+    <circle cx="22" cy="34" r="1" fill="#A0956B"/>
+    <!-- Windows -->
+    <rect x="8" y="26" width="5" height="5" fill="#FFFFFF" rx="0.5"/>
+    <rect x="27" y="26" width="5" height="5" fill="#FFFFFF" rx="0.5"/>
+    <!-- Coffee leaf accent (representing Quindío) -->
+    <path d="M34 8 Q38 12 36 18 Q34 14 30 12 Q34 10 34 8" fill="#A0956B" opacity="0.9"/>
+    <path d="M34 8 L35 15" stroke="#8B7D5A" stroke-width="0.5" fill="none"/>
+  </g>
+
+  <!-- Brand Name -->
+  <g transform="translate(48, 0)">
+    <!-- "Habitaciones" - elegant thin weight -->
+    <text x="0" y="22" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="300" fill="#2C2C2C" letter-spacing="2">
+      HABITACIONES
+    </text>
+    <!-- "Fundadores" - bold, distinctive -->
+    <text x="0" y="40" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#A0956B" letter-spacing="1">
+      FUNDADORES
+    </text>
+  </g>
+
+  <!-- Subtle decorative line -->
+  <line x1="48" y1="25" x2="145" y2="25" stroke="#A0956B" stroke-width="0.5" opacity="0.3"/>
 </svg>

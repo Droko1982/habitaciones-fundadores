@@ -1,13 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <!-- Fondo con color de marca -->
-  <rect width="32" height="32" fill="#A0956B" rx="6"/>
-  <!-- Casa/Hotel icon stylized -->
-  <path d="M16 6 L6 14 L6 26 L26 26 L26 14 Z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-  <!-- Puerta -->
-  <rect x="13" y="18" width="6" height="8" fill="white" rx="1"/>
-  <!-- Ventanas -->
-  <rect x="9" y="16" width="3" height="3" fill="white" rx="0.5"/>
-  <rect x="20" y="16" width="3" height="3" fill="white" rx="0.5"/>
-  <!-- Techo decorativo -->
-  <path d="M16 6 L16 10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B8A67A"/>
+      <stop offset="100%" style="stop-color:#8B7D5A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded background -->
+  <rect width="32" height="32" fill="url(#bgGradient)" rx="6"/>
+
+  <!-- Stylized house icon -->
+  <g transform="translate(4, 4)">
+    <!-- House shape -->
+    <path d="M12 4 L2 12 L2 22 L22 22 L22 12 Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Roof highlight -->
+    <path d="M12 4 L2 12 L12 9.5 L22 12 Z" fill="white" opacity="0.25"/>
+
+    <!-- Door -->
+    <rect x="9" y="14" width="6" height="8" fill="white" rx="1"/>
+
+    <!-- Door handle -->
+    <circle cx="13.5" cy="18" r="0.8" fill="#A0956B"/>
+
+    <!-- Windows -->
+    <rect x="4" y="13" width="3.5" height="3.5" fill="white" rx="0.5"/>
+    <rect x="16.5" y="13" width="3.5" height="3.5" fill="white" rx="0.5"/>
+
+    <!-- Coffee leaf accent -->
+    <path d="M20 2 Q23 5 21.5 9 Q20 6.5 17.5 5.5 Q20 4 20 2" fill="white" opacity="0.85"/>
+  </g>
 </svg>
