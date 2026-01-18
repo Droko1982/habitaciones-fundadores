@@ -1,0 +1,23 @@
+{
+    "name": "Habitaciones Fundadores",
+    "short_name": "Habitaciones Fundadores",
+    "description": "Hospedaje cómodo en Armenia, Quindío. Habitaciones desde $70,000 COP/noche.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#A0956B",
+    "icons": [
+        {
+            "src": "/static/images/logo-header.jpg",
+            "sizes": "192x192",
+            "type": "image/jpeg"
+        },
+        {
+            "src": "/static/images/logo-header.jpg",
+            "sizes": "512x512",
+            "type": "image/jpeg"
+        }
+    ],
+    "lang": "es-CO",
+    "categories": ["travel", "hotel", "accommodation"]
+}
