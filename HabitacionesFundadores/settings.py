@@ -508,10 +508,10 @@ HOTEL_SETTINGS = {
         'INCLUDED_SERVICES': ['Wi-Fi gratuito', 'TV por cable', 'Servicio 24/7', 'Limpieza diaria', 'Cocina comunal', 'Closet']
     },
     'PRICING_STRATEGY': {
-        'SHARED_BATHROOM_DISCOUNT': 'Habitaciones con baño compartido desde $70.000',
-        'PRIVATE_BATHROOM_PREMIUM': 'Habitaciones con baño privado desde $100.000',
-        'BALCONY_PREMIUM': 'Habitación con balcón: $115.000',
-        'AVERAGE_PRICE': 91000  # Promedio de todas las habitaciones
+        'SHARED_BATHROOM_DISCOUNT': 'Habitaciones con baño compartido desde $80.000',
+        'PRIVATE_BATHROOM_PREMIUM': 'Habitaciones con baño privado desde $105.000',
+        'BALCONY_PREMIUM': 'Habitación con balcón: $120.000',
+        'AVERAGE_PRICE': 97000  # Promedio de todas las habitaciones (80+85+95+105+120)/5
     }
 }
 

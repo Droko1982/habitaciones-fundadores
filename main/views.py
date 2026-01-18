@@ -221,29 +221,29 @@ class RoomsView(BaseView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        # Datos base de las habitaciones - CORREGIDOS
+        # Datos base de las habitaciones - PRECIOS ACTUALIZADOS 2025
         rooms_data = [
             {
                 'id': 1,
                 'name': 'Habitación 1',
                 'description': 'Habitación cómoda y acogedora para tu estadía',
-                'price': 90000,  # $90.000
-                'features': ['Con Escritorio', 'Mesa de Noche'],  # AGREGADO
-                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',  # ACTUALIZADO
+                'price': 95000,  # $95.000
+                'features': ['Con Escritorio', 'Mesa de Noche'],
+                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',
             },
             {
                 'id': 2,
                 'name': 'Habitación 2',
                 'description': 'Excelente opción con todas las comodidades básicas',
-                'price': 80000,  # $80.000
-                'features': ['Mesa de Noche'],  # AGREGADO
-                'features_text': 'Baño compartido, Mesa de Noche',  # ACTUALIZADO
+                'price': 85000,  # $85.000
+                'features': ['Mesa de Noche'],
+                'features_text': 'Baño compartido, Mesa de Noche',
             },
             {
                 'id': 3,
                 'name': 'Habitación 3',
                 'description': 'Opción cómoda para tu estadía en Armenia',
-                'price': 70000,  # $70.000
+                'price': 80000,  # $80.000
                 'features': [],
                 'features_text': 'Baño compartido',
             },
@@ -251,7 +251,7 @@ class RoomsView(BaseView):
                 'id': 4,
                 'name': 'Habitación 4',
                 'description': 'Habitación con baño privado y hermoso balcón',
-                'price': 115000,  # $115.000
+                'price': 120000,  # $120.000
                 'features': [],
                 'features_text': 'Baño privado, Balcón',
             },
@@ -259,7 +259,7 @@ class RoomsView(BaseView):
                 'id': 5,
                 'name': 'Habitación 5',
                 'description': 'Habitación superior con baño privado para mayor privacidad',
-                'price': 100000,  # $100.000
+                'price': 105000,  # $105.000
                 'features': [],
                 'features_text': 'Baño privado',
             }
@@ -351,35 +351,35 @@ class ContactView(BaseView):
         En una implementación real, esto vendría de la base de datos
         """
         rooms = [
-            # HABITACIÓN 1 - ACTUALIZADA
+            # HABITACIÓN 1 - PRECIOS ACTUALIZADOS 2025
             {
                 'id': 'H001',
                 'number': 'Habitación 1',
                 'name': 'Habitación 1',
                 'type': 'Estándar',
-                'price': 90000,  # $90.000
-                'features': ['Baño privado fuera de la habitación', 'Con Escritorio', 'Mesa de Noche'],  # ACTUALIZADO
-                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',  # ACTUALIZADO
+                'price': 95000,  # $95.000
+                'features': ['Baño privado fuera de la habitación', 'Con Escritorio', 'Mesa de Noche'],
+                'features_text': 'Baño privado fuera de la habitación, Con Escritorio, Mesa de Noche',
                 'available': True,
                 'floor': 1,
-                'capacity': 2,  # Máximo 2 huéspedes
+                'capacity': 2,
                 'size_m2': 20,
                 'bed_type': 'Cama doble',
                 'bathroom': 'Privado fuera de la habitación'
             },
 
-            # HABITACIÓN 2 - ACTUALIZADA
+            # HABITACIÓN 2
             {
                 'id': 'H002',
                 'number': 'Habitación 2',
                 'name': 'Habitación 2',
                 'type': 'Estándar',
-                'price': 80000,  # $80.000
-                'features': ['Baño compartido', 'Mesa de Noche'],  # ACTUALIZADO
-                'features_text': 'Baño compartido, Mesa de Noche',  # ACTUALIZADO
+                'price': 85000,  # $85.000
+                'features': ['Baño compartido', 'Mesa de Noche'],
+                'features_text': 'Baño compartido, Mesa de Noche',
                 'available': True,
                 'floor': 1,
-                'capacity': 2,  # Máximo 2 huéspedes
+                'capacity': 2,
                 'size_m2': 18,
                 'bed_type': 'Cama doble',
                 'bathroom': 'Compartido'
@@ -391,12 +391,12 @@ class ContactView(BaseView):
                 'number': 'Habitación 3',
                 'name': 'Habitación 3',
                 'type': 'Económica',
-                'price': 70000,  # $70.000
+                'price': 80000,  # $80.000
                 'features': ['Baño compartido'],
                 'features_text': 'Baño compartido',
                 'available': True,
                 'floor': 1,
-                'capacity': 2,  # Máximo 2 huéspedes
+                'capacity': 2,
                 'size_m2': 16,
                 'bed_type': 'Cama doble',
                 'bathroom': 'Compartido'
@@ -408,12 +408,12 @@ class ContactView(BaseView):
                 'number': 'Habitación 4',
                 'name': 'Habitación 4',
                 'type': 'Premium',
-                'price': 115000,  # $115.000
+                'price': 120000,  # $120.000
                 'features': ['Baño privado', 'Balcón'],
                 'features_text': 'Baño privado, Balcón',
                 'available': True,
                 'floor': 2,
-                'capacity': 2,  # Máximo 2 huéspedes
+                'capacity': 2,
                 'size_m2': 25,
                 'bed_type': 'Cama Queen',
                 'bathroom': 'Privado con balcón'
@@ -425,12 +425,12 @@ class ContactView(BaseView):
                 'number': 'Habitación 5',
                 'name': 'Habitación 5',
                 'type': 'Superior',
-                'price': 100000,  # $100.000
+                'price': 105000,  # $105.000
                 'features': ['Baño privado'],
                 'features_text': 'Baño privado',
                 'available': True,
                 'floor': 2,
-                'capacity': 2,  # Máximo 2 huéspedes
+                'capacity': 2,
                 'size_m2': 22,
                 'bed_type': 'Cama Queen',
                 'bathroom': 'Privado'

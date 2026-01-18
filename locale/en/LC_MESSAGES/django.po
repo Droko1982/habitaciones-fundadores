@@ -340,23 +340,23 @@ msgstr "Select a room"
 msgid "Habitaciones Fundadores - Accommodation in Armenia, Quindío"
 msgstr "Habitaciones Fundadores - Accommodation in Armenia, Quindío"
 
-msgid "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $70,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
-msgstr "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $70,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
+msgid "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $80,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
+msgstr "Habitaciones Fundadores - Comfortable accommodation in Armenia, Quindío. Rooms from $80,000 COP/night. Privileged location near clinics and parks. Free WiFi, 24/7 access."
 
 msgid "Habitaciones Fundadores - Your Home in Armenia, Quindío"
 msgstr "Habitaciones Fundadores - Your Home in Armenia, Quindío"
 
-msgid "Comfortable accommodation in Armenia. Rooms from $70,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
-msgstr "Comfortable accommodation in Armenia. Rooms from $70,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
+msgid "Comfortable accommodation in Armenia. Rooms from $80,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
+msgstr "Comfortable accommodation in Armenia. Rooms from $80,000 COP/night. Near clinics, parks and transportation. Free WiFi and 24/7 access."
 
-msgid "5 rooms available in Armenia, Quindío. Prices from $70,000 to $115,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
-msgstr "5 rooms available in Armenia, Quindío. Prices from $70,000 to $115,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
+msgid "5 rooms available in Armenia, Quindío. Prices from $80,000 to $120,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
+msgstr "5 rooms available in Armenia, Quindío. Prices from $80,000 to $120,000 COP/night. Free WiFi, TV, shared kitchen and 24/7 access. Book now."
 
-msgid "Available Rooms - From $70,000 COP/night"
-msgstr "Available Rooms - From $70,000 COP/night"
+msgid "Available Rooms - From $80,000 COP/night"
+msgstr "Available Rooms - From $80,000 COP/night"
 
-msgid "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay."
-msgstr "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $70,000 COP. Book your stay."
+msgid "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $80,000 COP. Book your stay."
+msgstr "5 comfortable rooms in Armenia. Private or shared bathroom, WiFi, TV, shared kitchen. Prices from $80,000 COP. Book your stay."
 
 # About Us Section
 msgid "Your ideal starting point to discover Armenia, Quindío. We are located in a privileged location, in the north of the city, surrounded by parks, nature and with quick access to everything you need."
@@ -409,8 +409,8 @@ msgstr "Cancellations"
 msgid "What is the price per night?"
 msgstr "What is the price per night?"
 
-msgid "Prices range from <strong>$70,000 COP to $115,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
-msgstr "Prices range from <strong>$70,000 COP to $115,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
+msgid "Prices range from <strong>$80,000 COP to $120,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
+msgstr "Prices range from <strong>$80,000 COP to $120,000 COP</strong> per night, depending on the room type. All rooms include free WiFi, TV, access to shared kitchen and cleaning service."
 
 msgid "What are the check-in and check-out times?"
 msgstr "What are the check-in and check-out times?"
