@@ -1,6 +1,16 @@
 // JavaScript principal para Habitaciones Fundadores
 // Siguiendo principios de código limpio y funcionalidad simple
 
+/**
+ * Ruta de un archivo estático. Lee <meta name="static-url"> para que funcione
+ * igual con Django (/static/) y con el sitio exportado en un subdirectorio.
+ */
+function staticUrl(path) {
+    const meta = document.querySelector('meta[name="static-url"]');
+    const base = meta ? meta.content : '/static/';
+    return base + path;
+}
+
 /* =========================================
    DARK MODE THEME SYSTEM
    ========================================= */
@@ -198,6 +208,10 @@ const LanguageManager = {
      * Get current language from cookie, html lang, or default
      */
     getCurrentLanguage() {
+        // Sitio estático: el idioma lo da la página (/ = es, /en/ = en)
+        if (document.documentElement.dataset.staticBase !== undefined) {
+            return (document.documentElement.lang || 'es').split('-')[0];
+        }
         // Try cookie first
         const cookies = document.cookie.split(';');
         for (const cookie of cookies) {
@@ -218,6 +232,20 @@ const LanguageManager = {
      * Set language via Django's set_language view
      */
     setLanguage(langCode) {
+        // Sitio estático (GitHub Pages): español en la raíz, inglés en /en/
+        const staticBase = document.documentElement.dataset.staticBase;
+        if (staticBase !== undefined) {
+            let rest = window.location.pathname;
+            if (staticBase && rest.startsWith(staticBase)) {
+                rest = rest.slice(staticBase.length);
+            }
+            rest = rest.replace(/^\/en(\/|$)/, '/');
+            if (!rest.startsWith('/')) rest = '/' + rest;
+            const target = staticBase + (langCode === 'en' ? '/en' + rest : rest);
+            window.location.href = target + window.location.hash;
+            return;
+        }
+
         const form = document.createElement('form');
         form.method = 'POST';
         form.action = '/i18n/setlang/';
@@ -657,7 +685,7 @@ function adaptLogoToTheme() {
  */
 function preloadLogos() {
     const logosToPreload = [
-        '/static/images/logo-header.jpg'
+        staticUrl('images/logo-header.jpg')
     ];
 
     logosToPreload.forEach(logoUrl => {
@@ -901,7 +929,7 @@ function resetLogo() {
     const logos = document.querySelectorAll('.logo-image, .footer-logo-image');
 
     logos.forEach(logo => {
-        logo.src = '/static/images/logo-header.jpg';
+        logo.src = staticUrl('images/logo-header.jpg');
         logo.classList.remove('no-filter');
     });
 

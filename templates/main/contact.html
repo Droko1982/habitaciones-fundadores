@@ -257,9 +257,9 @@
 <!-- Modal de confirmación -->
 <div id="messageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
     <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 15px; text-align: center; max-width: 400px; width: 90%;">
-        <i class="fas fa-check-circle" style="font-size: 3rem; color: #A0956B; margin-bottom: 1rem;"></i>
-        <h3>¡Solicitud Enviada!</h3>
-        <p>Gracias por contactarnos. Procesaremos tu solicitud de reserva y te responderemos pronto.</p>
+        <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366; margin-bottom: 1rem;"></i>
+        <h3>¡Ya casi!</h3>
+        <p>Abrimos WhatsApp con tu solicitud escrita. Solo toca <strong>Enviar</strong> en WhatsApp y te responderemos pronto.</p>
         <button onclick="closeModal()" class="btn-primary" style="margin-top: 1rem;">
             Cerrar
         </button>
@@ -707,12 +707,32 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     });
 
     if (isValid) {
-        // Simular envío del formulario
-        setTimeout(function() {
-            document.getElementById('messageModal').style.display = 'block';
-            document.getElementById('contactForm').reset();
-            document.getElementById('room-preview').style.display = 'none';
-        }, 1000);
+        // Enviar la solicitud por WhatsApp con los datos ya escritos
+        const val = id => (document.getElementById(id).value || '').trim();
+        const roomSelect = document.getElementById('habitacion');
+        const roomText = roomSelect.options[roomSelect.selectedIndex].textContent.replace(/\s+/g, ' ').trim();
+        const lines = [
+            'Hola, quiero reservar en Habitaciones Fundadores:',
+            '',
+            '• Nombre: ' + val('nombre'),
+            '• Identificación: ' + val('cedula'),
+            '• Correo: ' + val('email'),
+        ];
+        if (val('telefono')) lines.push('• Teléfono: ' + val('telefono'));
+        if (val('fecha_llegada')) lines.push('• Llegada: ' + val('fecha_llegada'));
+        if (val('fecha_salida')) lines.push('• Salida: ' + val('fecha_salida'));
+        lines.push('• Habitación: ' + roomText);
+        lines.push('• Huéspedes: ' + val('huespedes'));
+        if (val('mensaje')) lines.push('', 'Mensaje: ' + val('mensaje'));
+
+        const waUrl = 'https://wa.me/573113111669?text=' + encodeURIComponent(lines.join('\n'));
+        // Sin 'noopener' en el tercer argumento: con él, window.open siempre da null
+        const win = window.open(waUrl, '_blank');
+        if (win) { win.opener = null; } else { window.location.href = waUrl; }
+
+        document.getElementById('messageModal').style.display = 'block';
+        document.getElementById('contactForm').reset();
+        document.getElementById('room-preview').style.display = 'none';
     } else {
         alert('Por favor, completa todos los campos requeridos.');
     }

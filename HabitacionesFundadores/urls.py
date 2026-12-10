@@ -124,6 +124,10 @@ def security_txt(request):
 class Custom404View(TemplateView):
     template_name = '404.html'
 
+    def render_to_response(self, context, **response_kwargs):
+        response_kwargs.setdefault('status', 404)
+        return super().render_to_response(context, **response_kwargs)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update({
@@ -137,6 +141,10 @@ class Custom404View(TemplateView):
 
 class Custom500View(TemplateView):
     template_name = '500.html'
+
+    def render_to_response(self, context, **response_kwargs):
+        response_kwargs.setdefault('status', 500)
+        return super().render_to_response(context, **response_kwargs)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

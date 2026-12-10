@@ -49,3 +49,5 @@ cache/
 # Logs
 logs/
 *.log
+# Sitio estático exportado
+_site/
