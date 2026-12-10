@@ -1,6 +1,6 @@
 # Publica el sitio en GitHub Pages en cada push a main.
-# Dominio propio: crea la variable del repo SITE_DOMAIN (Settings → Secrets and
-# variables → Actions → Variables), p. ej. www.midominio.com, y vuelve a ejecutar.
+# Dominio propio: crea la variable del repo SITE_URL (Settings → Secrets and variables →
+# Actions → Variables) con la URL completa, p. ej. https://www.midominio.com, y vuelve a ejecutar.
 name: Publicar sitio
 
 on:
@@ -23,28 +23,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.11'
-          cache: pip
+          node-version: 22
 
-      - name: Instalar dependencias
-        run: pip install -r requirements.txt
+      - name: Verificar traducciones
+        run: node scripts/check-i18n.mjs
 
-      - name: Exportar sitio estático
+      - name: Construir sitio
         env:
-          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
-          REPO_NAME: ${{ github.event.repository.name }}
-        run: |
-          if [ -n "$SITE_DOMAIN" ]; then
-            python manage.py export_static --out _site --domain "$SITE_DOMAIN"
-          else
-            python manage.py export_static --out _site --base "/$REPO_NAME"
-          fi
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/build.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

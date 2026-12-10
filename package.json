@@ -1,0 +1,15 @@
+{
+  "name": "habitaciones-fundadores",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sitio web de Habitaciones Fundadores, hospedaje en el barrio Fundadores, norte de Armenia, Quindío (Colombia).",
+  "author": "Dr. Mauricio Rodríguez Herrera",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-i18n.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

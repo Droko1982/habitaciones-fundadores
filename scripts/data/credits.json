@@ -1,0 +1,348 @@
+{
+ "place-parquevida": {
+  "file": "Parque de la Vida.JPG",
+  "author": "Ben10Ben10",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AParque_de_la_Vida.JPG",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-catedral": {
+  "file": "Catedral de armenia.jpg",
+  "author": "Jorgecuyabro",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACatedral_de_armenia.jpg",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-museo": {
+  "file": "Museo del Oro Quimbaya.jpg",
+  "author": "CamiloBer04",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AMuseo_del_Oro_Quimbaya.jpg",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-botanico": {
+  "file": "Mariposario, Jardín Botánico del Quindío.JPG",
+  "author": "Karolynaroca",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AMariposario%2C_Jard%C3%ADn_Bot%C3%A1nico_del_Quind%C3%ADo.JPG",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-parquecafe": {
+  "file": "EL MIRADOR en el Parque del Café, en Montenegro, Quindío.JPG",
+  "author": "ACHETORRES",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AEL_MIRADOR_en_el_Parque_del_Caf%C3%A9%2C_en_Montenegro%2C_Quind%C3%ADo.JPG",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-panaca": {
+  "file": "Puesto informacion turistica.jpg",
+  "author": "Franciscokarriere",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3APuesto_informacion_turistica.jpg",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-cocora": {
+  "file": "Paisaje Valle del Cocora.jpg",
+  "author": "Estebanhphoto",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3APaisaje_Valle_del_Cocora.jpg",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "place-filandia": {
+  "file": "Calle 7, Filandia 02.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACalle_7%2C_Filandia_02.jpg",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "grial-cafe": {
+  "file": "NP 2DU colombia 5 lo (5244837554).jpg",
+  "author": "CIAT",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ANP_2DU_colombia_5_lo_%285244837554%29.jpg",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "hero-cocora": {
+  "file": "Paisaje Valle del Cocora.jpg",
+  "author": "Estebanhphoto",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3APaisaje_Valle_del_Cocora.jpg",
+  "widths": [
+   768,
+   1280,
+   1920
+  ],
+  "ratio": 1.7777777777777777
+ },
+ "hero-filandia": {
+  "file": "Calle 7, Filandia 02.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACalle_7%2C_Filandia_02.jpg",
+  "widths": [
+   768,
+   1280,
+   1920
+  ],
+  "ratio": 1.7777777777777777
+ },
+ "room1-1": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion1_2.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room1-2": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion1_main.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room1-3": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion1_1.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room2-1": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion2_2.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room2-2": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion2_main.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room2-3": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion2_1.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room3-1": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion3_2.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room3-2": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion3_main.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room3-3": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion3_1.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room4-1": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion4_2.jpg",
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room4-2": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion4_main.jpg",
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room4-3": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion4_1.jpg",
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room4-4": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion4_3.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room5-1": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion5_2.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room5-2": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion5_main.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room5-3": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion5_1.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "room5-4": {
+  "author": "Habitaciones Fundadores",
+  "license": "Todos los derechos reservados",
+  "own": true,
+  "file": "habitacion5_3.jpg",
+  "widths": [
+   480,
+   800
+  ],
+  "ratio": 1.3333333333333333
+ },
+ "hero-parquevida": {
+  "file": "Parque de la Vida.JPG",
+  "author": "Ben10Ben10",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AParque_de_la_Vida.JPG",
+  "widths": [
+   768,
+   1280,
+   1920
+  ],
+  "ratio": 1.7777777777777777
+ }
+}
