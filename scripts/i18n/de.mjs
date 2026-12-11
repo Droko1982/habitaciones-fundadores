@@ -110,8 +110,8 @@ export default {
       price: 'Preis pro Nacht',
       bath: 'Bad',
       balcony: 'Balkon',
-      yes: 'Ja',
-      no: 'Nein',
+      yes: 'Mit Balkon',
+      no: 'Ohne Balkon',
     },
   },
 
