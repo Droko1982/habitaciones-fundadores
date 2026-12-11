@@ -285,7 +285,7 @@ export default {
     rnt: 'RNT',
     escnna: 'Habitaciones Fundadores rechaza la explotación y el abuso sexual de niñas, niños y adolescentes. Ley 679 de 2001 y Ley 1336 de 2009.',
     rights: 'Todos los derechos reservados.',
-    madeBy: 'Sitio hecho por {fastlab}',
+    madeBy: 'Hecho con {heart} por {fastlab}',
     links: { terms: 'Términos y condiciones', privacy: 'Privacidad', cancel: 'Cancelación', rules: 'Normas de la casa', escnna: 'Prevención ESCNNA', a11y: 'Accesibilidad', credits: 'Créditos de imágenes' },
   },
 

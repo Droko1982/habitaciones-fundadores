@@ -210,10 +210,8 @@ function footer(lang, t) {
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
   <div class="container footer-bottom">
     <nav class="footer-legal" aria-label="${attr(t.footer.legalTitle)}"><a href="${L}#terminos">${fl.terms}</a><span aria-hidden="true">·</span><a href="${L}#privacidad">${fl.privacy}</a><span aria-hidden="true">·</span><a href="${L}#cancelacion">${fl.cancel}</a></nav>
-    <div class="footer-meta">
       <p class="footer-copy">© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p>
-      <p class="footer-made">${t.footer.madeBy.replace('{fastlab}', `<a class="fl-credit" href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`)}</p>
-    </div>
+      <p class="footer-made">${t.footer.madeBy.replace('{heart}', '<svg class="fl-heart" viewBox="0 0 24 24" role="img" aria-label="♥"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>').replace('{fastlab}', `<a class="fl-credit" href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`)}</p>
   </div>
 </footer>`;
 }

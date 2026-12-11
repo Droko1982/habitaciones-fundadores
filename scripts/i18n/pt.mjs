@@ -284,7 +284,7 @@ export default {
     rnt: 'RNT',
     escnna: 'A Habitaciones Fundadores repudia a exploração e o abuso sexual de crianças e adolescentes. Ley 679 de 2001 e Ley 1336 de 2009.',
     rights: 'Todos os direitos reservados.',
-    madeBy: 'Site feito por {fastlab}',
+    madeBy: 'Feito com {heart} por {fastlab}',
     links: { terms: 'Termos e condições', privacy: 'Privacidade', cancel: 'Cancelamento', rules: 'Regras da casa', escnna: 'Prevenção da ESCNNA', a11y: 'Acessibilidade', credits: 'Créditos das imagens' },
   },
 

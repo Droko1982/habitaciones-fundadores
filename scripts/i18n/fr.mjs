@@ -285,7 +285,7 @@ export default {
     rnt: 'RNT',
     escnna: 'Habitaciones Fundadores rejette l’exploitation et les abus sexuels envers les enfants et les adolescents. Ley 679 de 2001 et Ley 1336 de 2009.',
     rights: 'Tous droits réservés.',
-    madeBy: 'Site réalisé par {fastlab}',
+    madeBy: 'Fait avec {heart} par {fastlab}',
     links: { terms: 'Conditions générales', privacy: 'Confidentialité', cancel: 'Annulation', rules: 'Règlement intérieur', escnna: 'Prévention ESCNNA', a11y: 'Accessibilité', credits: 'Crédits photo' },
   },
 
