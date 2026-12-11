@@ -16,6 +16,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = (s, v) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? v[k] : m));
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // El logo se dibuja cuando la página ya está pintada (no mientras carga)
+  requestAnimationFrame(() => requestAnimationFrame(() => D.documentElement.classList.add('mark-go')));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const icon = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const scrollToId = (id) => D.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -360,7 +362,7 @@
     let started = false;
     let lastQ = '';
     const actionUrl = { calc: `${S.urls.home}#tarifas`, health: S.urls.health, rooms: S.urls.rooms, map: `${S.urls.home}#ubicacion`, legal: `${S.urls.legal}#cancelacion`, guide: S.urls.guide };
-    const say = (html, who = 'bot-msg') => { const m = D.createElement('div'); m.className = `msg ${who}`; m.innerHTML = html; log.append(m); log.scrollTop = log.scrollHeight; return m; };
+    const say = (html, who = 'bot-msg') => { const m = D.createElement('div'); m.className = `msg ${who}`; m.innerHTML = html; log.append(m); const sc = log.parentElement; requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; }); return m; };
     const reply = (html) => {
       const typing = say('<span></span><span></span><span></span>');
       typing.classList.add('typing');

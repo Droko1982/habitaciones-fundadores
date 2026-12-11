@@ -61,21 +61,20 @@ export const sprite = () => {
   const symbols = Object.entries(ICONS)
     .map(([id, body]) => `<symbol id="i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</symbol>`)
     .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><defs>${symbols}${MARK_SYMBOL}</defs></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><defs>${symbols}</defs></svg>`;
 };
 
 export const icon = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${id}"/></svg>`;
 
-// Emblema de Habitaciones Fundadores: casa con cama y corazón (del logo del negocio).
-const MARK_BODY = `<path d="M32 14.5c-1.9-3.4-7.4-3-7.4 1.4 0 3.4 4.4 6.3 7.4 8.6 3-2.3 7.4-5.2 7.4-8.6 0-4.4-5.5-4.8-7.4-1.4z" fill="var(--mark-heart, currentColor)" stroke="none"/>
-<path d="M8 33 32 17l24 16" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M14 29v25h36V29" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M20 49V37.5a2.5 2.5 0 0 1 2.5-2.5h19a2.5 2.5 0 0 1 2.5 2.5V49" fill="none" stroke="currentColor" stroke-width="3"/>
-<path d="M18 49h28M20 43h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`;
-const MARK_SYMBOL = `<symbol id="i-mark" viewBox="0 0 64 64">${MARK_BODY}</symbol>`;
+// Emblema de Habitaciones Fundadores: una casa (techo a dos aguas) que termina en la punta de un
+// pin de ubicación, trazada de un solo gesto, con el ojo de cerradura de la habitación adentro.
+// Se dibuja al cargar (ver .mark en styles.css) y gira la llave al pasar el cursor.
+const MARK_LOOP = 'M32 56.5 26.5 50H15.5a5 5 0 0 1-5-5V26L32 7l21.5 19V45a5 5 0 0 1-5 5H37.5Z';
+const MARK_KEY = 'M32 21.6a5.8 5.8 0 0 1 3.1 10.7l1.5 9.6h-9.2l1.5-9.6A5.8 5.8 0 0 1 32 21.6Z';
 
-export const markSvg = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>`;
+export const markSvg = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="m-loop" pathLength="100" d="${MARK_LOOP}" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><g class="m-key-g"><path class="m-key" d="${MARK_KEY}" fill="var(--mark-key, currentColor)"/></g></svg>`;
 
 // SVG autónomo (favicon)
-export const markStandalone = (fg = '#2F4B5E', heart = '#C0563F', bg = '#F2E8D8') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${bg}"/><g style="--mark-heart:${heart}" color="${fg}">${MARK_BODY.replace('fill="var(--mark-heart, currentColor)"', `fill="${heart}"`).replaceAll('currentColor', fg)}</g></svg>`;
+// scale: tamaño del emblema dentro del cuadro (0.78 favicon, 0.6 ícono "maskable" con zona segura).
+export const markStandalone = ({ fg = '#B9573D', key = '#2F4B5E', bg = '#F6F1E8', scale = 0.8, radius = 15 } = {}) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${bg}"/><g transform="translate(32 32) scale(${scale}) translate(-32 -31)"><path d="${MARK_LOOP}" fill="none" stroke="${fg}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${MARK_KEY}" fill="${key}"/></g></svg>`;

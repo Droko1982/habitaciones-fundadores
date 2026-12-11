@@ -284,7 +284,7 @@ export default {
     rnt: 'RNT',
     escnna: 'Habitaciones Fundadores lehnt die sexuelle Ausbeutung und den sexuellen Missbrauch von Kindern und Jugendlichen ab. Ley 679 de 2001 und Ley 1336 de 2009.',
     rights: 'Alle Rechte vorbehalten.',
-    madeBy: 'Design & Entwicklung: {fastlab} · Dr. Mauricio Rodríguez Herrera',
+    madeBy: 'Website erstellt von {fastlab}',
     links: { terms: 'Allgemeine Geschäftsbedingungen', privacy: 'Datenschutz', cancel: 'Stornierung', rules: 'Hausordnung', escnna: 'Prävention ESCNNA', a11y: 'Barrierefreiheit', credits: 'Bildnachweise' },
   },
 

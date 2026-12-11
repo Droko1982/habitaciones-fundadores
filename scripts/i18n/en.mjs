@@ -285,7 +285,7 @@ export default {
     rnt: 'RNT',
     escnna: 'Habitaciones Fundadores rejects the sexual exploitation and abuse of children and adolescents. Ley 679 de 2001 and Ley 1336 de 2009.',
     rights: 'All rights reserved.',
-    madeBy: 'Design & development: {fastlab} · Dr. Mauricio Rodríguez Herrera',
+    madeBy: 'Site made by {fastlab}',
     links: { terms: 'Terms and conditions', privacy: 'Privacy', cancel: 'Cancellation', rules: 'House rules', escnna: 'ESCNNA prevention', a11y: 'Accessibility', credits: 'Image credits' },
   },
 

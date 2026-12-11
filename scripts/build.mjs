@@ -142,7 +142,7 @@ ${preload}<link rel="stylesheet" href="${BASE}css/styles.css?v=${V.css}">
 function brand(lang, t, cls = '') {
   return `<a class="brand${cls}" href="${href(lang, 'home')}" aria-label="${attr(BRAND)} — ${attr(t.nav.home)}">
       ${markSvg('mark')}
-      <span class="brand-text"><span class="brand-sub">Habitaciones</span><span class="brand-name">Fundadores</span></span>
+      <span class="brand-text"><span class="brand-name">fundadores</span><span class="brand-sub">Habitaciones · Armenia</span></span>
     </a>`;
 }
 
@@ -208,7 +208,11 @@ function footer(lang, t) {
       <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}" data-set-lang="${l}">${T[l].short}</a></li>`).join('')}</ul></div>
   </div>
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
-  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p><p class="footer-legal"><a href="${L}#terminos">${fl.terms}</a> · <a href="${L}#privacidad">${fl.privacy}</a></p><p>${t.footer.madeBy.replace('{fastlab}', `<a href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank">FastLab</a>`)}</p></div>
+  <div class="container footer-bottom">
+    <p class="footer-copy">© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p>
+    <nav class="footer-legal" aria-label="${attr(t.footer.legalTitle)}"><a href="${L}#terminos">${fl.terms}</a><a href="${L}#privacidad">${fl.privacy}</a><a href="${L}#cancelacion">${fl.cancel}</a></nav>
+    <p class="footer-made">${t.footer.madeBy.replace('{fastlab}', `<a class="fl-credit" href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`)}</p>
+  </div>
 </footer>`;
 }
 
@@ -221,8 +225,8 @@ function floating(lang, t) {
 <section class="bot" id="bot" aria-label="${attr(a.name)}" hidden>
   <header class="bot-head"><span class="bot-avatar">${markSvg('mark')}</span><div><p class="bot-name">${a.name}</p><p class="bot-role">${a.role}</p></div>
   <button class="icon-btn" type="button" data-bot-close aria-label="${attr(a.close)}">${icon('close')}</button></header>
-  <div class="bot-log" data-bot-log aria-live="polite"></div>
-  <div class="bot-chips" data-bot-chips></div>
+  <div class="bot-body"><div class="bot-log" data-bot-log aria-live="polite"></div>
+  <div class="bot-chips" data-bot-chips></div></div>
   <form class="bot-form" data-bot-form><label class="sr-only" for="bot-q">${a.placeholder}</label><input id="bot-q" name="q" autocomplete="off" placeholder="${attr(a.placeholder)}" maxlength="200"><button class="icon-btn" type="submit" aria-label="${attr(a.send)}">${icon('send')}</button></form>
 </section>
 <a class="to-top" href="#main" data-to-top aria-label="${attr(t.nav.backTop)}">${icon('up')}</a>

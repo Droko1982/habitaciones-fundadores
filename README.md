@@ -29,6 +29,7 @@ Sitio web de **Habitaciones Fundadores**, hospedaje de cinco habitaciones en el 
 | Diseño | `src/css/styles.css` |
 | Interacción | `src/js/app.js` |
 | Fotos originales | `fotos/habitaciones/habitacionN_*.jpg`; después se corre `python -I scripts/images.py` |
+| Logo (emblema casa-pin con cerradura) | `scripts/icons.mjs` (`MARK_LOOP`, `MARK_KEY`); íconos PNG y `og.jpg` con `PLAYWRIGHT=ruta/a/node_modules/playwright node scripts/brand-assets.mjs` |
 
 ```bash
 npm run check   # verifica que los 4 idiomas tengan la misma estructura que el español
