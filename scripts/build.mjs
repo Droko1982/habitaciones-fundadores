@@ -838,7 +838,7 @@ self.addEventListener('fetch', (e) => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== self.location.origin) return;
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); return res; })
+    e.respondWith(fetch(new Request(r, { cache: 'no-cache' })).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); return res; })
       .catch(() => caches.match(r).then((m) => m || caches.match('${BASE}'))));
     return;
   }

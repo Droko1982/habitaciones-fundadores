@@ -430,5 +430,12 @@
   /* ---------- Funciona sin conexión (solo en HTTPS) ---------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:' && S.sw) {
     addEventListener('load', () => navigator.serviceWorker.register(S.sw, { scope: S.base }).catch(() => {}));
+    // Si se publica una versión nueva mientras la página carga, se muestra de una vez (solo en los primeros segundos y sin interrumpir a quien escribe)
+    const hadCtrl = !!navigator.serviceWorker.controller, t0 = Date.now();
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const typing = D.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement.tagName);
+      if (hadCtrl && !reloaded && !typing && Date.now() - t0 < 15000) { reloaded = true; location.reload(); }
+    });
   }
 })();
