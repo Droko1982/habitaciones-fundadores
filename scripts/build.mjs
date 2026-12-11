@@ -208,7 +208,7 @@ function footer(lang, t) {
       <ul class="footer-langs">${LANGS.map((l) => `<li><a href="${href(l, 'home')}" hreflang="${l}" lang="${l}" data-set-lang="${l}">${T[l].short}</a></li>`).join('')}</ul></div>
   </div>
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
-  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p><p>${t.footer.madeBy}</p></div>
+  <div class="container footer-bottom"><p>© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p><p class="footer-legal"><a href="${L}#terminos">${fl.terms}</a> · <a href="${L}#privacidad">${fl.privacy}</a></p><p>${t.footer.madeBy.replace('{fastlab}', `<a href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank">FastLab</a>`)}</p></div>
 </footer>`;
 }
 
@@ -424,6 +424,25 @@ function calcSection(lang, t) {
 </section>`;
 }
 
+// Lugares cercanos por grupos (config.nearbyGroups)
+const NEAR_TOP = ['sanRafael', 'frisby', 'd1', 'parqueVida', 'cue', 'uniquindio'];
+const NEAR_TOP_HEALTH = ['sanRafael', 'cardio', 'clinicaCentral', 'clinicaCafe', 'd1', 'parqueVida'];
+const fmtM = (lang, m) => (m >= 1000 ? `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(Math.round(m / 100) / 10)} km` : `${m} m`);
+function nearDist(lang, t, it) {
+  if (it.car) return `<strong><span class="sr-only">${t.nearby.car}: </span>${icon('car')}≈ ${it.car} min</strong>`;
+  const d = fmtM(lang, it.m);
+  return `<strong><span class="sr-only">${t.nearby.walk}: </span>${icon('walk')}≈ ${d} · ${Math.max(1, Math.round(it.m / 75))} min</strong>`;
+}
+function nearTop(lang, t, ids = NEAR_TOP) {
+  const all = SITE.nearbyGroups.flatMap((g) => g.items.map((it) => ({ ...it, icon: g.icon })));
+  return `<ul class="near-top">${ids.map((id) => all.find((it) => it.id === id)).map((it) => `<li>${icon(it.icon)}<span>${t.nearby.items[it.id].replace(/ \(.*\)$/, '')}</span><b>${it.m >= 1000 ? '≈ ' : ''}${fmtM(lang, it.m)}</b></li>`).join('')}</ul>`;
+}
+function nearGroups(lang, t, ids) {
+  const groups = SITE.nearbyGroups.filter((g) => !ids || ids.includes(g.id));
+  return `<div class="near-groups">${groups.map((g, i) => `<section class="near-group reveal d${(i % 3) + 1}" aria-labelledby="near-${g.id}"><h3 id="near-${g.id}">${icon(g.icon)}${t.nearby.groups[g.id]}</h3><ul class="distances">${g.items.map((it) => `<li><span>${t.nearby.items[it.id]}</span>${nearDist(lang, t, it)}</li>`).join('')}</ul></section>`).join('')}</div>
+    <p class="fine near-note">${icon('walk')}${t.nearby.note}</p>`;
+}
+
 function mapBox(t) {
   return `<div class="map-box reveal d2" data-map data-lat="${SITE.geo.lat}" data-lng="${SITE.geo.lng}" data-title="${attr(t.nearby.mapTitle)}">
       <div class="map-placeholder">
@@ -488,11 +507,12 @@ function homeBody(lang, t) {
   <div class="container loc-grid">
     <div>
       ${sectionHead(t.nearby, { id: 'loc-title' })}
-      <ul class="distances">${SITE.nearby.map((n, i) => `<li class="reveal d${(i % 4) + 1}"><span>${icon(n.icon)}${t.nearby.items[n.id]}</span><strong>${icon(n.mode === 'walk' ? 'walk' : 'car')}${n.dist}</strong></li>`).join('')}</ul>
+      ${nearTop(lang, t)}
       <div class="loc-actions"><a class="btn btn-ghost" href="${mapsUrl}" rel="noopener" target="_blank">${icon('map')}${t.nearby.google}</a><a class="btn btn-ghost" href="${wazeUrl}" rel="noopener" target="_blank">${icon('car')}${t.nearby.waze}</a></div>
     </div>
     ${mapBox(t)}
   </div>
+  <div class="container">${nearGroups(lang, t)}</div>
 </section>
 
 <section class="section section-band" aria-labelledby="band-title">
@@ -600,11 +620,11 @@ function healthBody(lang, t) {
 <section class="section"><div class="container two-col">
   <div>
     ${sectionHead({ eyebrow: t.nav.location, title: H.clinicsTitle, lead: H.clinicsLead })}
-    <ul class="distances">${H.clinics.map((c, i) => `<li class="reveal d${i + 1}"><span>${icon(i < 2 ? 'health' : i === 2 ? 'tree' : 'cart')}${c.name}</span><strong>${icon('walk')}${c.dist}</strong></li>`).join('')}</ul>
+    ${nearTop(lang, t, NEAR_TOP_HEALTH)}
     <div class="loc-actions"><a class="btn btn-ghost" href="${mapsUrl}" rel="noopener" target="_blank">${icon('map')}${t.nearby.google}</a><a class="btn btn-ghost" href="${wazeUrl}" rel="noopener" target="_blank">${icon('car')}${t.nearby.waze}</a></div>
   </div>
   ${mapBox(t)}
-</div></section>
+</div><div class="container">${nearGroups(lang, t, ['health', 'food', 'parks'])}</div></section>
 <section class="section section-soft"><div class="container">
   ${sectionHead({ eyebrow: t.healthBand.eyebrow, title: H.benefitsTitle }, { center: true })}
   <div class="profiles">${H.benefits.map((b, i) => `<article class="profile reveal d${(i % 3) + 1}">${icon(b.icon)}<h3>${b.title}</h3><p>${b.text}</p></article>`).join('')}</div>

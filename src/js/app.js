@@ -120,7 +120,7 @@
   if (!store.get('fundadores-privacy') && t.toasts) {
     setTimeout(() => toast(esc(t.toasts.privacy), [
       { label: t.toasts.privacyOk, primary: true, onClick: () => store.set('fundadores-privacy', '1') },
-      { label: t.toasts.privacyMore, href: `${S.urls.legal}#cookies`, onClick: () => store.set('fundadores-privacy', '1') },
+      { label: t.toasts.privacyMore, href: `${S.urls.legal}#terminos`, onClick: () => store.set('fundadores-privacy', '1') },
     ]), 1600);
   }
   // Sugerencia de idioma según el navegador (sin redirigir: mejor para SEO)

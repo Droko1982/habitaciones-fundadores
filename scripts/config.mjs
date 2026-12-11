@@ -67,20 +67,29 @@ export const SITE = {
   // Incluido en todas las habitaciones (ver textos en i18n → amenities.items)
   amenities: ['wifi', 'tv', 'linen', 'toiletries', 'cleaning', 'kitchen', 'closet', 'desk', 'nightstand', 'smartlock'],
 
-  // Cerca de Habitaciones Fundadores (datos del dueño)
-  nearby: [
-    { id: 'oxxo', icon: 'cart', dist: '70 m', mode: 'walk' },
-    { id: 'parqueFundadores', icon: 'tree', dist: '100 m', mode: 'walk' },
-    { id: 'sanRafael', icon: 'health', dist: '100 m', mode: 'walk' },
-    { id: 'd1', icon: 'cart', dist: '200 m', mode: 'walk' },
-    { id: 'parqueVida', icon: 'tree', dist: '300 m', mode: 'walk' },
-    { id: 'clinicas', icon: 'health', dist: '300 m', mode: 'walk' },
-    { id: 'parking', icon: 'car', dist: '300 m', mode: 'walk' },
-    { id: 'unicentro', icon: 'cart', dist: '≈ 5 min', mode: 'car' },
-    { id: 'centro', icon: 'pin', dist: '≈ 5 min', mode: 'car' },
-    { id: 'uniquindio', icon: 'study', dist: '≈ 5 min', mode: 'car' },
-    { id: 'terminal', icon: 'bus', dist: '≈ 15 min', mode: 'car' },
-    { id: 'airport', icon: 'plane', dist: '≈ 20 min', mode: 'car' },
+  // Cerca de Habitaciones Fundadores, por grupos (textos en i18n → nearby.items / nearby.groups).
+  // m = metros a pie. Oxxo, Parque Fundadores, San Rafael, D1, Parque de la Vida, Clínica Central y
+  // parqueadero son datos del dueño; el resto se midió en OpenStreetMap el 10/12/2026
+  // (línea recta × 1,25, redondeado a 50 m). car = minutos en carro.
+  nearbyGroups: [
+    { id: 'health', icon: 'health', items: [
+      { id: 'sanRafael', m: 100 }, { id: 'cardio', m: 100 }, { id: 'sanitas', m: 250 },
+      { id: 'clinicaCentral', m: 300 }, { id: 'clinicaCafe', m: 400 }, { id: 'providencia', m: 800 },
+    ] },
+    { id: 'food', icon: 'cart', items: [
+      { id: 'oxxo', m: 70 }, { id: 'frisby', m: 150 }, { id: 'd1', m: 200 },
+      { id: 'olimpica', m: 650 }, { id: 'carulla', m: 750 }, { id: 'unicentro', m: 950 },
+    ] },
+    { id: 'parks', icon: 'tree', items: [
+      { id: 'parqueFundadores', m: 100 }, { id: 'parqueVida', m: 300 },
+    ] },
+    { id: 'study', icon: 'study', items: [
+      { id: 'cue', m: 400 }, { id: 'eam', m: 650 }, { id: 'remington', m: 1000 },
+      { id: 'granColombia', m: 1000 }, { id: 'uniquindio', m: 1050 }, { id: 'sena', m: 1100 },
+    ] },
+    { id: 'move', icon: 'bus', items: [
+      { id: 'parking', m: 300 }, { id: 'centro', car: 5 }, { id: 'terminal', car: 15 }, { id: 'airport', car: 20 },
+    ] },
   ],
 
   // Lugares para la guía (minutos aproximados desde el norte de Armenia)
