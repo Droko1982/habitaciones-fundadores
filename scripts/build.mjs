@@ -209,9 +209,11 @@ function footer(lang, t) {
   </div>
   <div class="container footer-escnna">${icon('shield')}<p>${t.footer.escnna}</p></div>
   <div class="container footer-bottom">
-    <p class="footer-copy">© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p>
-    <nav class="footer-legal" aria-label="${attr(t.footer.legalTitle)}"><a href="${L}#terminos">${fl.terms}</a><a href="${L}#privacidad">${fl.privacy}</a><a href="${L}#cancelacion">${fl.cancel}</a></nav>
-    <p class="footer-made">${t.footer.madeBy.replace('{fastlab}', `<a class="fl-credit" href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`)}</p>
+    <nav class="footer-legal" aria-label="${attr(t.footer.legalTitle)}"><a href="${L}#terminos">${fl.terms}</a><span aria-hidden="true">·</span><a href="${L}#privacidad">${fl.privacy}</a><span aria-hidden="true">·</span><a href="${L}#cancelacion">${fl.cancel}</a></nav>
+    <div class="footer-meta">
+      <p class="footer-copy">© ${new Date().getFullYear()} ${BRAND} · ${t.footer.rights}</p>
+      <p class="footer-made">${t.footer.madeBy.replace('{fastlab}', `<a class="fl-credit" href="https://fastlabstudio.com/${lang}" rel="noopener" target="_blank" title="FastLab · fastlabstudio.com"><svg class="fl-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>FastLab<svg class="fl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`)}</p>
+    </div>
   </div>
 </footer>`;
 }
